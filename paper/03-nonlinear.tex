@@ -1,0 +1,966 @@
+\section{The nonlinear terms of the level set equation, and the nonlinear wave}\label{sec:nl}
+
+In this section the operator $\mathcal D$ of the level set equation is expanded in powers of the unknown, all the
+terms are estimated in norms of Wiener type in the horizontal variable, and the nonlinear wave of the frozen problem is
+constructed. The operator estimates use the assumptions below. For the frozen wave we use the profile of Section \ref{fr:setting}. The kernel of the term of order $n$ has the size $|z|^{-\alpha-n+1}$. Since
+$|z|^{-1-\alpha}$ is locally integrable in the plane, two of the $n$ factors of this term can be estimated by their supremum and only
+the other $n-2$ by a Lipschitz norm. Therefore $\mathcal D$ itself loses no derivative.
+
+\subsection{Notation}\label{nl:s:not}
+
+\subsubsection*{Kernels and weights}
+Let $0<\alpha<1$ and $G(z)=c_\alpha|z|^{-\alpha}$ for $z=(r,v)\in\mathbb R^2\setminus\{0\}$, with $c_\alpha=\Gamma(\alpha/2)/(2^{2-\alpha}\pi\Gamma(1-\alpha/2))$ as in Section \ref{fr:setting}. The estimates also hold for a fixed positive multiple, with constants adjusted accordingly. Let
+$\varrho$ be an even smooth function with values in $[0,1]$, equal to $1$ on $[-\frac12,\frac12]$ and to $0$ outside $(-1,1)$.
+For $8\le d<\infty$ let
+\[
+G_d(r,v)=\varrho(r/d)\varrho(v/d)G(r,v),\qquad \Gamma_d(r,v)=\int_0^vG_d(r,t)\,dt,
+\]
+and let $G_\infty=G$, $\Gamma=\Gamma_\infty$. Let $0<\varepsilon_0\le\frac1{10}$, $E_\pm=\pm[1-\varepsilon_0,1+\varepsilon_0]$ and
+$E=E_+\cup E_-$. Let $p\in C^\infty(\mathbb R)$ be odd, $p=0$ outside $E$, $p\ge0$ on $E_+$, $\int_{E_+}p=1$. All the
+derivatives of $p$ vanish on $\partial E$. With $j=\operatorname{sgn}y$ and $\phi=|p|^{1/2}$ we have
+$p=j\phi^2$, $\int_Ep=0$ and $\int_E\phi^2=2$. Moreover
+\begin{equation}\label{nl:pprime}
+|p|\le C\phi,\qquad |p'|\le C\phi ;
+\end{equation}
+the second inequality follows by applying $f'^2\le2\sup|f''|\,f$ to each nonnegative half of $|p|$ extended by zero. This inequality follows from Taylor's upper bound for $f(y+h)$, minimized over $h$.
+For $g\in C^m(E)$ let $|g|_{C^m}=\sum_{i=0}^m\sup_E|g^{(i)}|$, and let $\langle p,g\rangle=\int_Epg\,dy$. For $\lambda>0$, $8\le d<\infty$ and a bounded measurable real function
+$Z(x,y)$, $x\in\mathbb R$, $y\in E$, we put
+\begin{equation}\label{nl:D}
+\mathcal D_d(Z)(x,y)=-\int_{\mathbb R}dr\int_Ep(y')\,\Gamma_d\bigl(r,\;y-y'+Z(x,y)-Z(x-\lambda r,y')\bigr)\,dy' .
+\end{equation}
+The meaning of $\mathcal D=\mathcal D_\infty$ is explained in Section \ref{nl:s:exp}.
+
+$C,c>0$ denote constants which depend only on $\alpha,\varrho,p$, and $C_m$ may in addition depend on an integer $m$. They may change from line to
+line. They never depend on $\lambda>0$, on $d\in[8,\infty]$, on frequencies, on the number $n$ of factors of a multilinear term, or on the functions involved,
+and \emph{a constant denoted by $C$ does not depend on the order $m$ of differentiation}. No lower bound for $\lambda$ is needed before Section \ref{nl:s:wave}.
+
+\subsubsection*{The algebra of the horizontal variable}
+Let $\mathfrak m$ be the sum of the Lebesgue measure on $\mathbb R$ and of the counting measure on $\mathbb Z$. We consider functions
+\[
+f(x,y)=\int_{\mathbb R}e^{ikx}\hat f(k,y)\,d\mathfrak m(k)
+\]
+with strongly measurable $\hat f:\mathbb R\to C^m(E)$, where $\int|\hat f(k)|_{C^m}d\mathfrak m(k)<\infty$ for some $m\ge0$. The measures
+$g\,\mathfrak m$ with $g\in L^1(\mathfrak m)$ are the sums of an absolutely continuous finite measure and a finite measure carried by $\mathbb Z$. This class is closed
+under convolution, because the convolution of an absolutely continuous measure with any finite measure is absolutely continuous and
+$\delta_i*\delta_{i'}=\delta_{i+i'}$. So for $g,h\in L^1(\mathfrak m)$ there is a unique $g\star h\in L^1(\mathfrak m)$ with
+$(g\mathfrak m)*(h\mathfrak m)=(g\star h)\mathfrak m$, the space $L^1(\mathfrak m)$ is a commutative Banach algebra for $\star$, and $\widehat{fg}=\hat f\star\hat g$. In this convention a Lebesgue density contributes zero at \emph{every} integer, including zero. At these points the values record the atomic masses alone. Explicitly, for almost every $k$,
+\begin{equation}\label{nl:star}
+(g\star h)(k)=
+\begin{cases}
+\displaystyle\int_{\mathbb R}g(k-k')h(k')\,dk'+\sum_{i\in\mathbb Z}\bigl(g(k-i)h(i)+g(i)h(k-i)\bigr),&k\notin\mathbb Z,\\[3mm]
+\displaystyle\sum_{i\in\mathbb Z}g(k-i)h(i),&k\in\mathbb Z.
+\end{cases}
+\end{equation}
+Integrals written as $\int g(k-k')h(k')\,d\mathfrak m(k')$ have to be read as $(g\star h)(k)$. Read literally, they would omit the terms $g(i)h(k-i)$ for
+$k\notin\mathbb Z$ and contain an integral which does not belong there for $k\in\mathbb Z$. The function $1_{\{0\}}$ is the unit of the algebra, and $g^{\star0}=1_{\{0\}}$. For $\rho\ge0$ let
+$[g]_\rho=\int e^{\rho|k|}|g(k)|\,d\mathfrak m(k)$. From \eqref{nl:star} we read off: if $g,h\ge0$ and $w,w_1,w_2\ge0$ are measurable functions on $\mathbb R$, then (with $\star$ defined by \eqref{nl:star}, with values in $[0,\infty]$)
+\begin{equation}\label{nl:weight}
+w(k+k')\le w_1(k)w_2(k')\ \text{ for all }k,k'\quad\Longrightarrow\quad w\cdot(g\star h)\le(w_1g)\star(w_2h) .
+\end{equation}
+In particular $[g\star h]_\rho\le[g]_\rho[h]_\rho$. For $g\ge0$ with $[g]_\rho\le\frac1{32}$ we put
+\begin{equation}\label{nl:EE}
+\mathfrak E(g)=\sum_{q=0}^\infty16^q\,g^{\star q},\qquad\text{so that}\quad[\mathfrak E(g)]_\rho\le2 .
+\end{equation}
+Since $n^a8^n\le C_a16^{n-2}$ for $n\geq 2$, we have for every fixed $a\ge0$
+\begin{equation}\label{nl:sum}
+\sum_{n\ge2}n^a8^n\,g^{\star(n-2)}\le C_a\,\mathfrak E(g).
+\end{equation}
+
+To a function $f$ we attach the functions of $k$
+\[
+\sigma_m(f)(k)=|\hat f(k)|_{C^m},\qquad \ell_m(f)(k)=(1+\lambda|k|)\,|\hat f(k)|_{C^m},\qquad
+\tau(f)(k)=|\phi\hat f(k)|_{L^2(E)},
+\]
+where $\tau(f)\le\sqrt2\,\sigma_0(f)$, and the norms (the weighted one taken on equivalence classes modulo $\phi^2dy$)
+\[
+|f|_{(a,m),\rho}=\bigl[(1+\lambda|\cdot|)^a\sigma_m(f)\bigr]_\rho,\qquad |f|_{v,\rho}=[\tau(f)]_\rho ,
+\]
+so that $|f|_{(0,m),\rho}=[\sigma_m(f)]_\rho$, $|f|_{(1,m),\rho}=[\ell_m(f)]_\rho$, and $|f|_{0,\rho}=|f|_{(0,0),\rho}$. We shall use without comment that
+\[
+\sigma_0(\partial_y^if)\le\sigma_i(f),\quad\ell_1(\partial_y^if)\le\ell_{i+1}(f),\quad\sigma_0(\lambda\partial_x\partial_y^if)\le\ell_i(f),\quad
+\sigma_m\le\ell_m,\quad \ell_m\le\ell_{m+1} .
+\]
+A product of functions of $k$ with respect to $\star$ is written $\prod^\star$. All inequalities between functions of $k$ are understood for $\mathfrak m$-almost every $k$.
+
+\begin{lemma}\label{nl:push}
+Let $X$ be a complex Banach space and let $M:\mathbb R^n\to X$ be strongly $\mathfrak m^{\otimes n}$-measurable with
+$|M(k_1,\dots,k_n)|_X\le\prod_lg_l(k_l)$, $0\le g_l\in L^1(\mathfrak m)$. There is $M^\sharp\in L^1(\mathfrak m;X)$ such that
+\[
+\int_{\mathbb R^n}e^{i(k_1+\dots+k_n)x}M\,d\mathfrak m^{\otimes n}=\int_{\mathbb R}e^{ikx}M^\sharp(k)\,d\mathfrak m(k)\qquad(x\in\mathbb R).
+\]
+If $N$ is a continuous seminorm on $X$ and $N(M(k_1,\dots,k_n))\le\prod_lh_l(k_l)$ with measurable $h_l\ge0$, then
+$N(M^\sharp)\le h_1\star\dots\star h_n$ almost everywhere (the right-hand side is defined by \eqref{nl:star} with values in $[0,\infty]$).
+\end{lemma}
+\begin{proof}
+We have $\mathfrak m^{\otimes n}=\sum_S\mathfrak m_S$, where $S$ runs over the subsets of $\{1,\dots,n\}$ and where under $\mathfrak m_S$ the variables
+$k_l$, $l\in S$, run over $\mathbb Z$ with the counting measure and the other ones over $\mathbb R$ with the Lebesgue measure. If $S\neq\{1,\dots,n\}$, use
+$k=k_1+\dots+k_n$ as a new variable in place of the first $k_l$ with $l\notin S$. By Fubini's theorem the contribution of $\mathfrak m_S$ is
+$\int e^{ikx}M_S(k)\,dk$, where $M_S(k)$ is the integral of $M$ over the remaining $n-1$ variables, which is absolutely convergent for almost every $k$. If
+$S=\{1,\dots,n\}$, the contribution is $\sum_{k\in\mathbb Z}e^{ikx}M_S(k)$ with $M_S(k)$ equal to the sum of $M$ over the integers with $k_1+\dots+k_n=k$.
+Let $M^\sharp=\sum_{S\ne\{1,\dots,n\}}M_S$ on $\mathbb R\setminus\mathbb Z$ and $M^\sharp=M_{\{1,\dots,n\}}$ on $\mathbb Z$. For the scalar function $\prod_lh_l$ in place of $M$ the same
+formulas give the density $h_1\star\dots\star h_n$, compare \eqref{nl:star}. The last assertion follows from $N(\int M)\le\int N(M)$.
+\end{proof}
+
+\begin{remark}[Parameters]\label{nl:param}
+All functions may depend in addition on a parameter $s$ in an interval $J$, and so may $\lambda=\lambda(s)$, if $\lambda$ is continuous and
+$\hat f\in L^1(\mathfrak m;C_b(J;C^m(E)))$, that is, if $\sup_s$ is taken inside the integral over $k$, also in the smallness assumptions. Wherever $\sigma_i(f)$ or $\ell_i(f)$ occurs below, it is then assumed that
+this function of $k$ belongs to $L^1(\mathfrak m)$ after the supremum over $s$ has been taken. The multilinear expressions below depend continuously on $\lambda$ and
+on the values $\hat f_l(k_l)$, so Lemma \ref{nl:push} can be applied with $X=C(J_0;C^m(E))$ for every compact interval $J_0\subset J$. The functions $M^\sharp$ belonging to different $J_0$ are compatible, and they are bounded by
+the same function of $k$. The function $M^\sharp(k)$ is then given, for all $k$ outside a null set which does not
+depend on $s$, by absolutely convergent integrals, and all the inequalities of this section hold for these $k$ \emph{and for every $s\in J$}, with all quantities taken at the same $s$.
+Weights can be inserted afterwards by means of \eqref{nl:weight} and of
+$\sup_s\,(g(s,\cdot)\star h(s,\cdot))\le(\sup_sg)\star(\sup_sh)$ for $g,h\ge0$. For instance, if $\tau(f)\le m\star\tau(z)$ for every $s$, then for all functions $W(s)>0$ and $\rho(s)\ge0$
+\[
+\sup_sW^{-1}e^{\rho|k|}\tau(f)\le\Bigl(\sup_se^{\rho|\cdot|}m\Bigr)\star\Bigl(\sup_sW^{-1}e^{\rho|\cdot|}\tau(z)\Bigr).
+\]
+To justify measurability even for arbitrary weights of time, take a countable dense subset of the graph
+$\{(s,W(s)^{-1},\rho(s)):s\in J\}$ in $J\times\mathbb R^2$. At each frequency where the underlying coefficients depend continuously on time, the weighted quantities are continuous on this graph. Their suprema over its countable subset are therefore the full suprema. In particular one can intersect the corresponding countably many full-measure frequency sets before taking the supremum.
+A further weight $\varpi(k)$ which is not submultiplicative can be applied to this inequality directly.
+\end{remark}
+
+\subsection{Kernels}\label{nl:s:ker}
+
+\begin{lemma}\label{nl:ker}
+Let $z=(r,v)\ne0$ and let $i\ge0$ be an integer.
+\begin{itemize}
+\item[(a)] $G(r,\cdot)$ extends to a holomorphic function in a neighbourhood of $\{\zeta\in\mathbb C:|\zeta-v|\le\frac14|z|\}$, and
+$|\partial_v^iG(r,v)|\le2c_\alpha\,i!\,4^i|z|^{-\alpha-i}$.
+\item[(b)] If $|r|\ge4$ and $|v|\le3$, then $|\partial_v^iG(r,v)|\le C\,i!\,4^i|r|^{-\alpha-2}$ for $i\ge1$, and $|G(r,v)-G(r,0)|\le C|r|^{-\alpha-2}$.
+\item[(c)] If $8\le d<\infty$ and $|v|\le4$, then $G_d(r,v)=\varrho(r/d)G(r,v)$ and $\Gamma_d(r,v)=\varrho(r/d)\Gamma(r,v)$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) If $h\in\mathbb C$ and $|h|\le\frac14|z|$, then $|r^2+(v+h)^2-|z|^2|\le2|v||h|+|h|^2\le\frac9{16}|z|^2$. So the real part of $r^2+(v+h)^2$ is at
+least $\frac7{16}|z|^2$, and $|c_\alpha(r^2+(v+h)^2)^{-\alpha/2}|\le c_\alpha(\frac{16}7)^{\alpha/2}|z|^{-\alpha}\le2c_\alpha|z|^{-\alpha}$. Use Cauchy's inequality on the circle
+$|h|=\frac14|z|$. (b) For $i\ge2$ this follows from (a), since $|z|\ge|r|\ge4$. For $i=1$ we have
+$|\partial_vG|=\alpha c_\alpha|v||z|^{-\alpha-2}\le3\alpha c_\alpha|r|^{-\alpha-2}$, and this also gives the last inequality. (c) Here $|v/d|\le\frac12$.
+\end{proof}
+
+For $\kappa\in\mathbb R\setminus\{0\}$ and $v\in\mathbb R$ let
+\[
+G_\kappa(v)=G_{\kappa,\infty}(v)=\lim_{R\to\infty}\int_{-R}^Re^{-i\kappa r}G(r,v)\,dr ,
+\]
+and for $8\le d<\infty$, $\kappa\in\mathbb R$, $|v|\le4$ let $G_{\kappa,d}(v)=\int_{\mathbb R}e^{-i\kappa r}G_d(r,v)\,dr$. Put $\gamma_d(\kappa)=G_{\kappa,d}(0)$ and $\gamma=\gamma_\infty$.
+
+\begin{lemma}\label{nl:Gk}\leavevmode
+\begin{itemize}
+\item[(a)] Let $\kappa\neq0$. The limit exists, and with a constant $c'_\alpha>0$
+\begin{equation}\label{nl:subord}
+G_\kappa(v)=c_\alpha'\sqrt\pi\int_0^\infty t^{\frac{\alpha-3}2}\,e^{-\kappa^2/(4t)-tv^2}\,dt .
+\end{equation}
+Hence $G_\kappa$ is continuous, even in $\kappa$ and in $v$, positive, nonincreasing in $|v|$, and
+$\gamma(\kappa)=g_\alpha|\kappa|^{-(1-\alpha)}$, $\int_{\mathbb R}G_\kappa\,dv=g_\alpha'|\kappa|^{-(2-\alpha)}$ with constants $g_\alpha,g_\alpha'\in(0,\infty)$.
+\item[(b)] For $8\le d\le\infty$, $\kappa\ne0$ and $0<|v|\le3$ we have $|\partial_vG_{\kappa,d}(v)|\le C|v|^{-\alpha}$, and therefore $|G_{\kappa,d}(v)-\gamma_d(\kappa)|\le C|v|^{1-\alpha}$.
+\item[(c)] For $8\le d<\infty$, $\kappa\ne0$, $|v|\le3$ and integers $i,N\ge0$
+\begin{align}
+\bigl|\partial_v^i\bigl(G_{\kappa,d}(v)-G_\kappa(v)-\gamma_d(\kappa)+\gamma(\kappa)\bigr)\bigr|&\le C_i\,d^{-1-\alpha},\label{nl:Gdiff}\\
+|\gamma_d(\kappa)-\gamma(\kappa)|&\le C_N|\kappa|^{-(1-\alpha)}(1+|\kappa|d)^{-N}.\label{nl:gdiff}
+\end{align}
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) Write $c_\alpha|z|^{-\alpha}=c'_\alpha\int_0^\infty t^{\alpha/2-1}e^{-t|z|^2}dt$. For $\eta>0$ Fubini's theorem gives
+\[
+I_\eta:=\int_{\mathbb R}e^{-i\kappa r-\eta r^2}G(r,v)\,dr=c'_\alpha\sqrt\pi\int_0^\infty t^{\alpha/2-1}e^{-tv^2}b(t+\eta)\,dt,\qquad b(u)=u^{-1/2}e^{-\kappa^2/(4u)} .
+\]
+Since $b(t+\eta)\le\min(C_\kappa,t^{-1/2})$ and $t^{\alpha/2-1}\min(C_\kappa,t^{-1/2})$ is integrable on $(0,\infty)$, the right-hand side tends to the right-hand side of
+\eqref{nl:subord} as $\eta\to0$. For $\eta\ge0$ the function $r\mapsto e^{-\eta r^2}G(r,v)$ is positive and nonincreasing on $(0,\infty)$. By the second mean value theorem
+\[
+\Bigl|\int_{R<|r|<R'}e^{-i\kappa r-\eta r^2}G(r,v)\,dr\Bigr|\le\frac{4c_\alpha R^{-\alpha}}{|\kappa|}\qquad(0<R<R').
+\]
+So the limit defining $G_\kappa(v)$ exists, and it is equal to $\lim_{\eta\to0}I_\eta$. The remaining statements follow from \eqref{nl:subord}; for the last two substitute $t=\kappa^2u$ and use
+$\int e^{-tv^2}dv=\sqrt{\pi/t}$. With $c_\alpha'=c_\alpha/\Gamma(\alpha/2)$ the change $t=1/(4u)$ in \eqref{nl:subord} gives exactly \eqref{fr:G} for $|\kappa|$.
+
+(b) For $d=\infty$ differentiate \eqref{nl:subord}: $|\partial_vG_\kappa(v)|\le C|v|\int_0^\infty t^{(\alpha-1)/2}e^{-tv^2}dt=C|v|^{-\alpha}$. For $d<\infty$ use Lemma \ref{nl:ker}(c) and
+$\int|\partial_vG(r,v)|\,dr=\alpha c_\alpha|v|\int(r^2+v^2)^{-(\alpha+2)/2}dr=C|v|^{-\alpha}$. Since $G_{\kappa,d}$ is continuous at $v=0$, the second claim follows by integration.
+
+(c) By Lemma \ref{nl:ker}(c) the function in \eqref{nl:Gdiff} is $-\int e^{-i\kappa r}(1-\varrho(r/d))(G(r,v)-G(r,0))\,dr$. Here $|r|\ge d/2\ge4$, so by Lemma
+\ref{nl:ker}(b) the integral and its derivatives with respect to $v$ converge absolutely and are at most $C_i\int_{d/2}^\infty r^{-\alpha-2}dr$. Next,
+$\gamma_d(\kappa)-\gamma(\kappa)=-\lim_R\int_{-R}^Re^{-i\kappa r}(1-\varrho(r/d))c_\alpha|r|^{-\alpha}dr$. If $|\kappa|d\ge1$ we integrate by parts $N+1$ times. The derivative of order $N+1$ of
+$(1-\varrho(r/d))|r|^{-\alpha}$ vanishes for $|r|\le d/2$ and is at most $C_N|r|^{-\alpha-N-1}$. So the difference is at most
+$C_N|\kappa|^{-N-1}d^{-\alpha-N}=C_N|\kappa|^{-(1-\alpha)}(|\kappa|d)^{-N-\alpha}$. If $|\kappa|d\le1$, then $|\gamma_d(\kappa)|\le2\int_0^dc_\alpha r^{-\alpha}dr\le Cd^{1-\alpha}\le C|\kappa|^{-(1-\alpha)}$, and
+$\gamma(\kappa)$ satisfies the same bound.
+\end{proof}
+
+\begin{lemma}\label{nl:U}\leavevmode
+\begin{itemize}
+\item[(a)] For $y\in\mathbb R$ the integral $U(y)=\int_{\mathbb R}dr\int_Ep(y')\bigl(G(r,y-y')-G(r,0)\bigr)dy'$ converges absolutely, and
+\begin{equation}\label{nl:Uform}
+U(y)=-g_0\int_Ep(y')|y-y'|^{1-\alpha}dy',\qquad g_0=c_\alpha\int_{\mathbb R}\bigl(|u|^{-\alpha}-(1+u^2)^{-\alpha/2}\bigr)du\in(0,\infty).
+\end{equation}
+$U$ is smooth and odd, and $jU\ge c_U:=g_0(1.8^{1-\alpha}-0.2^{1-\alpha})>0$ on $E$.
+\item[(b)] For $8\le d<\infty$ let $U_d(y)=\int_{\mathbb R}dr\int_Ep(y')G_d(r,y-y')\,dy'$, $y\in E$, and let $U_\infty=U$. Then $|U_d-U|_{C^m(E)}\le C_md^{-1-\alpha}$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) For fixed $w\ne0$ we have $\int(G(r,w)-G(r,0))dr=-g_0|w|^{1-\alpha}$ by scaling, and the integrand does not change sign. The integral is finite by the local integrability of $|r|^{-\alpha}$ and the $O_w(|r|^{-\alpha-2})$ bound at infinity. This gives absolute convergence and \eqref{nl:Uform}, with $g_0=C_\alpha$ by the heat kernel computation in Section \ref{fr:setting}. Since
+$p\in C^\infty_c(\mathbb R)$ is odd, $U$ is smooth and odd. For $y\in E_+$ the oddness of $p$ gives
+$U(y)=g_0\int_{E_+}p(y')(|y+y'|^{1-\alpha}-|y-y'|^{1-\alpha})dy'$, where $y+y'\ge2-2\varepsilon_0\ge1.8$ and $|y-y'|\le2\varepsilon_0\le0.2$.
+(b) Since $\int p=0$ and $|y-y'|\le2.2$, Lemma \ref{nl:ker}(c) gives
+\[
+U_d(y)-U(y)=-\int_{\mathbb R}dr\,(1-\varrho(r/d))\int_Ep(y')\bigl(G(r,y-y')-G(r,0)\bigr)dy' .
+\]
+The integrand vanishes for $|r|<d/2$. Use Lemma \ref{nl:ker}(b) for the integrand and its derivatives in $y$.
+\end{proof}
+
+\subsection{Multilinear forms}\label{nl:s:mult}
+Fix $8\le d\le\infty$ and $n\ge2$. Let $q$ be a continuous function on $\mathbb R$ with $q=0$ outside $E$. For $k_1,\dots,k_n\in\mathbb R$ and functions $a_1,\dots,a_n$ on $E$ satisfying the regularity hypotheses of Lemma \ref{nl:mult}, put
+\begin{equation}\label{nl:M}
+\begin{gathered}
+M_n[q;a_1,\dots,a_n](y)=-\frac1{n!}\int_{\mathbb R}dr\int_Eq(y')\,\partial_v^{n-1}G_d(r,y-y')\prod_{l=1}^n\Delta_l\;dy',\\
+\Delta_l=\Delta_l(r,y,y')=a_l(y)-e^{-i\lambda k_lr}a_l(y') .
+\end{gathered}
+\end{equation}
+The dependence on $k_1,\dots,k_n$, $\lambda$ and $d$ is not displayed.
+
+\begin{lemma}\label{nl:mult}
+Let $l_1\ne l_2$ be two of the indices $1,\dots,n$. Let $a_{l_1},a_{l_2}\in C^0(E)$, $a_l\in C^1(E)$ for the other indices, and
+$\Pi=\prod_{l\ne l_1,l_2}(1+\lambda|k_l|)|a_l|_{C^1}$. The integral \eqref{nl:M} converges absolutely, $M_n[q;a_1,\dots,a_n]$ is an element of $C^0(E)$ which depends continuously on
+the $a_l$, on the $k_l$ and on $\lambda$, and
+\begin{align}
+\bigl|M_n[q;a_1,\dots,a_n]\bigr|_{C^0}&\le C8^n\,|q|_{C^0}\,|a_{l_1}|_{C^0}|a_{l_2}|_{C^0}\,\Pi,\label{nl:Msup}\\
+\bigl|\phi M_n[q;a_1,\dots,a_n]\bigr|_{L^2(E)}&\le C8^nB\,|\phi a_{l_1}|_{L^2(E)}|a_{l_2}|_{C^0}\,\Pi\qquad\text{if }|q|\le B\phi.\label{nl:ML2}
+\end{align}
+If $d<\infty$ and $M_n^\infty$ is defined with $G$ instead of $G_d$, then
+\begin{align}
+\bigl|M_n[q;a_1,\dots,a_n]-M_n^\infty[q;a_1,\dots,a_n]\bigr|_{C^0}&\le C8^nd^{-1-\alpha}\,|q|_{C^0}\prod_l|a_l|_{C^0},\label{nl:Mdsup}\\
+\bigl|\phi(M_n-M_n^\infty)[q;a_1,\dots,a_n]\bigr|_{L^2(E)}&\le C8^nd^{-1-\alpha}B\,|\phi a_{l_1}|_{L^2(E)}\prod_{l\ne l_1}|a_l|_{C^0}\qquad\text{if }|q|\le B\phi.\label{nl:MdL2}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $y,y'\in E$ and $z=(r,y-y')$. Then
+\begin{equation}\label{nl:Delta}
+|\Delta_l|\le|a_l(y)|+|a_l(y')|\le2|a_l|_{C^0},\qquad|\Delta_l|\le2|z|\,(1+\lambda|k_l|)\,|a_l|_{C^1}.
+\end{equation}
+To see the second inequality write $|\Delta_l|\le|a_l(y)-a_l(y')|+|1-e^{-i\lambda k_lr}||a_l(y')|$. The last term is at most $\lambda|k_l||r||a_l|_{C^0}$. The first one is at most
+$|y-y'||a_l'|_{C^0}$ if $y,y'$ belong to the same component of $E$. Otherwise $|y-y'|\ge1.8$ and it is at most
+$2|a_l|_{C^0}\le\frac{10}9|y-y'||a_l|_{C^0}$.
+
+Since $|y-y'|\le2.2$, Lemma \ref{nl:ker}(c) shows that $\partial_v^{n-1}G_d(r,y-y')=\varrho(r/d)\,\partial_v^{n-1}G(r,y-y')$. We use the first inequality in \eqref{nl:Delta} for $l=l_1,l_2$, the second one for the other
+indices, and Lemma \ref{nl:ker}(a). The integrand of \eqref{nl:M}, including the factor $1/n!$, is therefore at most
+\[
+\frac{2c_\alpha4^{n-1}}n|z|^{-\alpha-n+1}\cdot2^n|z|^{n-2}\,|q(y')||a_{l_1}|_{C^0}|a_{l_2}|_{C^0}\Pi\le c_\alpha8^n|z|^{-1-\alpha}\,|q(y')||a_{l_1}|_{C^0}|a_{l_2}|_{C^0}\Pi .
+\]
+Because $\alpha>0$ and $\alpha<1$,
+\begin{equation}\label{nl:om}
+\int_{\mathbb R}|(r,v)|^{-1-\alpha}dr=C|v|^{-\alpha},\qquad\int_{|v|\le3}|v|^{-\alpha}dv<\infty .
+\end{equation}
+This proves the absolute convergence and \eqref{nl:Msup}. For \eqref{nl:ML2} we use $|\Delta_{l_1}|\le|a_{l_1}(y)|+|a_{l_1}(y')|$ instead. Since $|q|\le B\phi$ and $\phi\le C$ we have
+$\phi(y)|q(y')|\,(|a_{l_1}(y)|+|a_{l_1}(y')|)\le CB\,(\phi(y)|a_{l_1}(y)|+\phi(y')|a_{l_1}(y')|)$, so that
+\[
+\phi(y)|M_n(y)|\le C8^nB\,|a_{l_2}|_{C^0}\Pi\int_E|y-y'|^{-\alpha}\bigl(\phi(y)|a_{l_1}(y)|+\phi(y')|a_{l_1}(y')|\bigr)dy',
+\]
+and \eqref{nl:ML2} follows from Schur's test. For the continuity in $y$ substitute $y'=y-v$. The integrand becomes a function of $(r,v)$, $|v|\le2.2$, which for fixed $(r,v)$, $v\ne0$, is continuous in $y$ because $q$ vanishes outside
+$E$, and it is dominated by a multiple of $|(r,v)|^{-1-\alpha}$. The continuity in the $a_l$ follows from the multilinearity and from \eqref{nl:Msup}. If $\lambda$ and the $k_l$ are replaced by $\lambda'$ and $k_l'$, we write the difference of the products $\prod_l\Delta_l$ as a telescoping sum. In each term one of the factors is
+$(e^{-i\lambda'k_l'r}-e^{-i\lambda k_lr})a_l(y')$. This is at most $\min(2,|\lambda'k'_l-\lambda k_l||r|)\,|a_l|_{C^0}$, so that it satisfies bounds as in \eqref{nl:Delta} and tends to zero for every $r$, uniformly in $y,y'$. The claim follows by dominated
+convergence, where the majorant depends on $(r,v)$ only.
+
+In \eqref{nl:Mdsup}, \eqref{nl:MdL2} the kernel is $-(1-\varrho(r/d))\,\partial_v^{n-1}G(r,y-y')$. It vanishes for $|r|\le d/2$, and for $|r|\ge d/2\ge4$ it is at most $C(n-1)!\,4^n|r|^{-\alpha-2}$ by Lemma \ref{nl:ker}(b), since
+$n-1\ge1$. We use the first bound in \eqref{nl:Delta} for all $l$ and $\int_{|r|\ge d/2}|r|^{-\alpha-2}dr\le Cd^{-1-\alpha}$.
+\end{proof}
+
+\begin{lemma}\label{nl:leib}
+Let $m\ge1$, let $q\in C^m(\mathbb R)$ vanish outside $E$, and let $a_1,\dots,a_n\in C^m(E)$. Then $M_n[q;a_1,\dots,a_n]\in C^m(E)$ and
+\begin{equation}\label{nl:leibeq}
+\partial_y^mM_n[q;a_1,\dots,a_n]=\sum_{m_0+\dots+m_n=m}\frac{m!}{m_0!\cdots m_n!}\,M_n\bigl[q^{(m_0)};a_1^{(m_1)},\dots,a_n^{(m_n)}\bigr].
+\end{equation}
+Moreover $\lambda(k_1+\dots+k_n)M_n[q;a_1,\dots,a_n]=\sum_{l=1}^nM_n[q;a_1,\dots,\lambda k_la_l,\dots,a_n]$.
+\end{lemma}
+\begin{proof}
+The last statement is clear. For \eqref{nl:leibeq} it is enough to treat $m=1$ and to iterate. Indeed, a term of order $m_0+\dots+m_n<m$ contains only functions $q^{(m_0)}\in C^1(\mathbb R)$ and $a_l^{(m_l)}\in C^1(E)$. Let $m=1$.
+With $y'=y-v$,
+\[
+M_n[q;a_1,\dots,a_n](y)=-\frac1{n!}\int_{\mathbb R}dr\int_{|v|\le2.2}\partial_v^{n-1}G_d(r,v)\,Q(y;r,v)\,dv ,
+\]
+where $Q(y;r,v)=q(y-v)\prod_l\bigl(a_l(y)-e^{-i\lambda k_lr}a_l(y-v)\bigr)$ if $y-v\in E$, and $Q=0$ otherwise. Since $q$ and $q'$ vanish on $\mathbb R\setminus E$ and on $\partial E$, the function $Q$ is of class $C^1$ in $y\in E$, and
+\[
+\partial_yQ=q'(y-v)\prod_l\Delta_l+q(y-v)\sum_{l}\bigl(a_l'(y)-e^{-i\lambda k_lr}a_l'(y-v)\bigr)\prod_{l'\ne l}\Delta_{l'} .
+\]
+Here $|\Delta_l|\le K\min(1,|z|)$, $z=(r,v)$, by \eqref{nl:Delta}, with $K$ depending on the $a_l$ and on $\lambda k_l$. Hence
+$|\partial_v^{n-1}G_d\,\partial_yQ|\le K'|z|^{-\alpha-n+1}\min(1,|z|)^{n-1}\le K'\min(|z|^{-\alpha},|z|^{-1-\alpha})$, which is integrable on $\mathbb R\times[-2.2,2.2]$. So we may
+differentiate under the integral sign, and the result is \eqref{nl:leibeq} with $m=1$.
+\end{proof}
+
+\paragraph{Domain of the multilinear expressions.}
+For \eqref{nl:Dn} and \eqref{nl:Dnx} we assume throughout that for some distinct $l_1,l_2$ the coefficients of $f_{l_1},f_{l_2}$ are strongly measurable with values in $C^0(E)$, those of the other factors with values in $C^1(E)$, and that
+\[
+ \sigma_0(f_{l_1}),\ \sigma_0(f_{l_2}),\ \ell_1(f_l)\ (l\ne l_1,l_2)
+ \quad\text{belong to }L^1(\mathfrak m).
+\]
+These hypotheses include the full atoms of $\mathfrak m$. Write
+\[
+ H(k_1,\ldots,k_n)=\sigma_0(f_{l_1})(k_{l_1})\sigma_0(f_{l_2})(k_{l_2})
+       \prod_{l\ne l_1,l_2}\ell_1(f_l)(k_l).
+\]
+At fixed $x,y$, the absolute value of the full integrand, including $1/n!$, after $v=y-y'$ and extension by zero outside $y-v\in E$, is bounded by
+\[
+ c_\alpha 8^n |q|_{C^0}\,1_{\{|v|\le 3\}} |(r,v)|^{-1-\alpha}\,H(k_1,\ldots,k_n)
+\]
+by the proof of Lemma \ref{nl:mult}. Its integral in $r,v,k_1,\ldots,k_n$ is finite by \eqref{nl:om} and Tonelli's theorem, since the integral of $H$ is the product of the indicated $L^1$ norms. This bound is uniform in $x,y$. Continuity in Lemma \ref{nl:mult} also gives strong measurability and absolute Bochner integrability of the resulting $C^0(E)$-valued coefficient. We may therefore set
+\begin{equation}\label{nl:Dn}
+\mathcal D_n[q](f_1,\dots,f_n)(x,y)=\int_{\mathbb R^n}e^{i(k_1+\dots+k_n)x}M_n[q;\hat f_1(k_1),\dots,\hat f_n(k_n)](y)\,d\mathfrak m^{\otimes n},\qquad \mathcal D_n=\mathcal D_n[p].
+\end{equation}
+Fubini's theorem now gives the equivalent formula
+\begin{equation}\label{nl:Dnx}
+-\frac1{n!}\int_{\mathbb R}dr\int_Eq(y')\,\partial_v^{n-1}G_d(r,y-y')\prod_{l=1}^n\bigl(f_l(x,y)-f_l(x-\lambda r,y')\bigr)dy' .
+\end{equation}
+The form $\mathcal D_n[q]$ is symmetric. By Lemmas \ref{nl:push} and \ref{nl:mult}, with \eqref{nl:pprime} for the second line,
+\begin{align}
+\sigma_0\bigl(\mathcal D_n[q](f_1,\dots,f_n)\bigr)&\le C8^n|q|_{C^0}\,\sigma_0(f_{l_1})\star\sigma_0(f_{l_2})\star\prod_{l\ne l_1,l_2}^\star\ell_1(f_l),\label{nl:sup}\\
+\tau\bigl(\mathcal D_n[q](f_1,\dots,f_n)\bigr)&\le C8^n\,\tau(f_{l_1})\star\sigma_0(f_{l_2})\star\prod_{l\ne l_1,l_2}^\star\ell_1(f_l)\qquad(q=p\text{ or }q=p')\label{nl:L2}
+\end{align}
+for every pair satisfying the domain conditions above. The output measure is carried by sums $k_1+\dots+k_n$ with $k_l\in\operatorname{supp}\hat f_l$, so its closed support lies in the closure of this sum set.
+
+\emph{Test of the domain.} For $n=3$, $d=8$, $q=p$ choose $a\in\operatorname{int}E_+$ with $p(a)>0$. Take the three factors equal to $j(y)\bigl||y|-a\bigr|^{\alpha/3}$. These are continuous on $E$ and supported at horizontal frequency zero. At $y=a$ and $v=a-y'$ small the product of the differences is $-|v|^\alpha$. Near $(0,0)$,
+\[
+ \partial_v^2G_d(r,v)
+ =c_\alpha\alpha\,\frac{(1+\alpha)v^2-r^2}{(r^2+v^2)^{2+\alpha/2}} .
+\]
+For $0<r<\delta$, $r/4<v<r/2$ and $\delta$ small, the numerator in absolute value is at least $r^2/2$ before multiplication by $c_\alpha\alpha$, and $p(a-v)\ge p(a)/2$. The absolute integral in \eqref{nl:Dnx} dominates $c\int_0^\delta r^{-1}\,dr$. Multiplying each input by $\cos x$ leaves only the two frequencies $\pm1$. At $x=0$ the product acquires the factor $\cos^3(\lambda r)$, bounded below by $1/8$ on a smaller cone. Thus the failure for unrestricted continuous inputs persists with zero horizontal mean.
+
+\emph{Differentiated expressions.} For the first identity below suppose $m\ge1$, $q\in C^m(\mathbb R)$ and the coefficients are strongly measurable in $C^m(E)$. For the second, the derivative acts on a factor by multiplication of its coefficient by $i\lambda k_l$. In each identity assume the domain conditions for the original term and for \emph{every} term on the right, allowing the pair of indices to change from term to term. Lemma \ref{nl:leib} then gives
+\begin{equation}\label{nl:leibf}
+\begin{aligned}
+\partial_y^m\mathcal D_n[q](f_1,\dots,f_n)&=\sum_{m_0+\dots+m_n=m}\frac{m!}{m_0!\cdots m_n!}\,\mathcal D_n[q^{(m_0)}](\partial_y^{m_1}f_1,\dots,\partial_y^{m_n}f_n),\\
+\lambda\partial_x\mathcal D_n[q](f_1,\dots,f_n)&=\sum_l\mathcal D_n[q](f_1,\dots,\lambda\partial_xf_l,\dots,f_n).
+\end{aligned}
+\end{equation}
+Indeed each term with indices $m_0,\ldots,m_n$ has the same majorant with $q^{(m_0)}$ and $\partial_y^{m_l}f_l$ in place of $q$ and $f_l$. The finite sum of these integrable bounds controls the top derivative. Since $|g|_{C^m}\le C_m(|g|_{C^0}+|\partial_y^mg|_{C^0})$ on $E$, the original coefficient is Bochner integrable in $C^m(E)$, with strong measurability given by \eqref{nl:leibeq} and Lemma \ref{nl:mult}. For the horizontal derivative use $|\lambda\sum_l k_l|\le\sum_l\lambda|k_l|$ and the bound for the term with $\lambda\partial_x f_l$ at position $l$. These bounds justify differentiation under the frequency integral. The same checks apply successively to mixed derivatives.
+A factor may have more derivatives than its neighbors. In particular, a term with $m_l=m$ may use a weighted slot if that factor has one further derivative with the required bound. This extra regularity is needed only for the factor in question. There is no measurability loss in using it. For each finite $r$, $C^r(E)$ is a closed space of compatible jets in $C(E)^{r+1}$, hence Polish. The continuous injection into $C(E)$ has Borel image and a Borel inverse on that image by the Lusin--Souslin theorem \cite[Thm.~15.1 and Cor.~15.2]{Kechris}. Thus a measurable coefficient with the extra regularity almost everywhere has a strongly measurable lift, defined as zero on the exceptional set. At each fixed order take the union of the finitely many exceptional sets and set every jet of each affected input to zero there, including its value. This common null set contains no integer atom. By $\sigma$-finiteness the change leaves all product integrals unchanged.
+
+\begin{lemma}\label{nl:tame}
+Let $n\ge2$, $m\ge1$ and $m'=\max(1,m-1)$. In the following sums $S$ runs over the subsets of $\{1,\dots,n\}$ with at most $m$ elements.
+\begin{align}
+\text{\rm(a)}\quad&\ell_1(\mathcal D_n(f_1,\dots,f_n))\le Cn^28^n\,\ell_1(f_1)\star\dots\star\ell_1(f_n).\notag\\
+\text{\rm(b)}\quad&\sigma_0(\partial_y^m\mathcal D_n(f_1,\dots,f_n))\le C8^n\sum_l\sigma_0(\partial_y^mf_l)\star\prod_{l'\ne l}^\star\ell_1(f_{l'})
++C_m8^n\sum_S\prod_{l\in S}^\star\ell_{m'}(f_l)\star\prod_{l\notin S}^\star\ell_1(f_l).\notag\\
+\text{\rm(c)}\quad&\text{If $m\ge2$, then}\notag\\
+&\ell_m(\mathcal D_n(f_1,\dots,f_n))\le Cn^28^n\sum_l\ell_m(f_l)\star\prod_{l'\ne l}^\star\ell_1(f_{l'})
++C_mn8^n\sum_S\prod_{l\in S}^\star\ell_{m-1}(f_l)\star\prod_{l\notin S}^\star\ell_1(f_l).\notag
+\end{align}
+The constants $C$ do not depend on $m$ and $n$. Assume the individual factors on the right belong to $L^1(\mathfrak m)$, with the corresponding strong measurability in $C^i(E)$ at each derivative order $i$ used. Thus (a) requires $\ell_1(f_l)$, (b) requires $\ell_{m'}(f_l)$ and $\sigma_m(f_l)$, and (c) requires $\ell_m(f_l)$ for each $l$.
+\end{lemma}
+\begin{proof}
+We expand by \eqref{nl:leibf} and apply \eqref{nl:sup} to every term, with a choice of $l_1,l_2$ which depends on the term. The two factors with the indices $l_1,l_2$ are called the free factors.
+
+(a) The terms of $\mathcal D_n$, $\partial_y\mathcal D_n$, $\lambda\partial_x\mathcal D_n$ and $\lambda\partial_x\partial_y\mathcal D_n$ have the form
+$\mathcal D_n[q](g_1,\dots,g_n)$ with $q\in\{p,p'\}$, where at most two of the $g_l$ differ from $f_l$. If there is one such index, then $g_l\in\{\partial_yf_l,\lambda\partial_xf_l,\lambda\partial_x\partial_yf_l\}$. If there are two of
+them, then one $g_l$ is $\lambda\partial_xf_l$ and the other one is $\partial_yf_l$. We let these factors be free. As $\sigma_0(g_l)\le\ell_1(f_l)$ for them, every term is at most
+$C8^n\prod^\star_l\ell_1(f_l)$, and there are at most $2+3n+n^2$ terms.
+
+(b) Consider the term with the orders $m_0,\dots,m_n$. If $m_l=m$ for some $l\ge1$, then $m_0=0$ and the other orders vanish. We choose $l$ and any other index as free, and get the first sum. The coefficient of this term is one and $q=p$, so $C$ does not depend on $m$. In all other terms $m_l\le m-1$ for
+$l\ge1$. Let $S=\{l\ge1:m_l\ge1\}$, and let the free indices be those of the two largest numbers among $m_1,\dots,m_n$. For these $\sigma_0(\partial_y^{m_l}f_l)\le\ell_{m'}(f_l)$ if $l\in S$, and
+$\sigma_0(f_l)\le\ell_1(f_l)$ if $l\notin S$. If $l\in S$ is not free, then $1\le m_l\le m/3$. Thus $m\ge3$, $m_l+1\le m-1$ and $\ell_1(\partial_y^{m_l}f_l)\le\ell_{m'}(f_l)$. For given $S$ there are at most $C_m$ terms, and the
+coefficients are at most $m!$.
+
+(c) Let $0\le i\le m$. The terms of $\partial_y^i\mathcal D_n$ are covered by (b), applied with $i$ in place of $m$ (and by \eqref{nl:sup} for $i=0$), because $\sigma_0(\partial_y^if_l)\le\ell_m(f_l)$ for $i=m$ and $\le\ell_{m-1}(f_l)$ for $i<m$. The terms of
+$\lambda\partial_x\partial_y^i\mathcal D_n$ are $\mathcal D_n[p^{(m_0)}](\dots)$, where the factor with some index $l_0$ is $\lambda\partial_x\partial_y^{m_{l_0}}f_{l_0}$ and the others are $\partial_y^{m_l}f_l$, $m_0+\dots+m_n=i$. Let
+$l_0$ be free, and as the second free index take $l_1\neq l_0$ with the largest $m_l$, $l\ne l_0$. The free factors are bounded by $\ell_{m_{l_0}}(f_{l_0})$ and $\sigma_0(\partial_y^{m_{l_1}}f_{l_1})$, and the other ones by $\ell_{m_l+1}(f_l)$ with $m_l\le i/2$.
+A function $\ell_m(f_l)$ is needed in the following cases only: $m_{l_0}=m$; $m_{l_1}=m$; $m=2$ and $m_{l_1}=m_l=1$ for a third index $l$. (If $m\ge3$ then $m_l\leq m/2$ implies $m_l+1\le m-1$; if $m=2$, $i=1$ the nonfree factors have order zero.) In all these cases the other factors are bounded by
+$\ell_1$, we have $m_0=0$, and the coefficient is at most $2$. For a given index which carries $\ell_m$ there are at most $1+n+n^2$ such terms. This gives the first sum. In all the remaining terms the factors with $l\in S=\{l\ge1:m_l\ge1\}$ are bounded by $\ell_{m-1}(f_l)$ and the
+other ones by $\ell_1(f_l)$. For given $S$ there are at most $C_mn$ such terms.
+\end{proof}
+
+\subsection{The expansion of the operator}\label{nl:s:exp}
+
+\subsubsection*{The meaning of $\mathcal D$ for $d=\infty$}
+Let $V=y-y'+Z(x,y)-Z(x-\lambda r,y')$ and let $|Z|_{(0,0),0}\le\frac14$, so that $|V|\le3$. Since $\int p=0$, we have $\int_Ep(y')V\,dy'=-c_p-\langle p,Z(x-\lambda r,\cdot)\rangle$ with
+$c_p=\int_Ey'p(y')dy'$. So for $8\le d<\infty$
+\begin{equation}\label{nl:Dreg}
+\mathcal D_d(Z)(x,y)=c_p\gamma_d(0)-\int_{\mathbb R}dr\int_Ep(y')\bigl\{\Gamma_d(r,V)-VG_d(r,0)\bigr\}dy'+\int_{\mathbb R}e^{ikx}\gamma_d(\lambda k)\langle p,\hat Z(k)\rangle\,d\mathfrak m(k).
+\end{equation}
+By Lemma \ref{nl:ker}(b) and $0\le G(r,t)\le G(r,0)$,
+\begin{equation}\label{nl:Gammareg}
+|\Gamma(r,V)-VG(r,0)|\le\Bigl|\int_0^V(G(r,t)-G(r,0))\,dt\Bigr|\le C\min(|r|^{-\alpha},|r|^{-\alpha-2}).
+\end{equation}
+Our low-frequency hypothesis, abbreviated below by $\int|\lambda k|^{-(1-\alpha)}|\hat Z(k)|_{C^0}\,d\mathfrak m(k)<\infty$, means
+\[
+ \hat Z(0)=0,\qquad
+ \int_{k\ne0}|\lambda k|^{-(1-\alpha)}|\hat Z(k)|_{C^0}\,d\mathfrak m(k)<\infty .
+\]
+Under this hypothesis only the constant $c_p\gamma_d(0)$ diverges as $d\to\infty$, by \eqref{nl:Gammareg} and \eqref{nl:gdiff}. For such real $Z$ with $|Z|_{(0,0),0}\le\frac14$ we define $\mathcal D(Z)$ by \eqref{nl:Dreg} with $d=\infty$, omitting that constant and integrating the last term over $k\ne0$.
+Only $\lambda\partial_x\mathcal D$ enters the level set equation. For real $Z$ with $|Z|_{(0,0),0}\le\frac14$ and $|Z|_{(1,0),0}<\infty$ we define this operator without the low-frequency hypothesis. Differentiate the regularized integral, whose derivative is dominated, up to a constant, by
+$|Z|_{(1,0),0}|p(y')|\min(|r|^{-\alpha},|r|^{-2-\alpha})$ by Lemma \ref{nl:ker}(b) and $|V|\le3$. In the last term use the multiplier $i\kappa\gamma(\kappa)$, $\kappa=\lambda k$, extended by zero at $\kappa=0$ since its modulus is $g_\alpha|\kappa|^\alpha$. This agrees with differentiation of $\mathcal D(Z)$ whenever the latter is defined.
+
+\begin{proposition}[Expansion]\label{nl:N0}
+Let $Z$ be real and $|Z|_{(1,1),0}\le\frac1{32}$. Let $8\le d\le\infty$, and if $d=\infty$ let also $\int|\lambda k|^{-(1-\alpha)}|\hat Z(k)|_{C^0}d\mathfrak m<\infty$. The integral \eqref{nl:D}, or its substitute for $d=\infty$, converges absolutely, and
+\begin{equation}\label{nl:exp}
+\mathcal D_d(Z)=\mathcal D_d(0)+\mathcal D_d'(0)Z+\sum_{n\ge2}\mathcal D_n(Z,\dots,Z),
+\end{equation}
+where the series converges absolutely in the norm $|\cdot|_{(1,1),0}$. Here:
+\begin{itemize}
+\item[(a)] $\mathcal D_d(0)$ is a function of $y$ only, and $\partial_y\mathcal D_d(0)=-U_d$. For $d=\infty$
+\[
+\mathcal D(0)(y)=\frac{g_0}{2-\alpha}\int_Ep(y')\,(y-y')|y-y'|^{1-\alpha}\,dy' .
+\]
+\item[(b)] For almost every $k$ (and $k\ne0$ if $d=\infty$)
+\begin{equation}\label{nl:symbol}
+(\mathcal D_d'(0)f)^\wedge(k,y)=-U_d(y)\hat f(k,y)+\int_EG_{\lambda k,d}(y-y')\,p(y')\hat f(k,y')\,dy' .
+\end{equation}
+\end{itemize}
+If $d=\infty$ and nothing is assumed at low frequencies, then
+\[
+\lambda\partial_x\mathcal D(Z)=\lambda\partial_x\mathcal D'(0)Z+\lambda\partial_x\sum_{n\ge2}\mathcal D_n(Z,\dots,Z),
+\]
+where $(\lambda\partial_x\mathcal D'(0)f)^\wedge(k)$ is $i\lambda k$ times \eqref{nl:symbol} for $k\ne0$, and $0$ for $k=0$.
+\end{proposition}
+\noindent In the last statement $\mathcal D'(0)f$ itself is in general not a function of $x$, because \eqref{nl:symbol} contains the term $\gamma(\lambda k)\langle p,\hat f(k)\rangle$, which need not be integrable near $k=0$. In all that follows
+$\mathcal D'(0)f$ stands for the family of the functions \eqref{nl:symbol}, $k\ne0$, if the condition at low frequencies is not known, and only $\lambda\partial_x\mathcal D'(0)f$ is regarded as a function of $x$.
+\begin{proof}
+Let $w=y-y'$, $\delta=Z(x,y)-Z(x-\lambda r,y')$, $V=w+\delta$, and $\varrho_d(r)=\varrho(r/d)$, $\varrho_\infty=1$. Integrating \eqref{nl:Delta} over $k$ we get $|\delta|\le\frac1{16}$ and $|\delta|\le\frac1{16}|z|$, $z=(r,w)$. For
+$r\ne0$ Lemma \ref{nl:ker} yields
+\[
+\Gamma_d(r,w+\delta)=\varrho_d(r)\Bigl(\Gamma(r,w)+G(r,w)\delta+\sum_{n\ge2}\frac1{n!}\partial_v^{n-1}G(r,w)\,\delta^n\Bigr),
+\]
+and the $n$-th term of the sum is at most $C4^n|z|^{-\alpha-n+1}|\delta|^n\le C4^n16^{-(n-2)}|z|^{-1-\alpha}$. By \eqref{nl:om} we can integrate the sum term by term against $-p(y')\,dy'dr$, and we get
+$\sum_{n\ge2}\mathcal D_n(Z,\dots,Z)$, by \eqref{nl:Dnx}. The series converges in $|\cdot|_{(1,1),0}$ by Lemma \ref{nl:tame}(a).
+
+Let $d<\infty$. The first two terms are absolutely integrable, since $G_d(r,\cdot)=0$ for $|r|\ge d$ and $0\le G_d(r,w)\le c_\alpha|r|^{-\alpha}$. The first one gives $\mathcal D_d(0)(y)=-\int dr\int p\,\Gamma_d(r,y-y')dy'$, whose derivative is $-U_d$. In
+the second one insert $\delta=\int e^{ikx}(\hat Z(k,y)-e^{-i\lambda kr}\hat Z(k,y'))d\mathfrak m(k)$ and use Fubini's theorem. This gives \eqref{nl:symbol}.
+
+Let $d=\infty$. We have to subtract $(w+\delta)G(r,0)$ in the bracket. The term of order zero is then $\Gamma(r,w)-wG(r,0)$, it is absolutely integrable by \eqref{nl:Gammareg}, and by the proof of Lemma \ref{nl:U}
+\[
+-\int_Ep(y')\int_0^{y-y'}\int_{\mathbb R}(G(r,t)-G(r,0))\,dr\,dt\,dy'=g_0\int_Ep(y')\int_0^{y-y'}|t|^{1-\alpha}dt\,dy'.
+\]
+This is $\mathcal D(0)$, and its derivative is $-U$ by \eqref{nl:Uform}. The linear term is $(G(r,w)-G(r,0))\delta$, and $|G(r,w)-G(r,0)|\le C\min(|r|^{-\alpha},|r|^{-\alpha-2})$. By Fubini's theorem it contributes
+\[
+-U(y)\hat Z(k,y)+\int_E\bigl(G_{\lambda k}(y-y')-\gamma(\lambda k)\bigr)p(y')\hat Z(k,y')\,dy'
+\]
+to the transform at $k\ne0$. The last term in the definition of $\mathcal D(Z)$ adds $\gamma(\lambda k)\langle p,\hat Z(k)\rangle$, and the sum is \eqref{nl:symbol}. After an application of $\lambda\partial_x$ the same computation needs no condition at $k=0$.
+\end{proof}
+
+The signs in \eqref{nl:symbol} are such that the linearisation of $Z_s=\lambda\partial_x\mathcal D(Z)$ at $Z=0$ is $f_s=i\kappa(-Uf+G_\kappa*(pf))$, $\kappa=\lambda k$, for the mode $e^{ikx}$. By (a) and Lemma~\ref{nl:U}, $\mathcal D(0)$ is not constant, but it does not depend on $x$ and is annihilated by $\partial_x$.
+
+\subsection{Linear coupling with a background}\label{nl:s:N1}
+
+\begin{proposition}\label{nl:N1}
+Let $8\le d\le\infty$, $\rho\ge0$, and let $Z_0$ be real with $|Z_0|_{(1,1),\rho}\le\frac1{32}$. For $z$ with $[\sigma_0(z)]_0<\infty$ put
+\begin{equation}\label{nl:T}
+\mathcal Tz=\sum_{n\ge2}n\,\mathcal D_n(Z_0,\dots,Z_0,z),\qquad\mathcal T_1z=2\mathcal D_2(Z_0,z),\qquad\mathcal T_{\ge2}=\mathcal T-\mathcal T_1 .
+\end{equation}
+For real directions $z$, if $|Z_0|_{(1,1),0}<\frac1{32}$, $|z|_{(1,1),0}<\infty$, and if for $d=\infty$ also $\int|\lambda k|^{-(1-\alpha)}(|\hat Z_0(k)|_{C^0}+|\hat z(k)|_{C^0})\,d\mathfrak m(k)<\infty$, then
+$\mathcal Tz=\mathcal D_d'(Z_0)z-\mathcal D_d'(0)z$. In the other cases \eqref{nl:T} is the definition of $\mathcal T$. Let $\mathfrak n=\sigma_0(Z_0)\star\mathfrak E(\ell_1(Z_0))$, $\mathfrak n_1=\sigma_1(Z_0)\star\mathfrak E(\ell_1(Z_0))$, so that $[\mathfrak n]_\rho\le2|Z_0|_{(0,0),\rho}$ and $[\mathfrak n_1]_\rho\le2|Z_0|_{(0,1),\rho}$. The following holds for almost every $k$. Assume also $\sigma_1(z)\in L^1(\mathfrak m)$ for (b) and $\ell_1(z)\in L^1(\mathfrak m)$ for (c) and the $\ell_1$ estimate in (d).
+\begin{itemize}
+\item[(a)] $|\phi(\mathcal Tz)^\wedge(k)|_{L^2(E)}\le C\bigl(\mathfrak n\star|\phi\hat z|_{L^2(E)}\bigr)(k)$. For $\mathcal T_1$ one can replace $\mathfrak n$ by $\sigma_0(Z_0)$, and for
+$\mathcal T_{\ge2}$ by $\sigma_0(Z_0)\star\ell_1(Z_0)\star\mathfrak E(\ell_1(Z_0))$. All this is also true with $|\cdot|_{C^0}$ in place of $|\phi\,\cdot|_{L^2(E)}$ on both sides.
+\item[(b)] $|\partial_y(\mathcal Tz)^\wedge(k)|_{C^0}\le C\bigl(\mathfrak n\star|\partial_y\hat z|_{C^0}\bigr)(k)+C\bigl(\mathfrak n_1\star|\hat z|_{C^0}\bigr)(k)$, and the same is true with $|\phi\,\cdot|_{L^2(E)}$ in place of $|\cdot|_{C^0}$.
+\item[(c)] $\ell_1(\mathcal Tz)\le C\,\ell_1(Z_0)\star\mathfrak E(\ell_1(Z_0))\star\ell_1(z)$.
+\item[(d)] Let $\tilde{\mathcal T}$ belong to $\tilde Z_0$, where $|Z_0|_{(1,1),\rho}+|\tilde Z_0|_{(1,1),\rho}\le\frac1{32}$, and let $\mathfrak g=\ell_1(Z_0)+\ell_1(\tilde Z_0)$. Then
+$\tau((\mathcal T-\tilde{\mathcal T})z)\le C\sigma_0(Z_0-\tilde Z_0)\star\mathfrak E(\mathfrak g)\star\tau(z)$, the same with $\sigma_0$ instead of $\tau$, and
+$\ell_1((\mathcal T-\tilde{\mathcal T})z)\le C\ell_1(Z_0-\tilde Z_0)\star\mathfrak E(\mathfrak g)\star\ell_1(z)$.
+\end{itemize}
+\end{proposition}
+In the form in which this will be used: $|\phi(\mathcal Tz)^\wedge(k)|_{L^2}\le\int m(k-k')|\phi\hat z(k')|_{L^2}d\mathfrak m(k')$, read as in \eqref{nl:star}, with $m=C\mathfrak n$ and
+$\int e^{\rho|k|}m\,d\mathfrak m\le2C|Z_0|_{(0,0),\rho}\le2C|Z_0|_{(1,1),\rho}$, and for $\mathcal T_1$ with $m(k)=C|\hat Z_0(k)|_{C^0}\le C(1+\lambda|k|)|\hat Z_0(k)|_{C^1}$. No derivative of $z$ is lost, the constants do not depend on $\lambda$ and $d$, and $\mathcal T_1$ maps
+the frequency $k'$ to $k'+\operatorname{supp}\hat Z_0$. By (a) and by density, $\mathcal T$ extends to all $z$ with $\hat z\in L^1(\mathfrak m;L^2(E;\phi^2dy))$.
+\begin{proof}
+By the multilinearity, the part of $\sum_n\mathcal D_n(Z_0+z,\dots,Z_0+z)$ which is linear in $z$ is the series in \eqref{nl:T}. That $(\mathcal D_d'(0)+\mathcal T)z$ is the derivative of $\mathcal D_d$ at $Z_0$ in the direction $z$, under the conditions stated above, follows from this, from \eqref{nl:exp} and from the quadratic bound for the remainder
+in Proposition \ref{nl:N2}(c), applied to $tz$ with small $t$.
+
+(a) In \eqref{nl:L2} and \eqref{nl:sup} take $q=p$, $l_1$ the index of $z$, and $l_2$ the index of one factor $Z_0$. The $n$-th term is at most $Cn8^n\sigma_0(Z_0)\star\ell_1(Z_0)^{\star(n-2)}\star\tau(z)$, and similarly with $\sigma_0(z)$. Sum by
+\eqref{nl:sum}. For $\mathcal T_1$ only $n=2$ occurs, and for $\mathcal T_{\ge2}$ only $n\ge3$.
+
+(b) By \eqref{nl:leibf}
+\begin{align*}
+\partial_y\mathcal D_n(Z_0,\dots,Z_0,z)={}&\mathcal D_n[p'](Z_0,\dots,Z_0,z)+(n-1)\mathcal D_n(\partial_yZ_0,Z_0,\dots,Z_0,z)\\
+&+\mathcal D_n(Z_0,\dots,Z_0,\partial_yz).
+\end{align*}
+In the first and in the third term proceed as in (a). In the second one take as $l_1,l_2$ the indices of $z$ and of $\partial_yZ_0$. (c) This is Lemma \ref{nl:tame}(a). (d) $\mathcal D_n(Z_0,\dots,Z_0,z)-\mathcal D_n(\tilde Z_0,\dots,\tilde Z_0,z)$ is a sum of
+$n-1$ terms which contain $Z_0-\tilde Z_0$ and $z$ once, and otherwise $Z_0$ or $\tilde Z_0$. Use \eqref{nl:sup}, \eqref{nl:L2} with the indices of $Z_0-\tilde Z_0$ and $z$, and Lemma \ref{nl:tame}(a).
+\end{proof}
+
+\subsection{The quadratic remainder}\label{nl:s:N2}
+For real $Z_0,z$ with $|Z_0|_{(1,1),0}+|z|_{(1,1),0}\le1/32$ let
+\begin{equation}\label{nl:NN}
+\mathcal N(Z_0,z)=\sum_{n\ge2}\sum_{i=2}^n\binom ni\mathcal D_n(\underbrace{Z_0,\dots,Z_0}_{n-i},\underbrace{z,\dots,z}_i).
+\end{equation}
+Absolute convergence follows from Lemma \ref{nl:tame}(a) and the binomial theorem. The $n$-th term of this series is $\mathcal D_n(Z_0+z,\dots,Z_0+z)-\mathcal D_n(Z_0,\dots,Z_0)-n\,\mathcal D_n(Z_0,\dots,Z_0,z)$. So, if the conditions for
+$\mathcal T=\mathcal D_d'(Z_0)-\mathcal D_d'(0)$ in Proposition \ref{nl:N1} are satisfied, then
+\[
+\mathcal N(Z_0,z)=\mathcal D_d(Z_0+z)-\mathcal D_d(Z_0)-\mathcal D_d'(Z_0)z .
+\]
+For $d=\infty$ the series define $\mathcal N$ and $\mathcal T$ without any condition at low frequencies.
+
+\begin{proposition}\label{nl:N2}
+Let $8\le d\le\infty$, $\rho\ge0$, let $Z_0,z_1,z_2$ be real with $|Z_0|_{(1,1),\rho}+|z_1|_{(1,1),\rho}+|z_2|_{(1,1),\rho}\le\frac1{32}$, and put
+$\zeta=z_1-z_2$, $\mathfrak g=\ell_1(Z_0)+\ell_1(z_1)+\ell_1(z_2)$, $\mathcal R=\mathcal N(Z_0,z_1)-\mathcal N(Z_0,z_2)$. For almost every $k$
+\begin{itemize}
+\item[(a)] $\tau(\mathcal R)\le C\bigl(\sigma_0(z_1)+\sigma_0(z_2)\bigr)\star\mathfrak E(\mathfrak g)\star\tau(\zeta)$, and the same is true with $\sigma_0(\mathcal R)$ and $\sigma_0(\zeta)$ in place of $\tau(\mathcal R)$ and $\tau(\zeta)$;
+\item[(b)] $\sigma_1(\mathcal R)\le C\bigl(\ell_1(z_1)+\ell_1(z_2)\bigr)\star\mathfrak E(\mathfrak g)\star\sigma_1(\zeta)$;
+\item[(c)] $\ell_1(\mathcal R)\le C\bigl(\ell_1(z_1)+\ell_1(z_2)\bigr)\star\mathfrak E(\mathfrak g)\star\ell_1(\zeta)$.
+\end{itemize}
+In particular, with $z_1=z$, $z_2=0$ and with constants which do not depend on $\lambda$ and $d$,
+\begin{equation}\label{nl:N2norm}
+|\mathcal N(Z_0,z)|_{v,\rho}\le C|z|_{(0,0),\rho}|z|_{v,\rho},\qquad|\mathcal N(Z_0,z)|_{(1,1),\rho}\le C|z|_{(1,1),\rho}^2 ,
+\end{equation}
+\begin{equation}\label{nl:N2lip}
+\begin{aligned}
+|\mathcal N(Z_0,z_1)-\mathcal N(Z_0,z_2)|_{v,\rho}&\le C\bigl(|z_1|_{(0,0),\rho}+|z_2|_{(0,0),\rho}\bigr)|z_1-z_2|_{v,\rho},\\
+|\mathcal N(Z_0,z_1)-\mathcal N(Z_0,z_2)|_{(1,1),\rho}&\le C\bigl(|z_1|_{(1,1),\rho}+|z_2|_{(1,1),\rho}\bigr)|z_1-z_2|_{(1,1),\rho}.
+\end{aligned}
+\end{equation}
+\begin{itemize}
+\item[(d)] If also $|\tilde Z_0|_{(1,1),\rho}+|Z_0|_{(1,1),\rho}+|z|_{(1,1),\rho}\le\frac1{32}$ and $\tilde{\mathfrak g}=\ell_1(Z_0)+\ell_1(\tilde Z_0)+\ell_1(z)$, then
+\begin{align*}
+\tau\bigl(\mathcal N(Z_0,z)-\mathcal N(\tilde Z_0,z)\bigr)&\le C\sigma_0(Z_0-\tilde Z_0)\star\ell_1(z)\star\mathfrak E(\tilde{\mathfrak g})\star\tau(z),\\
+\ell_1\bigl(\mathcal N(Z_0,z)-\mathcal N(\tilde Z_0,z)\bigr)&\le C\ell_1(Z_0-\tilde Z_0)\star\ell_1(z)\star\ell_1(z)\star\mathfrak E(\tilde{\mathfrak g}).
+\end{align*}
+\end{itemize}
+\end{proposition}
+\begin{proof}
+Let $a=Z_0+z_1$, $b=Z_0+z_2$. The $n$-th term of \eqref{nl:NN} is $\mathcal D_n(Z_0+z,\dots,Z_0+z)-\mathcal D_n(Z_0,\dots,Z_0)-n\,\mathcal D_n(Z_0,\dots,Z_0,z)$. Hence
+\begin{align*}
+\mathcal R&=\sum_{n\ge2}\Bigl(\mathcal D_n(a,\dots,a)-\mathcal D_n(b,\dots,b)-n\,\mathcal D_n(Z_0,\dots,Z_0,\zeta)\Bigr)\\
+&=\sum_{n\ge2}\sum_{i=0}^{n-1}\Bigl(\mathcal D_n(\underbrace{a,\dots,a}_i,\underbrace{b,\dots,b}_{n-1-i},\zeta)-\mathcal D_n(Z_0,\dots,Z_0,\zeta)\Bigr).
+\end{align*}
+In the difference in the bracket we replace the factors $a$, $b$ one after the other by $Z_0$. So $\mathcal R$ is the sum over $n\ge2$ of $n(n-1)$ terms of the form
+\begin{equation}\label{nl:teles}
+\mathcal D_n(w_1,\dots,w_{n-2},z_\nu,\zeta),\qquad w_1,\dots,w_{n-2}\in\{a,b,Z_0\},\quad\nu\in\{1,2\},
+\end{equation}
+where $\ell_1(w_l)\le\mathfrak g$.
+
+(a) In \eqref{nl:L2} and \eqref{nl:sup} let $l_1$ be the index of $\zeta$ and $l_2$ that of $z_\nu$. Then \eqref{nl:teles} is at most $C8^n\sigma_0(z_\nu)\star\mathfrak g^{\star(n-2)}\star\tau(\zeta)$. Sum by \eqref{nl:sum}.
+
+(b) The term $\sigma_0(\mathcal R)$ was treated in (a). The derivative $\partial_y$ of \eqref{nl:teles} consists of the term with $p'$ in place of $p$, for which we argue as in (a), and of terms in which $\partial_y$ falls on a factor. If it falls on $\zeta$ or on $z_\nu$, then these two
+factors are taken as the free ones. If it falls on $w_l$, then the free factors are $\partial_yw_l$ and $\zeta$, and $z_\nu$ is estimated by $\ell_1(z_\nu)$. Hence all the terms are at most $C8^n\ell_1(z_\nu)\star\mathfrak g^{\star(n-2)}\star\sigma_1(\zeta)$, and their number is at most
+$(n+1)n^2$.
+
+(c) follows from Lemma \ref{nl:tame}(a) applied to \eqref{nl:teles}, and \eqref{nl:N2norm}, \eqref{nl:N2lip} from $[\mathfrak E(\mathfrak g)]_\rho\le2$.
+
+(d) Repeat the two successive replacements leading to \eqref{nl:teles} with $z_1=z$, $z_2=0$, first at $Z_0$ and then at $\tilde Z_0$. Match the terms by the positions of these replacements. Terms with $z_\nu=0$ vanish in both sums. Each surviving term has two fixed entries $z$ and the remaining entries are either $Z_0+z$ or $Z_0$. At the other background these entries are respectively $\tilde Z_0+z$ or $\tilde Z_0$. Thus the quadratic terms cancel. For $n\ge3$ telescope once more over the remaining $n-2$ positions. Each replacement gives the same difference $h=Z_0-\tilde Z_0$, and the unchanged entries have $\ell_1$ bounded by $\tilde{\mathfrak g}$. There are at most $n(n-1)(n-2)$ terms, counted with multiplicity.
+
+In \eqref{nl:L2} take one $z$ and $h$ free, in that order. The other $z$ contributes $\ell_1(z)$. The degree $n$ contribution to the first estimate is therefore bounded by
+\[
+ Cn^3\,8^n\,\sigma_0(h)\star\ell_1(z)\star
+ \tilde{\mathfrak g}^{\star(n-3)}\star\tau(z).
+\]
+Lemma \ref{nl:tame}(a) gives the second bound with $n^5$ in place of $n^3$ and $\ell_1$ in place of both $\sigma_0$ and $\tau$. For $a=3,5$ we have $n^a8^n\le16C_a16^{n-3}$ by the coefficient estimate preceding \eqref{nl:sum}. Summing gives the two asserted convolutions. The second majorant is integrable with weight $e^{\rho|k|}$ since $[\tilde{\mathfrak g}]_\rho\le1/32$. Thus the telescoped series converges absolutely in $|\cdot|_{(1,1),\rho}$. Its sum equals the difference of the two series by the finite identities at each degree.
+\end{proof}
+
+\begin{remark}\label{nl:lambdaw}
+The norm $|\cdot|_{(1,1),\rho}$ contains the weight $1+\lambda|k|$. This is why no power of $\lambda$ occurs. If one prefers the norm $|f|'_\rho=\int(1+|k|)e^{\rho|k|}|\hat f(k)|_{C^1}d\mathfrak m$, then
+$\min(1,\lambda)|f|'_\rho\le|f|_{(1,1),\rho}\le\max(1,\lambda)|f|'_\rho$ and \eqref{nl:N2norm} gives $|\mathcal N(Z_0,z)|'_\rho\le C\max(1,\lambda^{-1})\max(1,\lambda)^2|z|'^2_\rho$, provided $|Z_0|_{(1,1),\rho}+|z|_{(1,1),\rho}\le\frac1{32}$.
+Higher powers of the weight can be distributed by means of $(1+\lambda|k_1+\dots+k_n|)^a\le n^a\sum_l(1+\lambda|k_l|)^a$, $a\ge0$, that is,
+$(1+\lambda|\cdot|)^a(g_1\star\dots\star g_n)\le n^a\sum_l\bigl((1+\lambda|\cdot|)^ag_l\bigr)\star\prod^\star_{l'\ne l}g_{l'}$ for $g_l\ge0$. The derivative $\lambda\partial_x$ in front of $\mathcal D$ is not included in the estimates of this section.
+\end{remark}
+
+\subsection{Higher derivatives with respect to \texorpdfstring{$y$}{y}}\label{nl:s:N3}
+
+\begin{proposition}\label{nl:N3}
+Let $m\ge1$, $m'=\max(1,m-1)$.
+\begin{itemize}
+\item[(a)] In the situation of Proposition \ref{nl:N1}, with $A=|Z_0|_{(1,m),\rho}<\infty$ and $|z|_{(0,m),0}<\infty$,
+\begin{gather*}
+|\partial_y^m(\mathcal Tz)^\wedge(k)|_{C^0}\le C\bigl(\mathfrak n\star|\partial_y^m\hat z|_{C^0}\bigr)(k)+\bigl(\mathfrak p_m\star|\hat z|_{C^{m-1}}\bigr)(k),\\
+\mathfrak p_m=C_m\sum_{s=1}^m\ell_m(Z_0)^{\star s}\star\mathfrak E(\ell_1(Z_0)),\qquad[\mathfrak p_m]_\rho\le C_mA(1+A)^{m-1}.
+\end{gather*}
+If $m\ge2$ and $|z|_{(1,m),0}<\infty$, then $\ell_m(\mathcal Tz)\le C\,\ell_1(Z_0)\star\mathfrak E(\ell_1(Z_0))\star\ell_m(z)+\mathfrak p_m\star\ell_{m-1}(z)$.
+\item[(b)] Let $|Z_0|_{(1,1),\rho}+|z|_{(1,1),\rho}\le\frac1{32}$, $|Z_0|_{(1,m),\rho}<\infty$, $|z|_{(1,m),0}<\infty$, $\mathfrak g=\ell_1(Z_0)+\ell_1(z)$, $\mathfrak h=\ell_m(Z_0)+\ell_{m'}(z)$. Then
+\begin{gather*}
+|\partial_y^m\mathcal N(Z_0,z)^\wedge(k)|_{C^0}\le C\bigl(\ell_1(z)\star\mathfrak E(\mathfrak g)\star|\partial_y^m\hat z|_{C^0}\bigr)(k)+\bigl(\mathfrak q_m\star\ell_{m'}(z)\star\ell_{m'}(z)\bigr)(k),\\
+\mathfrak q_m=C_m\sum_{s=0}^m\mathfrak h^{\star s}\star\mathfrak E(\mathfrak g),\qquad[\mathfrak q_m]_\rho\le C_m\bigl(1+|Z_0|_{(1,m),\rho}+|z|_{(1,m'),\rho}\bigr)^m.
+\end{gather*}
+If $m\ge2$, then $\ell_m(\mathcal N(Z_0,z))\le C\,\ell_1(z)\star\mathfrak E(\mathfrak g)\star\ell_m(z)+\mathfrak q_m\star\ell_{m-1}(z)\star\ell_{m-1}(z)$.
+\end{itemize}
+The constant $C$ does not depend on $m$.
+\end{proposition}
+For $m\ge2$ these bounds are linear in the highest derivative of $z$. Its coefficient is, in the norm $[\cdot]_\rho$, at most $C|Z_0|_{(0,0),\rho}$ in the first estimate of (a), $C|Z_0|_{(1,1),\rho}$ in the second one, and $C|z|_{(1,1),\rho}$ in (b). The rest contains
+at most $m-1$ vertical derivatives of $z$ and at most $m$ vertical derivatives of the background. For $m=1$ the first estimate in (a) still separates the highest derivative, but $m'=1$ in (b), so the remainder there may itself involve $\partial_yz$. Use Proposition \ref{nl:N2}(b) for first derivative differences. The weighted bound on $\mathfrak q_m$ gives a finite estimate when $|z|_{(1,m'),\rho}<\infty$. Its unweighted version follows in all cases here by taking $\rho=0$.
+\begin{proof}
+(a) By \eqref{nl:leibf} the function $\partial_y^m\mathcal D_n(Z_0,\dots,Z_0,z)$ is the sum of $\mathcal D_n(Z_0,\dots,Z_0,\partial_y^mz)$ and of terms $\mathcal D_n[p^{(m_0)}](\partial_y^{m_1}Z_0,\dots,\partial_y^{m_{n-1}}Z_0,\partial_y^{m_n}z)$ with $m_n\le m-1$. The first
+one leads to $\mathcal T\partial_y^mz$, to which Proposition \ref{nl:N1}(a) applies. In the other ones the free factors are $\partial_y^{m_n}z$ and the factor with the largest number among $m_1,\dots,m_{n-1}$. The first of them is bounded by $\sigma_{m-1}(z)$. The factors $\partial_y^{m_l}Z_0$, $l\leq n-1$, with
+$m_l=0$ are bounded by $\ell_1(Z_0)$. Let $s\le\min(m,n-1)$ be the number of the $l\le n-1$ with $m_l\ge1$. The corresponding factors are bounded by $\ell_m(Z_0)$. This is clear for the free one. For the others $1\le m_l\le m/2$, so $m\ge2$ and $m_l+1\le m$. So these terms are at most
+\[
+C_m8^n\sum_{s=0}^{\min(m,n-1)}\binom{n-1}s\ell_m(Z_0)^{\star s}\star\ell_1(Z_0)^{\star(n-1-s)}\star\sigma_{m-1}(z).
+\]
+For $s=0$ replace one factor $\ell_1(Z_0)$ by $\ell_m(Z_0)$. Multiply by $n$, sum over $n$, and use $n^{m+1}8^n\le C_m16^{n-1-\max(s,1)}$ for $s\le m$. The bound for $[\mathfrak p_m]_\rho$ follows from $\sum_{s=1}^mA^s\le mA(1+A)^{m-1}$.
+The estimate of $\ell_m(\mathcal Tz)$ follows in the same way from Lemma \ref{nl:tame}(c): the term with $\ell_m(z)$ is the first one on the right, and in all other terms $z$ is estimated by $\ell_{m-1}(z)$ and at least one factor $Z_0$ is present.
+
+(b) Write $\mathcal N(Z_0,z)=\sum_{n\ge2}\sum_\chi\mathcal D_n(\chi_1,\dots,\chi_n)$, where $\chi$ runs over the elements of $\{Z_0,z\}^n$ with at least two entries $z$. Apply Lemma \ref{nl:tame}(b) to each term.
+In the terms with $\sigma_0(\partial_y^mz)$ at the position $l$ there is at least one further entry $z$. We choose its position and sum over the other $n-2$ positions. This gives at most
+$Cn^28^n\sigma_0(\partial_y^mz)\star\ell_1(z)\star\mathfrak g^{\star(n-2)}$. The terms with $\sigma_0(\partial_y^mZ_0)$ give in the same way at most $Cn^38^n\ell_m(Z_0)\star\ell_1(z)\star\ell_1(z)\star\mathfrak g^{\star(n-3)}$ with $n\ge3$. In the terms belonging to a set $S$ we choose two
+positions with entry $z$ and estimate the two factors by $\ell_{m'}(z)$. The sum over the other $n-2$ entries is at most $\mathfrak h^{\star s}\star\mathfrak g^{\star(n-2-s)}$, where $s\le\min(m,n-2)$ is the number of the other positions which belong to $S$. There are at
+most $C_mn^m$ sets $S$ and $n^2$ pairs of positions, and $n^{m+2}8^n\le C_m16^{n-2-s}$ for $s\le m$. The last statement is proved in the same way with Lemma \ref{nl:tame}(c).
+\end{proof}
+
+\subsection{The exterior field}\label{nl:s:N4}
+Let $D_\pm=\{Y\in\mathbb C:|Y\mp1|\le\frac14\}$ and
+\[
+\Psi(x,Y)=\int_{\mathbb R}e^{ikx}\hat\Psi(k,Y)\,d\mathfrak m(k),\qquad\psi(k)=\sup_{Y\in D_+\cup D_-}|\hat\Psi(k,Y)| ,
+\]
+where $\hat\Psi(k,\cdot)$ is continuous on $D_+\cup D_-$, holomorphic in the interior, and strongly measurable in $k$, and $\Psi$ is real for real $Y$. Let
+\[
+\epsilon=[\psi]_\rho=\int e^{\rho|k|}\psi\,d\mathfrak m,\qquad\epsilon_1=[(1+\lambda|\cdot|)\psi]_\rho=\int(1+\lambda|k|)e^{\rho|k|}\psi\,d\mathfrak m .
+\]
+For $f(x,y)$ with values $y+f\in D_+\cup D_-$ we write $(\Psi\circ f)(x,y)=\Psi(x,y+f(x,y))$.
+
+\begin{proposition}\label{nl:N4}
+Let $\epsilon<\infty$ and let $Z,Z_1,Z_2$ be real with $|\cdot|_{(0,0),\rho}\le\frac1{32}$.
+\begin{itemize}
+\item[(a)] $\Psi\circ Z$ is well defined for $x\in\mathbb R$, $y\in E$, $\sigma_0(\Psi\circ Z)\le\psi\star\sum_{q\ge0}(\frac{20}3)^q\sigma_0(Z)^{\star q}$ and $|\Psi\circ Z|_{(0,0),\rho}\le2\epsilon$.
+\item[(b)] There is a function $\mathfrak w\ge0$ with $[\mathfrak w]_\rho\le11\epsilon$ such that for almost all $k$ and \emph{all} $y\in E$
+\[
+|(\Psi\circ Z_1-\Psi\circ Z_2)^\wedge(k,y)|\le\bigl(\mathfrak w\star|(\hat Z_1-\hat Z_2)(\cdot,y)|\bigr)(k).
+\]
+Hence $|\Psi\circ Z_1-\Psi\circ Z_2|\le11\epsilon|Z_1-Z_2|$ in each of the norms $|\cdot|_{v,\rho}$ and $|\cdot|_{(0,0),\rho}$.
+\item[(c)] For $m\ge1$ and $|Z|_{(0,m),0}<\infty$ there is a function $\mathfrak w\ge0$, $[\mathfrak w]_\rho\le11\epsilon$, with
+$\sigma_0\bigl(\partial_y^m(\Psi\circ Z)\bigr)\le\mathfrak w\star\sigma_0(\partial_y^mZ)+\mathfrak r_m$ and $[\mathfrak r_m]_\rho\le C_m\epsilon\,(1+|Z|_{(0,m-1),\rho})^m$ whenever $|Z|_{(0,m-1),\rho}<\infty$. In particular $|\Psi\circ Z|_{(0,m),\rho}\le C_m\epsilon(1+|Z|_{(0,m),\rho})^m$ if $|Z|_{(0,m),\rho}<\infty$.
+\item[(d)] Assume $\epsilon_1<\infty$ and that each graph function on the right of the estimate being used has finite $|\cdot|_{(1,1),\rho}$ norm. Then $|\Psi\circ Z|_{(1,1),\rho}\le C\epsilon_1(1+|Z|_{(1,1),\rho})^2$ and
+\[
+|\Psi\circ Z_1-\Psi\circ Z_2|_{(1,1),\rho}\le C\epsilon_1\bigl(1+|Z_1|_{(1,1),\rho}+|Z_2|_{(1,1),\rho}\bigr)^2|Z_1-Z_2|_{(1,1),\rho}.
+\]
+\end{itemize}
+\end{proposition}
+\begin{proof}
+If $y\in E$, the closed disc of radius $\frac3{20}$ around $y$ is contained in $D_+\cup D_-$, because $\varepsilon_0+\frac3{20}\le\frac14$. Applying Cauchy's inequality first at smaller radii and then taking the limit gives
+\begin{equation}\label{nl:cau}
+|\partial_Y^q\hat\Psi(k,y)|\le q!\,\bigl(\tfrac{20}3\bigr)^q\psi(k)\qquad(y\in E,\ q\ge0),
+\end{equation}
+and $\Psi(x,y+t)=\sum_q\partial_Y^q\Psi(x,y)t^q/q!$ for real $|t|<\frac3{20}$. Note that $\frac{20}3\cdot\frac1{32}=\frac5{24}$.
+
+(a) Insert $t=Z(x,y)$ and apply Lemma \ref{nl:push} to each term. The sum of the geometric series is $(1-\frac5{24})^{-1}\le2$. (b) Use $Z_1^q-Z_2^q=(Z_1-Z_2)\sum_{i=0}^{q-1}Z_1^iZ_2^{q-1-i}$ and Lemma \ref{nl:push} with the seminorm $g\mapsto|g(y)|$ for fixed $y$; the exceptional null set does not depend on $y$, because by the proof of Lemma \ref{nl:push} it is the set where the integrals of the majorants $\prod_lg_l$ diverge. This gives the claim with
+\[
+\mathfrak w=\psi\star\sum_{q\ge1}\bigl(\tfrac{20}3\bigr)^q\sum_{i=0}^{q-1}\sigma_0(Z_1)^{\star i}\star\sigma_0(Z_2)^{\star(q-1-i)},\qquad[\mathfrak w]_\rho\le\tfrac{20}3\bigl(1-\tfrac5{24}\bigr)^{-2}\epsilon\le11\epsilon .
+\]
+For the norm $|\cdot|_{v,\rho}$ multiply by $\phi(y)$, take the $L^2(E)$ norm, and use Minkowski's inequality.
+
+(c) Put $\Psi_i=\partial_Y^i\Psi$ and $U_i=\Psi_i\circ Z$. On compact subsets of the open discs the derivatives of the integrand defining $\Psi$ are dominated by constants times $\psi(k)$ by Cauchy's inequality. We can thus differentiate in $Y$ under the integral there. Expanding $\Psi_i$ at $y$, using \eqref{nl:cau} and $(i+q)!/q!=i!\binom{i+q}{q}$, gives as in (a)
+\begin{equation}\label{nl:Psii}
+\begin{aligned}
+\sigma_0(U_i)&\le i!\bigl(\tfrac{20}3\bigr)^i\psi\star
+ \sum_{q\ge0}\tbinom{i+q}q\bigl(\tfrac{20}3\bigr)^q\sigma_0(Z)^{\star q},\\
+|U_i|_{(0,0),\rho}&\le i!\bigl(\tfrac{20}3\bigr)^i
+ \bigl(1-\tfrac5{24}\bigr)^{-i-1}\epsilon .
+\end{aligned}
+\end{equation}
+Write $D_{r,i}=\partial_y^r U_i$. The unweighted assumption on $Z$ allows $m$ vertical derivatives in physical space on each closed component of $E$, with one-sided derivatives at the endpoints. Applying Leibniz's rule to $\partial_y U_i=U_{i+1}(1+\partial_y Z)$ gives, for $0\le r<m$,
+\[
+ D_{r+1,i}=D_{r,i+1}
+ +\sum_{a=0}^r\binom ra D_{a,i+1}\,\partial_y^{r+1-a}Z .
+\]
+By induction and Lemma \ref{nl:push} each $D_{r,i}$ has an integrable $C^0(E)$-valued Fourier coefficient. If $s\le m$ and $M=|Z|_{(0,s),\rho}<\infty$, the same induction gives
+$|D_{r,i}|_{(0,0),\rho}\le C_m\epsilon(1+M)^r$ for $r\le s$, $r+i\le m$. Indeed \eqref{nl:Psii} starts the induction, and each product at the next step is bounded by $C_m\epsilon(1+M)^a M$ by \eqref{nl:weight}.
+
+These coefficients for $D_{0,0},\ldots,D_{m,0}$ are the successive derivatives of a single Fourier coefficient. To see this, take their tuple modulo the closed subspace of $C^0(E)^{m+1}$ consisting of $(g,g',\ldots,g^{(m)})$ for $g\in C^m(E)$. Closedness follows by integrating consecutive coordinates along each interval. The quotient map commutes with the Fourier integral and the resulting transform vanishes for every $x$ by the physical derivative identities. Uniqueness of the Fourier transform of finite measures gives zero in the quotient almost everywhere, including at every atom. Here one can test against a countable separating family of continuous linear functionals since the quotient is separable. The sum of the coordinate norms is the $C^m$ norm, so this also proves the last assertion of (c) by taking $s=m$.
+
+In the recurrence for $D_{m,0}$ separate the summand $a=0$, namely $U_1\partial_y^m Z$. In the remainder $R_m$ every derivative of $Z$ has order at most $m-1$. When $m=1$ we have $R_1=U_1$. Take $\mathfrak w=\sigma_0(U_1)$ and $\mathfrak r_m=\sigma_0(R_m)$. Equation \eqref{nl:Psii} gives $[\mathfrak w]_\rho\le11\epsilon$, and the induction with $s=m-1$ gives the stated remainder bound whenever the lower norm is finite. Lemma \ref{nl:push} gives the convolution with $\sigma_0(\partial_y^m Z)$ without requiring the top derivative to be integrable at radius $\rho$.
+
+(d) Write $N(f)=|f|_{(1,1),\rho}$. To sum the Taylor series when only the zeroth-order norm is small, use for $0<r\le1$ the norm
+\[
+ N_r(f)=\bigl[(1+r\lambda|\cdot|)
+    \bigl(\sigma_0(f)+r\sigma_0(\partial_y f)\bigr)\bigr]_\rho .
+\]
+By the product rule and \eqref{nl:weight}, $N_r(fg)\le N_r(f)N_r(g)$. Expanding the weights gives
+\[
+ r^2N(f)\le N_r(f)\le N(f),\qquad
+ N_r(f)\le |f|_{(0,0),\rho}+rN(f).
+\]
+Choose $r^{-1}=256(1+N(Z_1)+N(Z_2))$. Then $N_r(Z_i)\le1/32+1/256\le1/28$ for both inputs. For $A_q(x,y)=\partial_Y^q\Psi(x,y)/q!$, the identity $\partial_y A_q=(q+1)A_{q+1}$, \eqref{nl:cau} and $q+1\le2^q$ give $N(A_q)\le8\epsilon_1(40/3)^q$. The Fourier coefficients of $A_q$ and $\partial_y A_q$ are strongly measurable by Cauchy's formula. Hence
+\[
+ N_r(A_q Z_i^q)\le8\epsilon_1(10/21)^q .
+\]
+For $q\ge1$ the difference of powers in (b) has $N_r$ norm at most $q\,28^{1-q}N_r(Z_1-Z_2)$. Using $q\le2^q$ gives
+\[
+ N_r\bigl(A_q(Z_1^q-Z_2^q)\bigr)
+ \le 8\cdot28\epsilon_1(20/21)^q N(Z_1-Z_2).
+\]
+The term $q=0$ cancels in the difference. Both series converge absolutely in $N$ after multiplication of the bounds by $r^{-2}$. Taylor's formula identifies their sums, and summing the geometric bounds proves the difference estimate. Taking $Z_1=Z_2=Z$ in the individual estimate gives the first claim.
+
+For fixed $i$, replacing $\Psi$ by $\Psi_i$ in the individual estimate only changes the constant. Indeed the $C^1$ coefficient bound then involves a factor at most $C_i(1+q)^{i+1}$ times $(20/3)^q$, and $(1+q)^{i+1}\le C_i2^q$. For the horizontal derivative alone, the chain rule gives the sharper bound
+\[
+ |\lambda\partial_x U_i|_{(0,0),\rho}
+ \le C_i\epsilon_1(1+|Z|_{(1,0),\rho})
+\]
+by applying \eqref{nl:Psii} to $(\lambda\partial_x\Psi_i)\circ Z$ and to $U_{i+1}$ in the product $U_{i+1}\lambda\partial_x Z$.
+\end{proof}
+
+\begin{remark}\label{nl:N4rem}
+(i) In (d) the number $\epsilon_1$ cannot be replaced by $\epsilon$. Take $\Psi(x,Y)=Y\theta(x)$, where $\hat\theta\ge0$ is an even Lebesgue density, set to zero at each integer, with $\int e^{\rho|k|}\hat\theta\,dk<\infty=\int|k|e^{\rho|k|}\hat\theta\,dk$, and $Z_1=\eta\cos x$, $Z_2=0$, $0<\eta\le e^{-\rho}/32$. Then
+$\Psi\circ Z_1-\Psi\circ Z_2=\eta\,\theta(x)\cos x$ has the transform $\frac\eta2(\hat\theta(k-1)+\hat\theta(k+1))$ and infinite norm $|\cdot|_{(1,0),\rho}$. For instance, take $\hat\theta(k)=|k|^{-2}e^{-\rho|k|}$ on $|k|>1$, $k\notin\mathbb Z$, and zero elsewhere. For $0\le\rho_1<\rho$ the field hypothesis of (d) at radius $\rho_1$ follows from $\epsilon<\infty$ since
+$[(1+\lambda|\cdot|)\psi]_{\rho_1}\le\bigl(1+\frac\lambda{e(\rho-\rho_1)}\bigr)\epsilon$. If $\psi$ vanishes for $\lambda|k|\ge1$, then $\epsilon_1\le2\epsilon$.
+(ii) The term $-\frac12\hat B(y+Z)^2$ of the level set equation is of the form $\Psi\circ Z$ with $\psi=1_{\{0\}}\cdot\frac{25}{32}|\hat B|$, and here $\epsilon_1=\epsilon\le|\hat B|$.
+\end{remark}
+
+\subsection{The cut-off kernel and the full kernel}\label{nl:s:N5}
+We compare $\mathcal D_d$, $8\le d<\infty$, with $\mathcal D=\mathcal D_\infty$. Let $\mathcal D_n^{(d)},\mathcal T^{(d)},\mathcal N^{(d)}$ and $\mathcal D_n^{(\infty)},\mathcal T^{(\infty)},\mathcal N^{(\infty)}$ be the forms \eqref{nl:Dn} and the operators of Propositions \ref{nl:N1} and \ref{nl:N2} for $G_d$ and $G$.
+In the following statement $|\cdot|_\diamond$ denotes either $|\cdot|_{C^0(E)}$ or the weighted seminorm $|\phi\,\cdot|_{L^2(E)}$, a norm on the weighted equivalence classes. Write $\sigma_\diamond(f)(k)=|\hat f(k)|_\diamond$.
+
+\begin{proposition}\label{nl:N5}
+Let $8\le d<\infty$.
+\begin{itemize}
+\item[(a)] $|\partial_y(\mathcal D_d(0)-\mathcal D(0))|_{C^m(E)}=|U_d-U|_{C^m(E)}\le C_md^{-1-\alpha}$. Also $|\mathcal D_d(0)-c_p\gamma_d(0)-\mathcal D(0)|_{C^0(E)}\le Cd^{-1-\alpha}$.
+\item[(b)] For $k\neq0$ and $\kappa=\lambda k$
+\begin{equation}\label{nl:N5lin}
+\bigl((\mathcal D_d'(0)-\mathcal D'(0))f\bigr)^\wedge(k)=\bigl(\gamma_d(\kappa)-\gamma(\kappa)\bigr)\langle p,\hat f(k)\rangle+R_d(k)\hat f(k),
+\end{equation}
+where $|R_d(k)g|_\diamond\le Cd^{-1-\alpha}|g|_\diamond$ and $|R_d(k)g|_{C^m}\le C_md^{-1-\alpha}|g|_{C^m}$ for all $k\ne0$. The first term does not depend on $y$ and satisfies \eqref{nl:gdiff}. Consequently
+\begin{align}
+\bigl|\bigl((\mathcal D_d'(0)-\mathcal D'(0))f\bigr)^\wedge(k)\bigr|_\diamond&\le Cd^{-1-\alpha}|\hat f(k)|_\diamond\qquad\text{if }\lambda|k|d\ge d^{1/2},\label{nl:N5high}\\
+\bigl|\bigl(\lambda\partial_x(\mathcal D_d'(0)-\mathcal D'(0))f\bigr)^\wedge(k)\bigr|_\diamond&\le C\bigl(d^{-\alpha}+\lambda|k|d^{-1-\alpha}\bigr)|\hat f(k)|_\diamond\qquad\text{for all }k,\label{nl:N5all}
+\end{align}
+and the same inequalities hold with $|\cdot|_{C^m}$ and $C_m$. At low frequencies each of the two operators is small by itself:
+\begin{equation}\label{nl:N5low}
+\bigl|\bigl(\lambda\partial_x\mathcal D_{d}'(0)f\bigr)^\wedge(k)\bigr|_{C^m}\le C_m(\lambda|k|)^\alpha|\hat f(k)|_{C^m}\qquad(\lambda|k|\le1,\ 8\le d\le\infty).
+\end{equation}
+\item[(c)] In the terms of order $n\ge2$ there is no restriction on the frequencies. Under the hypotheses of Propositions \ref{nl:N1}, \ref{nl:N2}
+\begin{align*}
+\sigma_\diamond\bigl((\mathcal T^{(d)}-\mathcal T^{(\infty)})z\bigr)&\le Cd^{-1-\alpha}\sigma_0(Z_0)\star\mathfrak E(\sigma_0(Z_0))\star\sigma_\diamond(z),\\
+\sigma_\diamond\bigl(\mathcal N^{(d)}(Z_0,z)-\mathcal N^{(\infty)}(Z_0,z)\bigr)&\le Cd^{-1-\alpha}\sigma_0(z)\star\mathfrak E(\sigma_0(Z_0)+\sigma_0(z))\star\sigma_\diamond(z),
+\end{align*}
+and the same inequalities hold if $\sigma_\diamond$ and $\sigma_0$ are replaced by $\ell_1$ everywhere, assuming $\ell_1(z)\in L^1(\mathfrak m)$.
+\item[(d)] If $Z$ is real and $|Z|_{(1,1),0}\le\frac1{32}$, then $|\lambda\partial_x(\mathcal D_d(Z)-\mathcal D(Z))|_{(0,0),0}\le Cd^{-\alpha}|Z|_{(1,1),0}$. So $\lambda\partial_x\mathcal D(Z)$ is the limit of
+$\lambda\partial_x\mathcal D_d(Z)$ as $d\to\infty$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+(a) The derivative bound is Lemma \ref{nl:U}(b). In \eqref{nl:Dreg} at $Z=0$, after subtraction of $c_p\gamma_d(0)$, the difference from the full expression involves only $|r|\ge d/2$, and is at most $C\int_{d/2}^\infty r^{-2-\alpha}\,dr$ by \eqref{nl:Gammareg}. (b) By \eqref{nl:symbol} we have \eqref{nl:N5lin} with
+\[
+R_d(k)g(y)=-(U_d-U)(y)g(y)+\int_E\bigl(G_{\kappa,d}-G_\kappa-\gamma_d(\kappa)+\gamma(\kappa)\bigr)(y-y')\,p(y')g(y')\,dy' .
+\]
+The bounds for $R_d(k)$ follow from Lemma \ref{nl:U}(b) and \eqref{nl:Gdiff}, where the derivatives with respect to $y$ fall on the kernel. Use $\int_E|pg|\,dy\le\sqrt2|\phi g|_{L^2(E)}$ and $\|\phi\|_2=\sqrt2$ for the weighted estimate, and $\int_E|pg|\,dy\le2|g|_{C^0}$ for the supremum estimate. Thus the first term in \eqref{nl:N5lin} is at most
+$2|\gamma_d(\kappa)-\gamma(\kappa)||\hat f(k)|_\diamond$. If $|\kappa|d\ge d^{1/2}$, then \eqref{nl:gdiff} with $N=4$ gives
+$|\gamma_d-\gamma|\le Cd^{(1-\alpha)/2-2}\le Cd^{-1-\alpha}$. For $\kappa\ne0$ we have, by \eqref{nl:gdiff} with $N=1$, $|\kappa||\gamma_d-\gamma|\le C|\kappa|^\alpha(1+|\kappa|d)^{-1}\le Cd^{-\alpha}$. At zero the differentiated multipliers in \eqref{nl:N5all} and \eqref{nl:N5low} vanish by definition. For $0<|\kappa|\le1$ in \eqref{nl:N5low} we use that $|U_d|_{C^m(E)}\le C_m$, that
+the derivatives of $G_{\kappa,d}*(pg)$ are $G_{\kappa,d}*\partial_y^i(pg)$, and that $|\kappa||G_{\kappa,d}(v)|\le|\kappa|(|\gamma_d(\kappa)|+C)\le C|\kappa|^\alpha$ for $|\kappa|\le1$, $|v|\le2.2$, by Lemma \ref{nl:Gk}.
+
+(c) Repeat the proofs of Propositions \ref{nl:N1}(a), \ref{nl:N2}(a) with \eqref{nl:Mdsup}, \eqref{nl:MdL2} in place of \eqref{nl:Msup}, \eqref{nl:ML2}. For the last statement note that the formulas \eqref{nl:leibf} hold for the differences, and that in all their terms every factor is estimated in $C^0$. (d) The terms of order $n\ge2$ are
+$n(\mathcal D_n^{(d)}-\mathcal D_n^{(\infty)})(\lambda\partial_xZ,Z,\dots,Z)$, to which \eqref{nl:Mdsup} applies. For the linear term use \eqref{nl:N5all}.
+\end{proof}
+
+Thus after subtraction of $c_p\gamma_d(0)$ in \eqref{nl:Dreg}, the preceding estimates give $O(d^{-1-\alpha})$ for the difference on the domain of the undifferentiated operator, except for the scalar multiplier $(\gamma_d-\gamma)(\lambda k)\langle p,\hat f(k)\rangle$ at $0<\lambda|k|<d^{-1/2}$. Without the low-frequency hypothesis the linear comparison is made separately at each nonzero frequency. After multiplication by $\lambda k$ the scalar multiplier has uniform operator bound $O(d^{-\alpha})$, with value zero at the origin. The exponent is sharp since scaling gives
+\[
+ \kappa(\gamma_d(\kappa)-\gamma(\kappa))=d^{-\alpha}\chi(\kappa d),\qquad
+ \chi(t)=t\Bigl(c_\alpha\int_{\mathbb R}e^{-itu}\varrho(u)|u|^{-\alpha}\,du-g_\alpha|t|^{\alpha-1}\Bigr)
+ \quad(t\ne0).
+\]
+The integral stays bounded near zero, so $\chi(t)\ne0$ for sufficiently small $t>0$.
+
+\subsection{The nonlinear wave of the frozen problem}\label{nl:s:wave}
+For the rest of this section specialize the weight to $p=j\varphi^2$ from Section \ref{fr:setting}, with $\varepsilon_0\le1/10$, and use the heat kernel normalization there. Thus $\phi=\varphi$ is smooth and strictly positive on the two open bands. This gives the odd, normalized weight required in Section \ref{nl:s:not}. It also makes multiplication by $\phi$ injective on continuous representatives, since their values on the open bands determine the endpoint values. We use this identification only for continuous functions. General vectors in the weighted space remain equivalence classes. This is the profile used for both strip constructions.
+In this subsection $d=\infty$ and $\lambda=\lambda_f$, where $0<\lambda_*\le\lambda_f\le\lambda^*<\infty$. For $k\in\mathbb Z\setminus\{0\}$ let $\kappa=\lambda_fk$ and
+\[
+\mathcal L_kg=i\kappa\bigl(-Ug+G_\kappa*(pg)\bigr),\qquad g:E\to\mathbb C .
+\]
+$\mathcal L_k$ is a bounded operator in $C^0(E)$ and in $L^2(E;\phi^2dy)$, and $\mathcal L_{-k}\bar g=\overline{\mathcal L_kg}$. We assume that there are $0<\mu\le\mu_0\le1$, $h=\lambda_f\mu$ and a constant $C_v$ such that
+\begin{itemize}
+\item[(H1)] $h$ is an eigenvalue of $\mathcal L_1$, its eigenspace in $C^0(E)$ is spanned by a function $e_+$, and $|e_+|_{C^0}=1$;
+\item[(H2)] if $|k|\ge2$ and $n\ge1$, then $nh-\mathcal L_k$ is invertible in $L^2(E;\phi^2dy)$ and the norm of its inverse is at most $C_v$;
+\item[(H3)] if $k=\pm1$ and $n\ge2$, then $nh-\mathcal L_k$ is invertible in $L^2(E;\phi^2dy)$ or in $C^0(E)$, and the norm of its inverse is at most $C_v\mu^{-2}$.
+\end{itemize}
+For (H1) it is enough that the eigenspace of $\mathcal L_1$ for $h$ in $L^2(E;\phi^2dy)$ is one-dimensional: if $\mathcal L_1g=hg$ in this space, then $g=(U-i\mu)^{-1}\,G_{\lambda_f}*(pg)$ $\phi^2dy$-almost everywhere, and by Lemmas \ref{nl:Gk} and \ref{nl:U} the right-hand side is a continuous function on $E$ which depends only on $\phi g$.
+
+In this subsection $C$, $C_m$ and $c_*$ may also depend on $\lambda_*,\lambda^*,C_v$, but not on $\mu,k,n$. For $k\ne0$ and $n\geq1$, $(n,k)\neq(1,\pm1)$, let
+\[
+\mathcal R_{n,k}=i\kappa\,(nh-\mathcal L_k)^{-1},\qquad\Theta_k=1\ \text{ if }|k|\ge2,\qquad\Theta_{\pm1}=\mu^{-2}.
+\]
+
+\begin{lemma}\label{nl:res}
+$nh-\mathcal L_k$ is a bijection of $C^m(E)$ for all $m\ge0$, all integers $k\ne0$ and all $n\ge1$ with $(n,k)\ne(1,\pm1)$, and
+\begin{equation}\label{nl:reseq}
+|\mathcal R_{n,k}F|_{C^0}\le C\Theta_k|F|_{C^0},\qquad|\partial_y^m\mathcal R_{n,k}F|_{C^0}\le C|\partial_y^mF|_{C^0}+C_m\Theta_k|F|_{C^{m-1}}\quad(m\ge1),
+\end{equation}
+where $C$ does not depend on $m$. Hence $|\mathcal R_{n,k}F|_{C^m}\le C_m\Theta_k|F|_{C^m}$. In particular $|(nh-\mathcal L_k)^{-1}F|_{C^m}\le C_m|k|^{-1}|F|_{C^m}$ for $|k|\ge2$ and all $n\ge1$. Moreover $e_+\in C^\infty(E)$ and $|e_+|_{C^m}\le C_m$.
+\end{lemma}
+\begin{proof}
+Let $q=nh/\kappa\in\mathbb R$. Dividing $(nh-\mathcal L_k)g=i\kappa F$ by $i\kappa$ we see that $g=\mathcal R_{n,k}F$ is equivalent to
+\begin{equation}\label{nl:ellip}
+(U-iq)\,g=F+G_\kappa*(pg)\qquad\text{on }E .
+\end{equation}
+By Lemma \ref{nl:U}, $|U-iq|\ge|U|\ge c_U$ on $E$.
+
+\emph{Bounds in $C^0$, $|k|\ge2$.} By Lemma \ref{nl:Gk}(a) there is $k_2$ such that $c_U^{-1}|p|_{C^0}\int G_\kappa\,dv\le\frac12$ for $|k|\ge k_2$. For these $k$ the map
+$g\mapsto(U-iq)^{-1}(F+G_\kappa*(pg))$ is a contraction of $C^0(E)$ with constant $\frac12$, so that \eqref{nl:ellip} has a unique solution in $C^0(E)$, and $|g|_{C^0}\le2c_U^{-1}|F|_{C^0}$. Let $2\le|k|<k_2$ and $F\in C^0(E)$. By (H2) there is $g\in L^2(E;\phi^2dy)$ with
+\eqref{nl:ellip} $\phi^2dy$-almost everywhere and $|\phi g|_{L^2}\le|\kappa|C_v|\phi F|_{L^2}\le C|F|_{C^0}$. Since $pg=j\phi\cdot\phi g$, the function $G_\kappa*(pg)$ is continuous and
+$|G_\kappa*(pg)|\le\gamma(\kappa)\int\phi|\phi g|\le C|F|_{C^0}$. Therefore \eqref{nl:ellip} defines a representative $g\in C^0(E)$ which satisfies \eqref{nl:ellip} everywhere on $E$, and $|g|_{C^0}\le C|F|_{C^0}$. If $g\in C^0(E)$ satisfies \eqref{nl:ellip} with $F=0$, then $\phi g=0$ by (H2), hence
+$pg=0$ and $g=0$.
+
+\emph{Bounds in $C^0$, $k=\pm1$, $n\ge2$.} If (H3) is known in $C^0(E)$, there is nothing to prove. If it is known in $L^2(E;\phi^2dy)$, repeat the argument used for $2\le|k|<k_2$. Now $|\phi g|_{L^2}\le C\mu^{-2}|F|_{C^0}$, hence $|g|_{C^0}\le C(1+\mu^{-2})|F|_{C^0}\le C\mu^{-2}|F|_{C^0}$.
+
+\emph{Derivatives.} Let $F\in C^m(E)$, $m\ge1$, and let $g\in C^0(E)$ satisfy \eqref{nl:ellip}. If $g\in C^i(E)$ for some $i<m$, then $pg$, extended by zero, belongs to $C^i(\mathbb R)$, because $p$ is flat on $\partial E$. By Lemma \ref{nl:Gk}(b), $\partial_vG_\kappa$ is
+integrable on $[-3,3]$ with a norm which does not depend on $\kappa$. So $\partial_y^{i+1}(G_\kappa*(pg))=(\partial_vG_\kappa)*\partial_y^i(pg)$ is continuous on $E$ and at most $C_i|g|_{C^i}$. As $U$ is smooth, \eqref{nl:ellip} shows that $g\in C^{i+1}(E)$. After $m$ steps $g\in C^m(E)$. We differentiate
+\eqref{nl:ellip} $m$ times,
+\[
+(U-iq)\,\partial_y^mg=\partial_y^mF+\partial_y^m\bigl(G_\kappa*(pg)\bigr)-\sum_{i<m}\tbinom mi\,\partial_y^{m-i}U\,\partial_y^ig ,
+\]
+and get
+\begin{equation}\label{nl:gain}
+|\partial_y^mg|_{C^0}\le c_U^{-1}|\partial_y^mF|_{C^0}+C_m|g|_{C^{m-1}} .
+\end{equation}
+Induction on $m$ gives first $|g|_{C^m}\le C_m\Theta_k|F|_{C^m}$ and then \eqref{nl:reseq}. The function $e_+$ satisfies \eqref{nl:ellip} with $F=0$, $n=k=1$, and \eqref{nl:gain} yields the last claim.
+\end{proof}
+
+\subsubsection*{Symmetry}
+Let $(\mathcal Sg)(y)=-\overline{g(-y)}$. Since $U$ and $p$ are odd and $G_\kappa$ is even and real, $\mathcal S\mathcal L_k=\mathcal L_k\mathcal S$. As $h$ is real, (H1) shows that $\mathcal Se_+=\vartheta e_+$ with $|\vartheta|=1$. If $e^{2i\beta}=\vartheta$, then
+$\mathcal S(e^{i\beta}e_+)=e^{i\beta}e_+$. So we can and will assume that
+\begin{equation}\label{nl:Se}
+\mathcal Se_+=e_+ ,\qquad\text{and we put}\qquad Z_1(x,y)=-\bigl(e_+(y)e^{ix}+\overline{e_+(y)}e^{-ix}\bigr).
+\end{equation}
+Then $Z_1$ is real and $Z_1(-x,-y)=-Z_1(x,y)$. (The change of the phase of $e_+$ is a translation in $x$. Condition \eqref{nl:Se} determines $e_+$ up to its sign, which plays no role in this section.)
+
+\subsubsection*{The formal problem}
+We look for $Z=\sum_{n\ge1}r^nZ_n$ with functions $Z_n$ which are $2\pi$-periodic in $x$, $|Z_n|_{(1,1),0}<\infty$, and
+\begin{equation}\label{nl:wave}
+h\,r\,\partial_rZ=\lambda_f\partial_x\mathcal D(Z).
+\end{equation}
+Let $\mathcal Q(Z)=\sum_{i\ge2}\mathcal D_i(Z,\dots,Z)$. This is the formal power series $\sum_{n\geq2}r^n\mathcal Q(Z)_n$ with
+\[
+\mathcal Q(Z)_n=\sum_{i=2}^n\ \sum_{n_1+\dots+n_i=n}\mathcal D_i(Z_{n_1},\dots,Z_{n_i}),
+\]
+and $\mathcal Q(Z)_n$ depends only on $Z_1,\dots,Z_{n-1}$. By Proposition \ref{nl:N0} equation \eqref{nl:wave} means, order by order,
+\begin{equation}\label{nl:rec}
+(nh-\mathcal L_k)\hat Z_n(k)=i\lambda_fk\,\widehat{\mathcal Q(Z)_n}(k)\quad(k\in\mathbb Z\setminus\{0\}),\qquad nh\,\hat Z_n(0)=0 .
+\end{equation}
+Let $P_1$ be the projection onto the frequencies $k=\pm1$ and $P_2$ the projection onto the frequencies $|k|\ge2$.
+
+\begin{proposition}[Nonlinear wave]\label{nl:N6}
+Assume (H1)--(H3) and \eqref{nl:Se}. There are $c_*\in(0,1]$ and $C_m$ with the following properties.
+\begin{itemize}
+\item[(a)] There is exactly one formal solution $\sum_{n\ge1}r^nZ_n$ of \eqref{nl:wave} with the given $Z_1$. The functions $Z_n$ are real and smooth, $Z_n(-x,-y)=-Z_n(x,y)$, and $\hat Z_n(k)=0$ unless $1\le|k|\le n$ and $k\equiv n\bmod2$.
+\item[(b)] For all $m\ge1$ and $0\le r\le c_*\mu$
+\begin{equation}\label{nl:N6b}
+\sum_{n\ge2}r^n|P_2Z_n|_{(1,m),0}\le C_mr^2,\qquad\sum_{n\ge3}r^n|P_1Z_n|_{(1,m),0}\le C_m\mu^{-2}r^3 .
+\end{equation}
+For $a\ge0$, $m\ge1$, $\rho\ge0$ and $0\le2e^\rho r\le c_*\mu$
+\begin{equation}\label{nl:N6c}
+\sum_{n\ge2}r^n|Z_n|_{(a,m),\rho}\le C_{a,m}\bigl(e^{2\rho}r^2+e^{3\rho}\mu^{-2}r^3\bigr).
+\end{equation}
+\item[(c)] For $0\le r\le c_*\mu$ we have $\sum_{n\ge1}r^n|Z_n|_{(1,1),0}\le\frac1{32}$, and the sum $Z(r)=\sum r^nZ_n$ solves \eqref{nl:wave}. In particular $s\mapsto Z(r_0e^{hs})$ solves $Z_s=\lambda_f\partial_x\mathcal D(Z)$ as long as $r_0e^{hs}\le c_*\mu$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+\emph{Step 1: formal solution.} For $n=1$ equation \eqref{nl:rec} holds by (H1) and complex conjugation. For $n\ge2$ it determines $\hat Z_n(k)=\mathcal R_{n,k}\widehat{\mathcal Q(Z)_n}(k)$, $k\neq0$, and $\hat Z_n(0)=0$, by Lemma \ref{nl:res}.
+The statement on the frequencies follows by induction, since the frequencies of $\mathcal D_i(Z_{n_1},\dots,Z_{n_i})$ are sums of frequencies of the factors. The $Z_n$ are smooth by Lemmas \ref{nl:leib} and \ref{nl:res}. The forms $\mathcal D_i$ and the operator $\mathcal D'(0)$ are real, so the
+functions $\overline{Z_n}$ solve the same recursion, and $\overline{Z_n}=Z_n$. Let $(\Sigma f)(x,y)=-f(-x,-y)$. Substitute $(r,y')\to(-r,-y')$ in \eqref{nl:Dnx}. As $p$ is odd and $\partial_v^{i-1}G$ is even in $r$ and has the parity $(-1)^{i-1}$ in $v$, we obtain
+\[
+\mathcal D_i(\Sigma f_1,\dots,\Sigma f_i)(x,y)=(-1)^i(-1)(-1)^{i-1}\mathcal D_i(f_1,\dots,f_i)(-x,-y)=\mathcal D_i(f_1,\dots,f_i)(-x,-y).
+\]
+So $\partial_x\mathcal D_i(\Sigma f_1,\dots,\Sigma f_i)=\Sigma\,\partial_x\mathcal D_i(f_1,\dots,f_i)$. The operator $\partial_x\mathcal D'(0)$ commutes with $\Sigma$ in the same way. Hence $\Sigma Z_n$ solves the same recursion with $\Sigma Z_1=Z_1$, and $\Sigma Z_n=Z_n$.
+
+\emph{Step 2: notation for the estimates.} For a formal power series $X=\sum_{n\ge1}r^nX_n$ and a number $r\ge0$ let
+\[
+\|X\|_m=\sum_nr^n|X_n|_{(1,m),0}\in[0,\infty] .
+\]
+Lemma \ref{nl:tame}(a) yields
+\[
+\|\mathcal D_i(X^1,\dots,X^i)\|_1\le Ci^28^i\|X^1\|_1\cdots\|X^i\|_1 .
+\]
+For $0\le X\le\frac1{32}$ the sums $\sum_{i\ge2}i^28^iX^i$ and $\sum_{i\ge3}i^28^iX^i$ are at most $CX^2$ and $CX^3$. Let $A=P_1Z$, $B=P_2Z$. The product of two functions with frequencies $\pm1$ has the frequencies $0,\pm2$, so that $P_1\mathcal D_2(A,A)=0$ and
+\begin{equation}\label{nl:P1Q}
+P_1\mathcal Q(Z)=P_1\Bigl(2\mathcal D_2(A,B)+\mathcal D_2(B,B)+\sum_{i\ge3}\mathcal D_i(Z,\dots,Z)\Bigr).
+\end{equation}
+For $N\ge1$ let $Z^{(N)}=\sum_{n\le N}r^nZ_n$ be the partial sums, $A^{(N)}=P_1Z^{(N)}$, $B^{(N)}=P_2Z^{(N)}$. For $n\le N$ the coefficient $\mathcal Q(Z)_n$ involves only $Z^{(N-1)}$.
+
+\emph{Step 3: the case $m=1$.} Let $a_1=|Z_1|_{(1,1),0}$. We have $a_1\ge1$, because $|e_+|_{C^0}=1$, and $a_1\le C$ by Lemma \ref{nl:res}. By \eqref{nl:reseq} with $m\le1$ and by Step 2 there is a constant $C_2$ which does not depend on $N\ge2$, $r$ and $\mu$, with
+\[
+\|B^{(N)}\|_1\le C_2\sum_{i\ge2}i^28^i\,\|Z^{(N-1)}\|_1^i .
+\]
+Since $a_1\le C$, there is a number $b_1\ge1$, independent of $N$, $r$ and $\mu$, such that $C_2\sum_{i\ge2}i^28^i(3a_1r)^i\le b_1r^2$ whenever $0\le3a_1r\le\frac1{32}$. We claim that there is $c_*\in(0,1]$ such that for $0\le r\le c_*\mu$ and all $N\ge1$
+\begin{equation}\label{nl:claim}
+\eta_N:=\|A^{(N)}-rZ_1\|_1\le a_1r,\qquad\beta_N:=\|B^{(N)}\|_1\le b_1r^2 .
+\end{equation}
+This is trivial for $N=1$. Suppose that it is true for $N-1$, and let $c_*$ be so small that $b_1c_*\le a_1$ and $3a_1c_*\le\frac1{32}$. Then $\|Z^{(N-1)}\|_1\le2a_1r+b_1r^2\le3a_1r\le\frac1{32}$. Hence $\beta_N\le b_1r^2$, and by \eqref{nl:P1Q}
+\begin{equation}\label{nl:etaN}
+\eta_N\le C\mu^{-2}\Bigl(2a_1r\cdot b_1r^2+b_1^2r^4+\sum_{i\ge3}i^28^i(3a_1r)^i\Bigr)\le C_3\mu^{-2}r^3 .
+\end{equation}
+Since $\mu^{-2}r^2\le c_*^2$, this is at most $a_1r$ if $C_3c_*^2\le a_1$. This proves \eqref{nl:claim}. We let $N\to\infty$ and obtain \eqref{nl:N6b} for $m=1$, together with $\|Z\|_1\le3a_1r\le\frac1{32}$.
+
+\emph{Step 4: $m\ge2$.} We show by induction on $m$ that \eqref{nl:N6b} holds for $0\le r\le c_*\mu$, where $c_*$ does not depend on $m$. Suppose that it holds with $m-1$ in place of $m$. Then $\|Z\|_{m-1}\le C_mr$, because $\mu^{-2}r^3\le r$. We use Lemma \ref{nl:tame}(c) and sum over the orders $i$. For $X=\|Z^{(N-1)}\|_1\le3a_1r\leq\frac1{32}$ and
+$Y=\|Z^{(N-1)}\|_{m-1}\le C_mr$ we have $X\le Y$. For $i\ge2$, $0\le s\le\min(m,i)$ we have $Y^sX^{i-s}\le(1+Y)^mY^2X^{(i-2-m)_+}$. Indeed at least two factors may be bounded by $Y$, at most $m$ others by $1+Y$, leaving at least $(i-2-m)_+$ factors $X$. The lower order terms are summable since the number of subsets is at most $C_m i^m$ and $8X\le1/4$. The coefficient of the top derivative is bounded by $C\sum_{i\ge2}i^38^iX^{i-1}\le C'X$ independently of $m$. Hence
+\begin{equation}\label{nl:Qm}
+\|\mathcal Q(Z^{(N-1)})\|_m\le C\,\|Z^{(N-1)}\|_1\|Z^{(N-1)}\|_m+C_mr^2\le C'r\,\|Z^{(N-1)}\|_m+C_mr^2 ,
+\end{equation}
+where $C'$ does not depend on $m$. In the same way, from \eqref{nl:P1Q} and Lemma \ref{nl:tame}(a),(c),
+\begin{equation}\label{nl:P1Qm}
+\|P_1\mathcal Q(Z)\|_{m-1}\le C_m\bigl(\|A\|_{m-1}\|B\|_{m-1}+\|B\|_{m-1}^2+\|Z\|_{m-1}^3\bigr)\le C_mr^3 .
+\end{equation}
+Let $x_N=\|Z^{(N)}\|_m$, which is finite. By \eqref{nl:reseq}, \eqref{nl:Qm} and \eqref{nl:P1Qm},
+\[
+\begin{aligned}
+x_N&\le r|Z_1|_{(1,m),0}+C\|\mathcal Q(Z^{(N-1)})\|_m+C_m\|\mathcal Q(Z)\|_{m-1}+C_m\mu^{-2}\|P_1\mathcal Q(Z)\|_{m-1}\\
+&\le C''r\,x_{N-1}+C_mr ,
+\end{aligned}
+\]
+where $C''$ does not depend on $m$. We take $c_*$ so small that $C''c_*\le\frac12$. Since $x_1\le C_mr$, we get $x_N\le C_mr$ for all $N$, and thus $\|Z\|_m\le C_mr$. Now $\|\mathcal Q(Z)\|_m\le C_mr^2$, and Lemma \ref{nl:res} gives
+$\|P_2Z\|_m\le C_mr^2$. With this, \eqref{nl:P1Qm} holds with $m$ in place of $m-1$, and Lemma \ref{nl:res} gives $\|P_1Z-rZ_1\|_m\le C_m\mu^{-2}r^3$. This completes the induction and the proof of \eqref{nl:N6b}.
+
+\emph{Step 5: \eqref{nl:N6c} and (c).} Since $|k|\le n$ for the frequencies of $Z_n$, we have
+\[
+r^n|Z_n|_{(a,m),\rho}\le(1+\lambda_fn)^ae^{\rho n}r^n|Z_n|_{(0,m),0}\le C_a(2e^\rho r)^n|Z_n|_{(1,m),0},
+\]
+and \eqref{nl:N6c} follows from \eqref{nl:N6b} with $2e^\rho r$ in place of $r$. For $0\le r\le c_*\mu$ we have $|Z(r)|_{(1,1),0}\le\|Z\|_1\le\frac1{32}$, $Z(r)$ is real, and its frequencies are nonzero integers. So Proposition \ref{nl:N0} applies. The double series $\sum_i\mathcal D_i(Z(r),\dots,Z(r))$ converges absolutely in $|\cdot|_{(1,1),0}$
+and may be rearranged according to powers of $r$ by Step 2, which bounds the sum of the norms of all terms after substitution. For $f$ with frequencies $|k|\ge1$ we have $|\lambda_f\partial_x\mathcal D'(0)f|_{(0,1),0}\le C|f|_{(1,1),0}$ by \eqref{nl:symbol} and Lemmas \ref{nl:Gk}, \ref{nl:U}. Thus by \eqref{nl:rec} the series $\sum nh\,r^nZ_n=\sum r^n\lambda_f\partial_x(\mathcal D'(0)Z_n+\mathcal Q(Z)_n)$ converges absolutely in $|\cdot|_{(0,1),0}$ even at $R=c_*\mu>0$. Dividing the majorant there by $hR>0$ shows that the derivative series converges uniformly on $[0,R]$. Its sum is $\partial_rZ$ with one-sided derivatives at the endpoints, proving \eqref{nl:wave}.
+\end{proof}
+
+\begin{remark}[On the statement of Proposition \ref{nl:N6}]\label{nl:N6rem}
+(i) \emph{The component along the growing eigenvector.} Let $h$ be an isolated simple eigenvalue of $\mathcal L_1$ with spectral projection $P_+$. If we apply $P_+$ to \eqref{nl:rec} with $k=1$, we get
+\[
+P_+\hat Z_n(1)=\frac{i\lambda_f}{(n-1)h}\,P_+\widehat{\mathcal Q(Z)_n}(1)\qquad(n\ge2).
+\]
+So this component is determined by the equation, and setting $P_+\hat Z_n(1)=0$ would require the projected source to vanish. This holds automatically at even orders by parity. It is not a free normalization. The prescribed $Z_1$ already determines the formal solution. A change of $Z_1$ into $tZ_1(x+x_0,y)$, $t>0$, replaces $Z(r;x,y)$ by $Z(tr;x+x_0,y)$.
+The following numerical observations are exploratory. We have not independently reproduced the calculations. The computations used $c_\alpha=\Gamma(\alpha/2)/(2^{2-\alpha}\pi\,\Gamma(1-\alpha/2))$, the constant for which $G$ is the kernel of $(-\Delta)^{-1+\alpha/2}$ in the plane, $p(y)=C\operatorname{sgn}(y)\exp(-1/(1-(|y|-1)^2/\varepsilon_0^2))$ in the interior of $E$ and zero outside it, $\varepsilon_0=\frac1{10}$, $\alpha\in\{\frac14,\frac12,\frac34\}$ and $\mu$ down to $0.005$. The data suggest that $\mu^2\hat Z_3(1)$ approaches a nonzero limit (it is close to $a_3\hat Z_1(1)$ with $a_3\approx0.035,\,0.024,\,0.016$) and that
+$|P_+\hat Z_3(1)|_{C^0}/|\hat Z_3(1)|_{C^0}$ approaches $2$.
+
+(ii) \emph{The size of $r$.} For fixed positive constants and sufficiently small $\mu$, the interval $0\le r\le c_*\mu$ strictly contains $0\le r\le c\mu^{3/2}$. Whether the exponent one is optimal for the PDE remains open here. The computations motivate the following heuristic amplitude equation $a_{ss}=h^2a+8a_3\lambda_f^2a^3$, a scalar model for the threshold regime. We claim neither a reduction of the PDE to this model nor optimality of the radius. One
+solution with $a\sim r$ as $r=e^{hs}\to0$ is $r/(1-a_3\mu^{-2}r^2)$, as follows by applying $h r\partial_r$ twice. For $a_3>0$ the pole occurs at $r=\mu/\sqrt{a_3}$. The reported computations of $\mu^4\hat Z_5(1)$ suggest a limit $a_3^2\hat Z_1(1)$. They omitted $\mathcal D_4,\mathcal D_5$. At order five the direct terms involve only $Z_1$ and $Z_2$, uniformly bounded by \eqref{nl:N6b} and the estimate for $Z_1$. Even omitting $\mathcal D_4$ at order four changes $Z_4$ by a bounded amount, since only even nonzero modes enter its resolvent. The resulting change in the quadratic term of order five is again bounded by Lemma \ref{nl:tame}(a). Hence the omission contributes $O(\mu^{-2})$ to $\hat Z_5(1)$ by \eqref{nl:reseq}. Let $b_3$ and $b_5$ be the coefficients of $\hat Z_1(1)$ in the projections of the computed $\mu^2\hat Z_3(1)$ and $\mu^4\hat Z_5(1)$ onto $\hat Z_1(1)$ in $L^2(|p|dy)$.
+At $\mu=0.005$ the reported quotients $b_5/b_3^2$ are $0.999805,\,0.999672,\,0.999451$ in the order above. The relative errors
+$\|\mu^4\hat Z_5(1)-b_3^2\hat Z_1(1)\|_\infty/b_3^2$ are reported as $6.07,\,7.81,\,10.03$ percent. The rounded figures are $0.9998,\,0.9997,\,0.9995$ and $6,\,8,\,10$ percent, respectively. These roundings are stable within half a unit in the last digit of each reported value. We have no bound on the accuracy of the underlying computations.
+
+These data do not determine a limit. Given any nonnegative values at finitely many positive arguments, interpolate their square roots together with the square root of any prescribed nonnegative value at zero, then square the interpolating polynomial. Nor does a finite prefix of an odd scalar series determine its radius. Appending a tail with terms $(r/R)^{2j+1}$ gives radius $R$, which could be $2c_*\mu$ or $1$ when $2c_*\mu<1$. Both series converge on $[0,c_*\mu]$. These scalar examples impose no wave recurrence.
+
+(iii) For $m\ge1$, $\mu=L^{-40}$ and $0\le r\le2\mu^2L^2$ we have $r\leq 2L^{-38}\mu\le c_*\mu$ for large $L$, and \eqref{nl:N6b} gives
+$\sum_{n\ge2}r^n|Z_n|_{(1,m),0}\le C_mr\,(r+\mu^{-2}r^2)\le 6C_mL^4\mu^2\,r$.
+\end{remark}
+
+\subsection{Complement: dependence on \texorpdfstring{$\lambda$ and $d$}{lambda and d}}\label{nl:s:lam}
+The following lemma measures how well a solution of the problem with $\lambda=\lambda_f$, $d=\infty$ solves the equation with a nearby value of $\lambda$ and with a large $d$. For $\lambda_1,\lambda_2>0$ let
+$\mathcal D^{[1]}_n,\mathcal D^{[2]}_n$ and $\mathcal D_d^{[1]}{}'(0),\mathcal D_d^{[2]}{}'(0)$ be the operators belonging to $\lambda_1$ and $\lambda_2$, with the same $d\in[8,\infty]$, and let $\ell_m$ be formed with $\max(\lambda_1,\lambda_2)$.
+
+\begin{lemma}\label{nl:lam}\leavevmode
+\begin{itemize}
+\item[(a)] For $n\ge2$, $m\ge0$ and $\ell_{m+1}(f_l)\in L^1(\mathfrak m)$ for every $l$, the function $\sigma_m\bigl((\mathcal D_n^{[1]}-\mathcal D_n^{[2]})(f_1,\dots,f_n)\bigr)$ is at most
+\[
+C_m8^n\,|\lambda_1-\lambda_2|\sum_{l=1}^n\sum_S\sigma_m(\partial_xf_l)\star\prod_{l'\in S}^\star\ell_{m+1}(f_{l'})\star\prod_{l'\notin S\cup\{l\}}^\star\ell_1(f_{l'}),
+\]
+where $S$ runs over the subsets of $\{1,\dots,n\}\setminus\{l\}$ with at most $m$ elements.
+\item[(b)] For $k\ne0$, $\hat f(k)\in C^m(E)$, and $\kappa_*=\min(\lambda_1,\lambda_2)|k|$
+\[
+\bigl|\bigl((\mathcal D_d^{[1]}{}'(0)-\mathcal D_d^{[2]}{}'(0))f\bigr)^\wedge(k)\bigr|_{C^m}\le C_m|\lambda_1-\lambda_2||k|\,\kappa_*^{-(2-\alpha)}|\hat f(k)|_{C^m}.
+\]
+\item[(c)] Let $\lambda_f\in[\lambda_*,\lambda^*]$, $|\lambda-\lambda_f|\le\frac12\lambda_f$, $\max(8,4\lambda_*^{-2})\le d\le\infty$, $m\ge1$, $\rho\ge0$ and $\eta=|\lambda-\lambda_f|+d^{-1-\alpha}$, where $d^{-1-\alpha}=0$ if $d=\infty$. Let $f$ be real, $\hat f(k)=0$ for $|k|<1$, and let $|f|_{(1,1),\rho}\le\frac1{64}$, where the norms are
+formed with $\lambda_f$. Let $\mathcal A,\mathcal Q$ and $\tilde{\mathcal A},\tilde{\mathcal Q}$ be the operators $\mathcal D_d'(0)$ and $\sum_{n\ge2}\mathcal D_n$ belonging to $(\lambda_f,\infty)$ and to $(\lambda,d)$, respectively. With $F=|f|_{(2,m+1),\rho}<\infty$ and constants which may also depend on $\lambda_*,\lambda^*$
+\begin{align*}
+|\lambda_f\partial_x\mathcal Af-\lambda\partial_x\tilde{\mathcal A}f|_{(0,m),\rho}&\le C_m\eta\,|f|_{(1,m),\rho},\\
+|\lambda_f\partial_x\mathcal Q(f)-\lambda\partial_x\tilde{\mathcal Q}(f)|_{(0,m),\rho}&\le C_m\eta\,F^2(1+F)^m .
+\end{align*}
+If $f=Z(r)$ is the wave of Proposition \ref{nl:N6} and $2e^\rho r\le c_*\mu$, then the hypothesis on $f$ is satisfied and $F\le C_me^\rho r$. So the two differences are at most $C_m\eta e^\rho r$ and $C_m\eta e^{2\rho}r^2$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) By \eqref{nl:leibf} the derivatives of order at most $m$ lead to terms with $p^{(i)}$ in place of $p$ and with factors $\partial_y^{m_l}f_l$, at most $m$ of which have $m_l\ge1$. So it suffices to show, for $q=p^{(i)}$ and for the functions $M_n^{[1]},M_n^{[2]}$ belonging to $\lambda_1,\lambda_2$,
+\[
+|(M_n^{[1]}-M_n^{[2]})[q;a_1,\dots,a_n]|_{C^0}\le C_i8^n|\lambda_1-\lambda_2|\sum_l|k_l||a_l|_{C^0}\prod_{l'\ne l}(1+\max(\lambda_1,\lambda_2)|k_{l'}|)|a_{l'}|_{C^1}.
+\]
+Write the difference of the two products $\prod_l\Delta_l$ as a telescoping sum. In its $l$-th term $\Delta_l$ is replaced by $-(e^{-i\lambda_1k_lr}-e^{-i\lambda_2k_lr})a_l(y')$, which is at most $|\lambda_1-\lambda_2||k_l||r||a_l|_{C^0}$. For $|r|\le4$ we estimate the other factors by the
+second inequality in \eqref{nl:Delta}. By Lemma \ref{nl:ker}(a) the kernel together with the factors $|z|^{n-1}|r|$ is at most $C8^n|z|^{-\alpha-n+1}|z|^{n-1}|r|\le C8^n|z|^{-\alpha}$. For $|r|\ge4$ we use the first inequality in \eqref{nl:Delta} and Lemma \ref{nl:ker}(b), and get $C8^n|r|^{-\alpha-2}|r|$. Both functions
+are integrable over $|y-y'|\le2.2$ and the respective set of $r$.
+
+(b) By \eqref{nl:symbol} the difference is $\int_E(G_{\lambda_1k,d}-G_{\lambda_2k,d})(y-y')p(y')\hat f(k,y')dy'$, and derivatives in $y$ can be moved to $p\hat f$. So it is enough to show that $|\partial_\kappa G_{\kappa,d}(v)|\le C|\kappa|^{-(2-\alpha)}$ for $\kappa\ne0$, $|v|\le3$. For $d=\infty$ this follows from
+\eqref{nl:subord}, since $|\kappa|\int_0^\infty t^{(\alpha-5)/2}e^{-\kappa^2/(4t)}dt=C|\kappa|^{\alpha-2}$. Let $d<\infty$. Then $\partial_\kappa G_{\kappa,d}(v)=-i\int e^{-i\kappa r}\omega(r)\,dr$ with $\omega(r)=r\varrho(r/d)G(r,v)$, and
+$|\omega^{(i)}(r)|\le C|r|^{1-\alpha-i}$ for $i\le2$. The part $|r|\le|\kappa|^{-1}$ of the integral is at most $C|\kappa|^{-(2-\alpha)}$. In the part $|r|\ge|\kappa|^{-1}$ integrate by parts twice. The boundary terms and the remaining integral
+$\kappa^{-2}\int_{|r|\ge1/|\kappa|}|\omega''|\,dr$ have the same bound.
+
+(c) We pass from $(\lambda_f,\infty)$ to $(\lambda,d)$ in three steps: first the factor $\lambda_f$ in front of $\partial_x$ is replaced by $\lambda$, then $\lambda_f$ by $\lambda$ inside the operator, and then $\infty$ by $d$. For the linear operators the three differences have, at the frequency $k$, $|k|\ge1$, norms in $C^m(E)$ of at most
+$C_m|\lambda-\lambda_f||k|$, by the boundedness of \eqref{nl:symbol} for $\lambda_f|k|\ge\lambda_*$, $C_m\lambda|k||\lambda-\lambda_f||k|^{\alpha-1}$, by (b), and $C_m\lambda|k|d^{-1-\alpha}$, by \eqref{nl:N5high} with $C^m$, because $\lambda|k|d\ge\frac12\lambda_*d\ge d^{1/2}$.
+
+For the terms of order $n\ge2$ the first difference is at most $C|\lambda-\lambda_f||\mathcal Q(f)|_{(1,m),\rho}$, and Lemma \ref{nl:tame} applies. The second one is the sum of $n(\mathcal D^{[1]}_n-\mathcal D^{[2]}_n)(\lambda\partial_xf,f,\dots,f)$ with $\lambda_1=\lambda_f$, $\lambda_2=\lambda$, to which we apply (a). Indeed $F$ controls the integrals of $\ell_{m+1}(f)$ and $\ell_{m+1}(\lambda\partial_xf)$ up to a uniform factor, since $\max(\lambda,\lambda_f)\le3\lambda_f/2$. The third one is the sum of the same
+expressions with the difference of the kernels $G$ and $G_d$, to which we apply \eqref{nl:leibf} and \eqref{nl:Mdsup}. In each case the term of order $n$ is at most
+$C_m\eta\,n^{m+3}8^nF^2(1+F)^mX^{(n-2-m)_+}$, where $X\le\frac3{128}$ is a bound for the norm $|f|_{(1,1),\rho}$ formed with $\max(\lambda,\lambda_f)\le\frac32\lambda_f$. The sum over $n$ converges. The statements on $Z(r)$ follow from \eqref{nl:N6c} and from $|Z(r)|_{(1,1),\rho}\le3a_1e^\rho r\le\frac1{64}$, see Step 3 of the
+proof of Proposition \ref{nl:N6}.
+\end{proof}
+
+\paragraph{Uniform estimates in time.}
+Keep $\lambda_f,d$ fixed and allow $f,Z,\lambda$ and the radius $\rho$ to depend continuously on $s$ as in Remark \ref{nl:param}. Form the norms in Lemma \ref{nl:lam}(c) by integrating the supremum in $s$ of the full weighted integrand, including in the assumption $|f|_{(1,1),\rho}\le1/64$ and in $F<\infty$. The two estimates remain valid with $\eta$ replaced by $\sup_s\eta(s)$. In fact, one may divide each left-hand integrand by $\eta(s)$ before taking the supremum and omit $\eta$ on the right, assigning value zero to the quotient at $\eta(s)=0$. Indeed each term in the proof has an explicit factor $|\lambda-\lambda_f|$ or $d^{-1-\alpha}$. The remaining products are bounded using \eqref{nl:weight} at the same time for all factors, then taking the supremum for each factor inside its frequency integral. In particular $X\le 3/128$ still holds. Exactly the same procedure with $\int\sup_s\ell_1(Z)\,d\mathfrak m\le1/32$ proves the corresponding uniform estimate in Proposition \ref{nl:N5}(d).
+
+For the fixed wave coefficients in Section \ref{st:sec}, let $0<r(s)\le r_0$ and $0\le\rho(s)\le\rho_0$, with $2e^{\rho_0}r_0\le c_*\mu$. In a multilinear term of total degree $j\ge b$ in $r$, division by $r(s)^b$ costs at most $r_0^{j-b}$ in place of $r(s)^j$. Taking absolute values of the coefficients before summing therefore gives an integrable majorant by \eqref{nl:N6c} and the preceding proof, with $r_0,\rho_0$ in place of $r,\rho$ and an overall factor $r_0^{-b}$. This applies with $b=2$ both to the linear comparison on the wave tail $\sum_{j\ge2}r^j Z_j$ and to the nonlinear comparison on the full wave. The former uses $\sum_{j\ge2}r_0^{j-2}|Z_j|_{(2,2),\rho_0}\le C(e^{2\rho_0}+e^{3\rho_0}\mu^{-2}r_0)$ for $m=1$.
+
+\paragraph{Domains in the strip applications.}
+The slow solution has integrable $\ell_m$ by the bound following \eqref{st:duh}. For the other graphs, \eqref{st:masses} and \eqref{st:zmass} give the required integrable $\ell_1$ bounds, with the time supremum inside the integral. Thus every factor of the undifferentiated forms in the contraction has integrable $\ell_1$. The mixed first derivatives use at most two differentiated slots, estimated by $\sigma_0$ as in Lemma \ref{nl:tame}(a). In \eqref{st:N2w} the factor estimated in weighted $L^2$ also has integrable $\sigma_0$ before that estimate is made. The stronger norms needed in Lemma \ref{nl:lam}(c) concern only the wave and its tail as above. For the exterior field in the slow equation one expands the vertical derivative, using Lemma \ref{st:ext}(b). For the differences in Lemma \ref{st:src} the composition uses the same $\ell_1$ control of the graphs and the weighted bounds of Lemma \ref{st:ext}. On the first strip these arguments use the counting measure on $N^{-1}\mathbb Z$, the graph bounds in the source estimate of Proposition \ref{st:S1}, and \eqref{st:psiper} for the exterior field, retaining its differentiated input at frequency zero. Lemma \ref{nl:push} there reduces to absolutely convergent sums. The wave itself uses only integer frequencies.

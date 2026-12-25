@@ -1,0 +1,1361 @@
+\section{One strip in the field of the others}\label{st:sec}
+
+\subsection{Data and statement}\label{st:data}
+\emph{Scales.} Let $l$ be large, $L=l^{5/4}$, $Q=\exp((\log L)^2)$, $H=QH_p$ with $1\le H_p\le H\le Q^3$, and $0<T\le L^{40}$. As in Section \ref{ev:setting} let $\mu=L^{-40}$, $\lambda_f=\lambda_f(\mu)$, $h=\lambda_f\mu$, $r_0=L^{-78}$, $r(s)=r_0e^{hs}$,
+$S=c_0L/h$, $s_e=-S$, $r_e=r(s_e)$. Let
+\[
+D=\exp\bigl(\tfrac{\alpha}{100}\sqrt l\bigr),\qquad M_a=Q^{C_M},\qquad d=\frac D{100M_a},\qquad R_b=DQ^{1000},\qquad\varepsilon_*=\exp(-L^{1/15}) .
+\]
+The profile $\phi,p,b$ is that of Section \ref{fr:sec} with $\varepsilon_0\le\frac1{10}$ small enough for the conclusions there. In particular $\kappa_2\le\lambda_f<\kappa_0$ by Lemma \ref{fr:lambda}, so $0<c\le\lambda_f\le C$ and $\lambda_f\ge\frac34\kappa_0$ for large $L$. $G_d$ and $K_dW=J\nabla(G_d*W)$ are the kernel of Section \ref{nl:s:not} and the corresponding velocity operator, $J\nabla\Psi=(-\partial_Y\Psi,\partial_X\Psi)$. The cut-off function $\varrho$ in the
+definition of $G_d$ is fixed once and for all. Constants may depend on it, and this will not be mentioned.
+
+\emph{Exterior flow.} Let $M:[0,T]\to\mathbb R^{2\times2}$ be continuous and trace free, $F'=MF$, $F(0)=\mathrm{Id}$, $g=|Fe_1|$, $R=g(T)$, $e=Fe_1/g$, $e^\perp=Je$, $\chi=e\cdot Me$, $b_*=e\cdot Me^\perp+e^\perp\cdot Me$ and
+\[
+\mathcal A=\partial_t+(2\chi X+b_*Y)\,\partial_X .
+\]
+Here and in the ordinary strip assumptions of Section \ref{ou:sec},
+$|M|$ is the largest absolute matrix entry. In (H3) use Euclidean lengths
+for vector derivatives and take derivatives at faces and corners within
+the closed square.
+We assume, with constants $0<c_H\le1\le C_H$, $\tau\in(0,1]$, $C_V\ge1$, $c_1\in(0,1]$, $\gamma\in(0,\frac1{16}]$, and with $\tau l^{40}/H_p\le T$:
+\begin{itemize}
+\item[(H1)] $|M|\le C_HH_p$, $e^{c_Hl}\le R\le e^{C_Hl}$, and $g(u)\le l\,g(t)$ for $0\le u\le t\le T$.
+\item[(H2)] For $T-\tau l^{40}/H_p\le t\le T$ we have $c_HH_pl^{-39}\le\chi\le C_HH_pl^{-39}$ and $c_HH_p\le b_*\le C_HH_p$, and $b_0$ is a Lipschitz function on this last interval with $|b_*-b_0|\le2\exp(-l^{1/10})$ everywhere and $|b_0'|\le C_HH_p^2l^{-78}$ almost everywhere.
+\item[(H3)] $V_0(t,X,Y)$ is odd in $(X,Y)$, divergence free, continuous in $t$ with values in $C^\infty(\{|X|,|Y|\le2R_b\})$, and $|\partial^\beta V_0|\le D^{-\alpha/2}C_V^{n+1}(n!)^2d^{-n}$, $n=|\beta|$.
+\item[(H4)] $\vartheta(t,X,Y)$ is even in $(X,Y)$, supported in $|X|\le2R_b$, $|Y|\le2\gamma$, $|\vartheta|\le e^{-c_1L}$, and $t\mapsto\vartheta(t)$ is continuous with values in $L^1(\mathbb R^2)$. We use $V_1=J\nabla(G*\vartheta)$ for $|Y|>2\gamma$. The support, size and parity conditions on $\vartheta(t)$ hold almost everywhere.
+\end{itemize}
+
+\emph{Domains of the fields.} In the residual below, for $|X|\le R_b/2$, evaluate $V_i\cdot\nabla W$ for $3/4\le |Y|\le5/4$ and extend the product by zero elsewhere. Indeed $5/4<2R_b$ and $2\gamma\le1/8$, so both fields are defined in a neighbourhood of this part of the support of $\nabla W$. This gives the same product for any pointwise extension of the fields. In particular it agrees with using the global convolution $(J\nabla G)*\vartheta$ for $V_1$, which exists since $\nabla G$ is locally integrable and $\vartheta$ is bounded with compact support. No derivatives of this field near the support of $\vartheta$ are required.
+
+\emph{Horizontal frequencies.} The frequency measure for $x$ is $\mathfrak m=dk+\sum_{n\in\mathbb Z}\delta_n$ as in Section \ref{nl:s:not}. A Lebesgue density $a(t,k)$ represents the $\mathfrak m$-density $1_{\mathbb R\setminus\mathbb Z}(k)a(t,k)$, defined to be zero at \emph{every} integer. This convention applies after changes of frequency as in \eqref{st:resc}. At the integers the coefficients are exclusively those of the discrete waves and any other atomic terms. For products this follows from \eqref{nl:star}, since every convolution with an absolutely continuous factor is absolutely continuous. The output of a horizontal derivative has zero coefficient at the atom $k=0$. This rule is applied after products and compositions have been formed. It imposes no zero-mode restriction on the fields being composed.
+
+\begin{proposition}\label{st:S}
+Let $c_H,C_H,\tau,C_V,c_1,\gamma$ be as above, and let $C_M\ge1$ and $c_0\in(0,\frac1{16}c_1]$ be given. If $l$ is large enough, depending only on $\alpha$, $\phi$ and these constants, then there is a map assigning to each datum as above functions $W:[0,T]\times\mathbb R^2\to[0,1]$, $q^0\in C_c^\infty(\mathbb R^2)$ and $A:[0,T]\to\mathbb R^{2\times2}$ with the following properties. Here $s(t)=-\int_t^T\nu$, $\nu=H(g/R)^\alpha$, and $w>0$ is a given
+number. The scales, including $w$, are held fixed when asserting continuity of the map.
+\begin{itemize}
+\item[(S1)] $W$ is of class $C^1$, even in $(X,Y)$, $W=1$ for $|Y|\le\frac34$, $W=0$ for $|Y|\ge\frac54$, $|\nabla_{X,Y}W|\le Q$, and
+\[
+\bigl|\mathcal AW+(\nu K_dW+V_0+V_1)\cdot\nabla W\bigr|\le e^{-2M_a}\qquad\text{for }|X|\le\tfrac12R_b .
+\]
+\item[(S2)] $\int_0^T\sup_{|X|\le\frac12R_b,\,|Y|\le\frac12}|(\nu K_dW)_2|\,dt\le\gamma/8$.
+\item[(S3)] $q^0$ is even, $0\le q^0\le1$, $q^0(z)=0$ if $|z_1|\ge R_bw$ or $|z_2|\ge\frac54w$, $q^0=1$ if $|z_1|\le\frac12R_bw$ and $|z_2|\le\frac34w$, and $|q^0(z)-W(0,z/w)|\le e^{-2M_a}$ for $|z_1|\le\frac12R_bw$. For every $m$ there are $C_m$, depending on $\alpha$, $\phi$, $m$ only, and
+$l(m)$ such that $w^i|D^iq^0|\le C_i$ for $i\le m$ if $l\ge l(m)$. Moreover $w^i|D^iq^0|\le C_{i,L}$ for all $i$, where $C_{i,L}$ does not depend on the data.
+\item[(S4)] $A\in C([0,T];\mathbb R^{2\times2})$ and $A(t)=D_{X,Y}(K_dW)(t,0)$ is trace free. If $s(t)\le s_e$, then $|A-\bigl(\begin{smallmatrix}0&\beta_0\\0&0\end{smallmatrix}\bigr)|\le C_nQ^{-n}$ for every $n$, where $\beta_0=U'(0)>0$. If $s_e\le s(t)\le0$, then
+\[
+c\le A_{12}\le C,\quad|A_{11}|\le Cr(s)+L^{-400},\quad cr(s)-L^{-400}\le A_{21}\le Cr(s)+L^{-400},\quad|\partial_sA|\le CL^{-78},
+\]
+where $c,C>0$ depend on $\alpha$ and $\phi$ only.
+\item[(S5)] The map $(M,b_0,V_0,\vartheta)\mapsto(q^0,A)\in C_c^\infty(\mathbb R^2)\times C([0,T];\mathbb R^{2\times2})$ is continuous, for the uniform convergence of $M$ and $b_0$, of $V_0$ with all its derivatives, and the convergence of $\vartheta$ in $C([0,T];L^1)$.
+\end{itemize}
+The numbers $l(m)$ and $C_n$ depend only on $m$, respectively $n$, and on $\alpha,\phi,c_H,C_H,\tau,C_V,c_1,\gamma,C_M,c_0$. They do not depend on the data, nor on $l,H,H_p,T,w$. The numbers $C_{i,L}$ depend only on $i,L,C_M,\alpha,\phi$.
+\end{proposition}
+
+\emph{Constants.} In this section $C,c>0$ depend on $\alpha$ and $\phi$ only, except in expressions of the form $Q^C$ and $e^{Cl}$, where $C$ may depend on all the constants in the proposition; the same holds for $C'$. The number $l$ is large in terms of all constants, and in terms of $m$ if an integer $m$ occurs. In particular, for every fixed $C$
+\begin{equation}\label{st:eps}
+L^C\le Q^{1/100},\qquad Q^C\bigl(D^{-\alpha/4}+d^{-\alpha}+\exp(-l^{1/10})\bigr)\le\varepsilon_*^2,\qquad\varepsilon_*\le Q^{-C},\qquad Q^Ce^{Cl}\le e^{c_0L/100},
+\end{equation}
+because $\sqrt l=L^{2/5}$, $l^{1/10}=L^{2/25}$ and $l=L^{4/5}$. We put $A_1=2010/\alpha$ and $\rho_0=\frac1{16}\lambda_f$.
+
+\subsection{The time variable, and the level set equation}\label{st:time}
+Let
+\begin{equation}\label{st:lam}
+\lambda(t)=\lambda_fR^2g(t)^{-2},\qquad\nu(t)=H\,(g(t)/R)^\alpha=H(\lambda_f/\lambda)^{\alpha/2},\qquad x=\lambda(t)X .
+\end{equation}
+
+\begin{lemma}\label{st:t}\leavevmode
+\begin{itemize}
+\item[(i)] $\lambda'=-2\chi\lambda$, $\lambda(T)=\lambda_f$, $\lambda(t)\le l^2\lambda(u)$ for $0\le u\le t\le T$, and $e^{-Cl}\le\lambda\le e^{Cl}$.
+\item[(ii)] There is exactly one $t_0\in[T-\tau l^{40}/H_p,T]$ with $\lambda(t_0)=Q^{A_1}$. We have $\int_0^{t_0}\nu\,dt\le Q^{-1000}$.
+\item[(iii)] $s=-\int_t^T\nu\,dt$ maps $[t_0,T]$ onto an interval $[s_0,0]$, and as functions of $s\in[s_0,0]$ the functions $\lambda$ and $B=b_0/\nu$ satisfy the hypotheses of Section \ref{ev:setting} with $C_\Lambda=2A_1+3$. With $\hat B=b_*/\nu$ we have $|\hat B-B|\le\varepsilon_*^2$ and $\nu^{-1}\le Q^{A_1}$ on $[s_0,0]$, and
+$\hat B\le CC_HQ^{-1}$ on $[-2S,0]$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) $g'=\chi g$, and (H1) gives $g(u)\le lg(t)$, in particular $l^{-1}\le g\le lR$. (ii) On the last interval $\chi\ge c_HH_pl^{-39}$. At its left end $\lambda\ge\lambda_f\exp(2c_H\tau l)>Q^{A_1}$, and $\lambda$ is strictly decreasing there. So $t_0$ exists, and
+\begin{equation}\label{st:t0}
+T-t_0\le(2c_HH_p)^{-1}l^{39}\log(Q^{A_1}/\lambda_f)\le Q^{1/2}/H_p .
+\end{equation}
+For $t\le t_0$ we have $\lambda(t)\ge l^{-2}Q^{A_1}$, hence $\nu\le C Hl^\alpha Q^{-\alpha A_1/2}\le Q^{-1001}$ since $\alpha A_1/2=1005$ and $H\le Q^3$. This gives (ii) upon integration, as $T\le L^{40}\le Q$. (iii) First $|s_0|\le H(T-t_0)\le Q^2$. As $s_t=\nu>0$, the change of variables is invertible and has a Lipschitz inverse on this compact interval. By (H2), $b_0\ge c_H H_p/2$. We have $\eta:=-\lambda_s/\lambda=2\chi/\nu$ and almost everywhere
+\[
+B_s=B\Bigl(\frac{b_0'}{b_0\nu}-\frac\alpha2\eta\Bigr),\qquad\Bigl|\frac{b_0'}{b_0\nu}\Bigr|\le\frac{2C_HH_pl^{-78}}{c_H\nu}\le\frac{C_H}{c_H^2}l^{-39}\eta .
+\]
+So $B_s\le-\frac\alpha4\eta B<0$ for large $l$. Since $\nu\le H$ we have $\eta\ge2c_HQ^{-1}l^{-39}$ and $B\ge\frac12c_HQ^{-1}$, and therefore $-B_s\ge Q^{-3}$. From $\lambda\le Q^{A_1}$ and $\nu^{-1}=H^{-1}(\lambda/\lambda_f)^{\alpha/2}$ we get $\nu^{-1}\le Q^{A_1}$ and $B+\eta\le C' Q^{-1+\alpha A_1/2}\le Q^{A_1}$. Thus $\lambda+B+|\lambda_s|+|B_s|\le Q^{2A_1+3}$. As long as $\lambda\le2\lambda_f$ we have $\eta\le CC_HQ^{-1}$ and
+$\hat B,B\le CC_HQ^{-1}$. Integrating $\eta$ backwards from $0$ up to the first doubling of $\lambda$ shows that the doubling takes more than $2S$ units of $s$-time, since $CC_HSQ^{-1}=o(1)$. It must occur before reaching $s_0$, where $\lambda=Q^{A_1}$. Hence $s_0<-2S$ and $|\lambda-\lambda_f|\le CC_HSQ^{-1}$ on $[-2S,0]$, proving ($\Lambda$2). The bound for $\hat B-B$ is \eqref{st:eps}.
+\end{proof}
+
+We say that a real function $Z(x,y)$, $x\in\mathbb R$, $y\in E$, is \emph{admissible} if $Z(-x,-y)=-Z(x,y)$ and $|Z|_{(1,1),0}\le\frac1{32}$, for the norms of Section \ref{nl:s:not} with the parameter $\lambda=\lambda(t)$. Then $y\mapsto y+Z(x,y)$ is strictly increasing on $E$ and $|Z|\le\frac1{32}$. The \emph{function with the level sets} $y+Z$ is
+\begin{equation}\label{st:W}
+W(X,Y)=\int_Ep(y')\,1_{\{Y<y'+Z(\lambda X,y')\}}\,dy',\qquad\text{so that}\quad W(X,y+Z(\lambda X,y))=b(y)\quad(y\in E).
+\end{equation}
+It is even, $0\le W\le1$, $W=1$ for $|Y|\le.86$ and $W=0$ for $|Y|\ge1.14$. If $Z$ is of class $C^m$, then so is $W$, because all derivatives of $b$ vanish on $\partial E$.
+
+For a locally $C^1$ profile $W$ and finite $d$ we have $J\nabla(G_d*W)=(J\nabla G_d)*W$. Fix $z$ and put $F(q)=G_d(q)W(z-q)$. Both $F$ and its first derivatives off the origin are integrable by compact support of $G_d$ and $|\nabla G_d(q)|\le C|q|^{-1-\alpha}$. Almost every line parallel to either axis misses the origin. On each such line the integral of the corresponding derivative is zero, hence so is the plane integral by Fubini. This transfers the derivative from $W$ to $G_d$. Differentiation on $W$ under the integral uses only a compact neighborhood of $z-\operatorname{supp}G_d$.
+
+\begin{lemma}\label{st:level}
+Let $Z(t,x,y)$ be of class $C^1$ and admissible for each $t$, let $\Psi(t,X,Y)$ be continuous with continuous second derivatives in $(X,Y)$ for $\frac34\le|Y|\le\frac54$, and suppose that
+\begin{equation}\label{st:lev}
+\partial_tZ=\lambda\partial_x\Bigl\{\nu\mathcal D_d(Z)-\tfrac12b_*(y+Z)^2+\Psi\bigl(t,\tfrac x\lambda,y+Z\bigr)\Bigr\}.
+\end{equation}
+Then $W$ is of class $C^1$ and $\mathcal AW+(\nu K_dW+J\nabla\Psi)\cdot\nabla W=0$, extending $J\nabla\Psi\cdot\nabla W$ by zero off the indicated bands.
+\end{lemma}
+\begin{proof}
+The image of each component of $E$ under $y\mapsto y+Z$ lies strictly inside the corresponding band. Its inverse is $C^1$ up to the endpoints since $1+\partial_y Z\ge31/32$. On these images $W$ equals $b$ composed with the inverse, and in the gaps it is constant. The first derivatives match across the endpoints since $b'=0$ there. Let $x=\lambda X$ and $Y=y+Z(t,x,y)$. By \eqref{st:W} and $\int_Ep=0$, using $G_d\in L^1$ to interchange the integrals, we have
+\[
+(G_d*W)(X,Y)=\int_{\mathbb R}dr\int_Ep(y')\int_{Y-y'-Z(t,x-\lambda r,y')}^\infty G_d(r,v)\,dv\,dy'=\mathcal D_d(Z)(x,y).
+\]
+Put $\Psi_*=\nu\,G_d*W+\Psi$. The bracket in \eqref{st:lev} is $-\frac12b_*Y^2+\Psi_*(t,X,Y)$ at $Y=y+Z$, so that \eqref{st:lev} says
+$\partial_tZ=-b_*Y\lambda\partial_xZ+\partial_X\Psi_*+\lambda\partial_xZ\,\partial_Y\Psi_*$. Differentiating $W(t,X,y+Z(t,\lambda X,y))=b(y)$ we find $\partial_XW=-\lambda\partial_xZ\,\partial_YW$ and, since $\lambda'X=-2\chi x$, $\partial_tW=-(\partial_tZ-2\chi x\partial_xZ)\partial_YW$. Hence
+\[
+\mathcal AW+J\nabla\Psi_*\cdot\nabla W=-\partial_YW\bigl(\partial_tZ+b_*Y\lambda\partial_xZ-\lambda\partial_xZ\,\partial_Y\Psi_*-\partial_X\Psi_*\bigr)=0 .\qedhere
+\]
+\end{proof}
+
+\subsection{The exterior stream functions}\label{st:s:ext}
+For $|X|,|Y|\le2R_b$ let
+\[
+\Psi_0(t,X,Y)=\int_0^1\bigl[X\,V_{0,2}(t,\theta X,\theta Y)-Y\,V_{0,1}(t,\theta X,\theta Y)\bigr]\,d\theta .
+\]
+This integrates the closed form $V_{0,2}\,dX-V_{0,1}\,dY$ along the straight segment from the origin. Indeed its exterior derivative is $-\operatorname{div}V_0\,dX\wedge dY=0$. Thus $J\nabla\Psi_0=V_0$ and oddness of $V_0$ gives evenness of $\Psi_0$. Let $\varrho_b(X)$ be an
+even function with values in $[0,1]$, $\varrho_b=1$ for $|X|\le\frac54R_b$, $\varrho_b=0$ for $|X|\ge\frac74R_b$ and $|\varrho_b^{(n)}|\le C^{n+1}(n!)^2R_b^{-n}$. For $|Y|\le2$ we put $\tilde\Psi=\varrho_b\Psi_0$, extending by zero beyond $|X|=2R_b$. This extension is smooth since $\varrho_b$ already vanishes on a collar of the vertical edges. By (H3) and Leibniz' formula, with $C'\geq1$ depending on $C_V$,
+\begin{equation}\label{st:gev}
+|\partial^\beta\tilde\Psi|\le C'^{\,n+1}(n!)^2d^{-n}R_bD^{-\alpha/2}\qquad(X\in\mathbb R,\ |Y|\le2,\ n=|\beta|).
+\end{equation}
+Let $q_*$ be the integer part of $10M_a$, $\Xi=C_\Xi M_a^3/D$ with a constant $C_\Xi$ to be chosen, let $\eta\in C_c^\infty(\mathbb R)$ be even with $0\le\eta\le1$, $\eta=1$ on $[-1,1]$ and $\eta=0$ outside $[-2,2]$, and let $P_\Xi$ be the Fourier multiplier in $X$ with the symbol
+$\eta(\xi/\Xi)$. We define
+\begin{equation}\label{st:Psisharp}
+\Psi_0^\sharp(t,X,Y)=\sum_{q=0}^{q_*}\frac{Y^q}{q!}\,P_\Xi\bigl[\partial_Y^q\tilde\Psi(t,\cdot,0)\bigr](X),\qquad V_0^\sharp=J\nabla\Psi_0^\sharp,\qquad\Psi_1=G*\vartheta .
+\end{equation}
+For a function $\Psi(t,X,Y)$ we write $\Psi=\int e^{i\xi X}\hat\Psi(t,\xi,Y)\,d\xi$. In the variable $x=\lambda X$ this means
+\begin{equation}\label{st:resc}
+\Psi(t,x/\lambda,Y)=\int e^{ikx}\,\lambda\hat\Psi(t,\lambda k,Y)\,dk .
+\end{equation}
+Let $D_\pm$ be the discs of Section \ref{nl:s:N4}.
+
+\begin{lemma}\label{st:ext}\leavevmode
+\begin{itemize}
+\item[(a)] $\Psi_0^\sharp$ is real and even, and $|V_0-V_0^\sharp|\le e^{-3M_a}$ for $|X|\le R_b$, $|Y|\le\frac32$.
+\item[(b)] $\hat\Psi_0^\sharp$ is a polynomial in $Y$ and vanishes for $|\xi|\ge2\Xi$. For complex $Y$ with $|Y|\le2$ we have $|\xi\hat\Psi_0^\sharp|+|\partial_Y\hat\Psi_0^\sharp|\le Q^CR_bD^{-\alpha/2}$. Hence $|\partial^\beta V_0^\sharp|\le C_\beta Q^CD^{-\alpha/2}$ for $X\in\mathbb R$, $|Y|\le\frac32$, and
+the function $\psi_0(k)=\sup_{0\le t\le T}\sup_{|Y|\le2}\lambda\,\bigl(|\xi\hat\Psi_0^\sharp|+|\partial_Y\hat\Psi_0^\sharp|\bigr)(t,\lambda k,Y)$ satisfies $\int\psi_0\,dk\le Q^CD^{-\alpha/2}$.
+\item[(c)] $\Psi_1$ is real and even. The function $\hat\Psi_1(t,\xi,\cdot)$, $\xi\ne0$, is holomorphic in a neighbourhood of $D_+\cup D_-\cup\{Y\in\mathbb R:\frac12\le|Y|\le\frac32\}$, and on this set
+$|\partial_Y^i\hat\Psi_1|\le C_i|\xi|^{-(1-\alpha)}e^{-|\xi|/8}R_be^{-c_1L}$. Hence $|\partial^\beta\Psi_1|\le C_\beta R_be^{-c_1L}$ for $X\in\mathbb R$, $\frac12\le|Y|\le\frac32$, and the function
+\[
+\psi_1(k)=\sup_{t_0\le t\le T}\ \sup_{Y\in D_+\cup D_-}\nu^{-1}\lambda\,(1+\lambda|k|)^2e^{\rho_0|k|}\bigl(|\hat\Psi_1|+|\partial_Y\hat\Psi_1|\bigr)(t,\lambda k,Y)\quad\text{satisfies}\quad\int\psi_1\,dk\le e^{-c_1L/2}.
+\]
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) The first statement is clear, because $\partial_Y^q\tilde\Psi(t,\cdot,0)$ has the parity of $q$. Since $J\nabla\tilde\Psi=V_0$ for $|X|\le R_b$, it is enough to show $|\nabla(\tilde\Psi-\Psi_0^\sharp)|\le e^{-3M_a}$ for $|Y|\le\frac32$. Let first $\Psi_0^\sharp$ be replaced by the
+Taylor polynomial $\sum_{q\le q_*}\partial_Y^q\tilde\Psi(t,X,0)Y^q/q!$. Write $N=q_*$. Horizontal differentiation gives the Taylor polynomial of degree $N$ of $\partial_X\tilde\Psi$, whereas vertical differentiation gives that of degree $N-1$ of $\partial_Y\tilde\Psi$. Thus the respective remainder orders are $n=N+1$ and $n=N$. Set $C_\Xi=e^2\,4\cdot10^4 C'$. For large $l$,
+\[
+ 4C'N^2/d\le e^{-2}\Xi\le e^{-2},\qquad N\ge 9(M_a+1).
+\]
+In both cases $n+1\le2N$. By \eqref{st:gev}, $((n+1)!)^2\le(2N)^{2(n+1)}$ and $|Y|^n/n!\le e^2$, each component error is bounded by
+\[
+ e^2 C' R_bD^{-\alpha/2}(4C'N^2/d)^{n+1}
+ \le e^2 C' R_bD^{-\alpha/2}e^{-2N}\le e^{-4M_a},
+\]
+where $R_b\le e^{M_a/2}$. Next let $g_q=\partial_Y^q\tilde\Psi(t,\cdot,0)$, $q\le q_*$. This function vanishes for $|X|\ge2R_b$. We integrate by parts $q_*$ times and get from \eqref{st:gev} and $(q+q_*)!\le(2q_*)^{q+q_*}$
+\[
+|\hat g_q(\xi)|\le 2R_b|\xi|^{-q_*}\sup|\partial_X^{q_*}g_q|\le 2C'R_b^2\Bigl(\frac{4C'q_*^2}d\Bigr)^q\Bigl(\frac{4C'q_*^2}{d\,|\xi|}\Bigr)^{q_*} .
+\]
+Here $4C'q_*^2\le d$, and $4C'q_*^2/(d\Xi)\le4\cdot10^4C'/C_\Xi\le e^{-2}$ by our choice of $C_\Xi$. Therefore $\int_{|\xi|\ge\Xi}(1+|\xi|)|\hat g_q|\,d\xi\le CC'R_b^2e^{-2q_*}\le e^{-5M_a}$, and the gradient of $\sum_{q\le q_*}\frac{Y^q}{q!}(1-P_\Xi)g_q$ is at most $Ce^{-5M_a}$ for $|Y|\le\frac32$.
+
+(b) By \eqref{st:gev} we have
+\[
+|\xi\hat g_q(\xi)|\le2R_b\sup|g_q'|\le2R_b^2D^{-\alpha/2}C'^{\,q+2}((q+1)!)^2d^{-q-1},\qquad|\hat g_q(\xi)|\le2R_b^2D^{-\alpha/2}C'^{\,q+1}(q!)^2d^{-q}.
+\]
+Multiply the first bound by $2^q/q!$ and the second one, for $q\ge1$, by $2^{q-1}/(q-1)!$, and sum over $q\le q_*$. Since $q_*/d\le Q^CD^{-1}$, both
+sums are at most $C''R_b^2D^{-\alpha/2}d^{-1}$, where $R_b/d=100M_aQ^{1000}$. The bounds for $V_0^\sharp$ follow by integration over $|\xi|\le2\Xi\le1$ and by Cauchy's inequality, because $\Xi R_b=C_\Xi M_a^3Q^{1000}$. By Lemma \ref{st:t}(i)
+\[
+\psi_0(k)\le Q^CR_bD^{-\alpha/2}\,\min\{e^{Cl},2\Xi/|k|\}\quad\text{for }|k|\le2\Xi e^{Cl},\qquad\psi_0(k)=0\quad\text{for the other }k,
+\]
+and the integral of the minimum over this interval is at most $C'l\,\Xi$ by splitting at $2\Xi e^{-Cl}$. The factor $R_b\Xi$ is a fixed constant times a power of $Q$.
+
+(c) In the $dk$ estimates the density of the potential at frequency zero may be assigned the value zero. For $1/2\le |Y|\le3/2$ the vertical separation from the support of $\vartheta$ is at least $3/8$. Write $G(z)=c\int_0^\infty\tau^{\alpha/2-1}e^{-\tau|z|^2}d\tau$ and $e^{-\tau X^2}=\int e^{i\xi X}(4\pi\tau)^{-1/2}e^{-\xi^2/(4\tau)}d\xi$. For real $Y$ in these bands, absolute integration in $\xi$ first gives a bound
+$C\|\vartheta(t)\|_{L^1}\int_0^\infty\tau^{\alpha/2-1}e^{-\tau(3/8)^2}\,d\tau<\infty$
+for the full integral. Thus Fubini gives the density, for $\xi\ne0$,
+\[
+\hat\Psi_1(t,\xi,Y)=c\int_0^\infty\tau^{\frac{\alpha-3}2}e^{-\frac{\xi^2}{4\tau}}\iint e^{-i\xi X'-\tau(Y-Y')^2}\vartheta(t,X',Y')\,dX'dY'\,d\tau ,
+\]
+which we continue to complex $Y$ as follows. Let $|Y'|\le2\gamma\le\frac18$. If $|Y\mp1|\le\frac3{10}$, set $a=1\mp Y'\ge7/8$ and $u=\pm\operatorname{Re}Y-1$. Then
+$\operatorname{Re}\bigl((Y-Y')^2\bigr)\ge a^2+2au+2u^2-.09\ge(7/8-.3)^2>.33$, since the quadratic is increasing for $u\ge-.3$. If $|Y-Y_0|\le\frac1{20}$ for a real number $Y_0$ with $\frac12\le|Y_0|\le\frac32$, then $\operatorname{Re}\bigl((Y-Y')^2\bigr)\ge(\frac38-\frac1{20})^2-\frac1{400}\ge\frac1{10}$. In both cases
+\[
+\Bigl|e^{-\frac{\xi^2}{4\tau}-\tau(Y-Y')^2}\Bigr|\le e^{-\frac{\xi^2}{8\tau}}\exp\Bigl(-\tfrac12\Bigl(\frac{\xi^2}{4\tau}+\frac\tau{10}\Bigr)\Bigr)\le e^{-\frac{\xi^2}{8\tau}}e^{-|\xi|/8}.
+\]
+Since $\iint|\vartheta|\le CR_be^{-c_1L}$ and $\int_0^\infty\tau^{(\alpha-3)/2}e^{-\xi^2/(8\tau)}d\tau=C|\xi|^{-(1-\alpha)}$, this justifies the formula and proves the bound for $i=0$. For $i\ge1$ use Cauchy's inequality on discs of radius $\frac1{20}$. These majorants are integrable in $\xi$ even with any fixed nonnegative power of $|\xi|$. At fixed $\xi\ne0$ the integral depends continuously on $t$ in the supremum norm on these sets by (H4), since the same estimate for a difference holds with $\|\vartheta(t)\|_{L^1}$ replaced by $\|\vartheta(t)-\vartheta(u)\|_{L^1}$. Continuity also holds jointly with $\xi$ away from zero by domination on compact frequency intervals. On $[t_0,T]$ we have $\lambda_f\le\lambda\le Q^{A_1}$, $\nu^{-1}\le Q^{A_1}$ and
+$\rho_0|k|\le\frac1{16}\lambda|k|$. Hence $\psi_1(k)\le Q^CR_be^{-c_1L}|k|^{-(1-\alpha)}e^{-\lambda_f|k|/32}$ for $k\ne0$, and the last claim follows from $Q^CR_b\le e^{\sqrt L}$.
+\end{proof}
+
+\subsection{The slow part}\label{st:s:slow}
+We solve the level set equation with the exterior stream function $\Psi_0^\sharp$ on the whole interval $[0,T]$, starting from the exact shear flow. Let $\bar\lambda(t)=\min_{0\le u\le t}\lambda(u)$. By Lemma \ref{st:t}(i) $\bar\lambda\le\lambda\le l^2\bar\lambda$. Let $C_3=3C_M+1$,
+$\rho_b(t)=Q^{-C_3}D\bar\lambda(t)$ and
+\[
+w_b(t,k)=(1+\bar\lambda(t)|k|)\,\exp\bigl((2-t/T)\rho_b(t)|k|\bigr),\qquad\|f\|_{b,m}=\int_{\mathbb R}\sup_{0\le t\le T}w_b(t,k)\,|\hat f(t,k)|_{C^m(E)}\,dk
+\]
+for functions $f(t,x,y)=\int e^{ikx}\hat f(t,k,y)dk$. We use the space in which $w_b\hat f\in L^1(dk;C([0,T];C^m(E)))$. It is complete by multiplication by $w_b$ and uniqueness of the Fourier transform of finite measures. In particular $\hat f(\cdot,k)$ is continuous for almost every $k$, and the symmetry and initial conditions below cut out a closed real subspace. The function $w_b$ is submultiplicative in $k$ and nonincreasing in $t$. Since the running minimum of a Lipschitz function is Lipschitz with the same bound, $\rho_b$ is Lipschitz and nonincreasing. Almost everywhere $-\frac d{dt}((2-t/T)\rho_b)\ge\rho_b/T$, and therefore
+\begin{equation}\label{st:wb}
+w_b(t,k)\le w_b(u,k)\exp\Bigl(-\frac{|k|}T\int_u^t\rho_b\,dt'\Bigr)\qquad(0\le u\le t\le T).
+\end{equation}
+
+\begin{lemma}\label{st:slow}
+For every $m\ge1$ and $l\ge l(m)$ there is exactly one real function $f_b$ with $\|f_b\|_{b,m}\le\varepsilon_*^3$, $f_b(t,-x,-y)=-f_b(t,x,y)$, $f_b(0,\cdot)=0$ and
+\begin{equation}\label{st:slowe}
+\partial_tf=\lambda\partial_x\Bigl\{\nu\mathcal D_d(f)-\tfrac12b_*(y+f)^2+\Psi_0^\sharp\bigl(t,\tfrac x\lambda,y+f\bigr)\Bigr\}\qquad(0\le t\le T).
+\end{equation}
+It does not depend on $m$. Moreover:
+\begin{itemize}
+\item[(i)] $\displaystyle\int\sup_{t_0\le t\le T}(1+\lambda|k|)^2e^{\rho_0|k|}|\hat f_b(t,k)|_{C^m(E)}\,dk\le\varepsilon_*^3$.
+\item[(ii)] $f_b(t)$ is admissible. The function $W_b$ with the level sets $y+f_b$ is of class $C^1$, it satisfies $W_b(0,X,Y)=b(Y)$,
+$\mathcal AW_b+(\nu K_dW_b+V_0^\sharp)\cdot\nabla W_b=0$ on $[0,T]\times\mathbb R^2$, and $|\partial_X^i\partial_Y^j(W_b-b)|\le\varepsilon_*^2$ for $i+j\le m$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+In this proof $C$ may depend on all the constants of Proposition \ref{st:S}, and $l$ is large depending on $m$. For a function $g(t,x,y)$ let $Ig(t)=\int_0^t\lambda\partial_xg\,du$. We have
+\[
+\lambda|k|\le l^2\bar\lambda|k|=l^2Q^{C_3}D^{-1}\rho_b|k|,\qquad\int_0^t\rho_b(u)|k|\exp\Bigl(-\frac{|k|}T\int_u^t\rho_b\,dt'\Bigr)du\le T .
+\]
+So \eqref{st:wb} gives
+\begin{equation}\label{st:duh}
+\|Ig\|_{b,m}\le Q^CD^{-1}\|g\|_{b,m},\qquad\Bigl\|\int_0^tg\,du\Bigr\|_{b,m}\le T\|g\|_{b,m}.
+\end{equation}
+We write \eqref{st:slowe} as $f=\mathcal K_bf$, where with $\mathcal Q_d(f)=\sum_{n\ge2}\mathcal D_n(f,\dots,f)$, see Proposition \ref{nl:N0},
+\begin{align*}
+\mathcal K_bf={}&I\bigl(\nu\mathcal D_d'(0)f-b_*yf\bigr)+I\Bigl(\nu\mathcal Q_d(f)-\tfrac12b_*f^2+f\int_0^1(\partial_Y\Psi_0^\sharp)\bigl(t,\tfrac x\lambda,y+\theta f\bigr)d\theta\Bigr)+\int_0^t(\partial_X\Psi_0^\sharp)\bigl(u,\tfrac x{\lambda(u)},y\bigr)du .
+\end{align*}
+Here $\nu\le l^\alpha H\le Q^4$ and $|b_*|\le Q^4$. The terms omitted inside $I$ are independent of $x$. Every remaining term has a Lebesgue density. Indeed the products and the multilinear terms are convolutions or integrals over sums of frequencies with at least one Lebesgue variable, as in Lemma \ref{nl:push}. The single-frequency multipliers preserve this property. The densities in the right-hand side before integration are continuous in time for almost every frequency by Remark \ref{nl:param} and the continuity of the data in (H1)--(H3). The estimates below give summable time-uniform majorants also for the series, so the map acts in the specified space.
+
+\emph{Linear terms.} By \eqref{nl:symbol} and Lemma \ref{nl:Gk} we have $|(\mathcal D_d'(0)f)^\wedge(k)|_{C^m}\le C_m(1+|\kappa|^{-(1-\alpha)})|\hat f(k)|_{C^m}$ with $\kappa=\lambda k\ne0$. To bound derivatives of the convolution one transfers them to $p\hat f$ extended by zero, using flatness of $p$ at $\partial E$. We apply the estimate only after multiplication by $\kappa$. Indeed $|\kappa|^\alpha\le D^{-\alpha/2}+D^{(1-\alpha)/2}|\kappa|$. With \eqref{st:duh} the first term of $\mathcal K_bf$ is at most
+$C_mQ^C\bigl(TD^{-\alpha/2}+D^{-1}D^{(1-\alpha)/2}\bigr)\|f\|_{b,m}\le C_mQ^CD^{-\alpha/2}\|f\|_{b,m}$.
+
+For a continuous splitting denote the symbol of $\nu\mathcal D_d'(0)-b_*y$ by $M(\kappa)$, suppressing time, and let $r=D^{-1/2}$. Write
+\[
+ i\kappa M(\kappa)=\frac{i\kappa r}{r+|\kappa|}M(\kappa)
+     + i\kappa\left[\frac{|\kappa|}{r+|\kappa|}M(\kappa)\right].
+\]
+For $|\kappa|\le r$ the first term is bounded by $C_mQ^C r^\alpha$ and the bracket by $C_mQ^C r^{\alpha-1}$. For $|\kappa|>r$ use $1+|\kappa|^{\alpha-1}\le 2r^{\alpha-1}$ for the same bounds. At fixed finite $d$ the symbol is continuous through zero by dominated convergence. Apply the ordinary integral and $I$ in \eqref{st:duh}, respectively.
+
+\emph{Quadratic terms.} Let $\|f\|_{b,m}\le\varepsilon_*^3$. Since $1+\lambda|k|\le l^2(1+\bar\lambda|k|)$, the function $\ell_m(f)$ of Section \ref{nl:s:not} satisfies $\int\sup_te^{(2-t/T)\rho_b|k|}\ell_m(f)\,dk\le l^2\|f\|_{b,m}\le\frac1{64}$. By Lemma \ref{nl:tame}, \eqref{nl:weight} and Remark
+\ref{nl:param} we obtain, writing the difference as a telescoping sum,
+\[
+\|\mathcal Q_d(f_1)-\mathcal Q_d(f_2)\|_{b,m}\le C_ml^4\bigl(\|f_1\|_{b,m}+\|f_2\|_{b,m}\bigr)\|f_1-f_2\|_{b,m}.
+\]
+Here one puts the weight on the input frequencies at the same time before taking each supremum. For each term of degree $n$ use $\ell_m$ for both the difference and one other input and bound the other $n-2$ factors, including the exponential weights, by $l^2\varepsilon_*^3\le 1/64$ in the integrated supremum norm. The number of choices in Lemma \ref{nl:tame} and in telescoping is polynomial in $n$ for fixed $m$. This gives a convergent sum with the factor $l^4$ from the two retained inputs. The same estimate is true for $f^2$, by the product rule in $C^m(E)$ and submultiplicativity of $w_b$. The function $P_q(t,x,y)=(\partial_Y^{q+1}\Psi_0^\sharp)(t,x/\lambda,y)$ has by \eqref{st:resc} the transform $\lambda\,\partial_Y^{q+1}\hat\Psi_0^\sharp(t,\lambda k,y)$, which vanishes for $\lambda|k|\ge2\Xi$. For $\lambda|k|\le2\Xi$ we have
+$w_b\le2\exp(4Q^{-C_3}D\Xi)\le C$, since $D\Xi=C_\Xi Q^{3C_M}$. By Lemma \ref{st:ext}(b) and Cauchy's inequality on discs of radius $\frac34$ we get $\|P_q\|_{b,m}\le C_m(q+m)!\,(\frac43)^qQ^CD^{-\alpha/2}$. Hence the function
+$f\int_0^1\sum_q\frac{\theta^q}{q!}f^qP_q\,d\theta$ is Lipschitz continuous on the ball with the constant $C_mQ^CD^{-\alpha/2}$, and the last term of $\mathcal K_bf$ is at most $C_mQ^CD^{-\alpha/2}$, again by Lemma \ref{st:ext}(b) and \eqref{st:duh}.
+
+Altogether $\mathcal K_b$ is a contraction of the ball $\|f\|_{b,m}\le\varepsilon_*^3$ with the constant $\frac12$, because $C_mQ^CD^{-\alpha/2}\le\frac14\varepsilon_*^3$ by squaring the $D^{-\alpha/4}$ bound in \eqref{st:eps}. It preserves the real functions with $f(-x,-y)=-f(x,y)$, since for these all the functions in the brackets $I(\cdot)$ are even up to functions of $y$ and
+$t$; for $\mathcal D_d$ see Step 1 of the proof of Proposition \ref{nl:N6}. The ball for $m$ is contained in the ball for $m=1$, so the fixed point is independent of $m$ whenever both bounds apply.
+
+(i) For $t\ge t_0$ we have $\rho_b\ge Q^{-C_3}l^{-2}D\lambda\ge2\lambda+\rho_0$ and $(1+\lambda|k|)^2e^{\rho_0|k|}\le e^{(2\lambda+\rho_0)|k|}\le w_b$.
+
+(ii) Since $\lambda/\rho_b\le l^2Q^{C_3}/D\le1$ throughout $[0,T]$, we have $\lambda|k|\le\rho_b|k|\le e^{\rho_b|k|}$. Thus the transform of the right-hand side of \eqref{st:slowe} is dominated by an integrable function of $k$, so $f_b$ is of class $C^1$ and \eqref{st:slowe} holds pointwise by dominated convergence in the inverse transform. Conversely a pointwise solution in this ball satisfies the fixed point equation by integration in time using the same majorants, giving the asserted uniqueness. The norm $|f_b(t)|_{(1,1),0}$ is at most $l^2\varepsilon_*^3$.
+Lemma \ref{st:level}, with $\Psi=\Psi_0^\sharp$, yields the equation for $W_b$. For $i+j\le m$ we have
+$|\partial_X^i\partial_y^j[f_b(t,\lambda X,y)]|\le\int(\lambda|k|)^i|\hat f_b|_{C^m}dk\le m!\,\varepsilon_*^3$, because $(\lambda|k|)^i\le(\rho_b|k|)^i\le i!\,w_b$. We extend $f_b(t,\lambda X,\cdot)$ from $E$ to $\mathbb R$ by a bounded linear extension operator $C^m(E)\to C^m_b(\mathbb R)$. Then
+$y\mapsto y+f_b(t,\lambda X,y)$ is a diffeomorphism of $\mathbb R$, and $W_b(t,X,\cdot)=b\circ\eta(X,\cdot)$, where $\eta(X,\cdot)$ is its inverse. The derivatives of order $\le m$ of $\eta(X,Y)-Y$ with respect to $(X,Y)$ are at most $C_m\varepsilon_*^3$, and
+$W_b-b=(\eta-Y)\int_0^1b'(Y+\theta(\eta-Y))\,d\theta$.
+\end{proof}
+
+\subsection{The wave}\label{st:s:wave}
+From now on, until Section \ref{st:s:early}, we consider the time interval $[t_0,T]$ and use the variable $s\in[s_0,0]$. The operators $\mathcal D^f{}'(0)$ and $\mathcal Q^f=\sum_{n\ge2}\mathcal D_n$ are formed with $\lambda=\lambda_f$ and $d=\infty$, and $\mathcal D'(0)$ with $\lambda=\lambda(s)$ and $d=\infty$. In this subsection the wave coefficients are atoms, distinct from the density of $f_b$.
+Let $e_+$ be the function of Proposition \ref{ev:wave}. The hypotheses (H1)--(H3) of Section \ref{nl:s:wave} are satisfied: $\mathcal L_k$ corresponds to $\mathcal A_{\lambda_fk,0}$ under \eqref{ev:graphf}, $h$ is a simple eigenvalue of $\mathcal A_{\lambda_f,0}$ by Lemma \ref{fr:spec}(i), and (H2), (H3) are Lemma
+\ref{fr:res}(ii),(iii), since $\lambda_fk\ge\frac32\kappa_0$ for $k\ge2$ and negative frequencies follow by conjugation. In (H2) use $\delta=\min(1,\kappa_0/2)$ in Lemma \ref{fr:res}(ii). The identification \eqref{ev:graphf} is between weighted equivalence classes and the energy space, with the same fixed norm factor on both sides of a resolvent estimate. The eigenvector has a smooth representative by Lemma \ref{fr:smooth}. Also $e_+$ satisfies \eqref{nl:Se}. Let $Z_1=-(e_+e^{ix}+\overline{e_+}e^{-ix})$ and $Z_n$, $n\ge2$, be the functions of Proposition \ref{nl:N6}, and let
+\[
+\ell(s,x,y)=\hat\ell(s,y)e^{ix}+\overline{\hat\ell(s,y)}e^{-ix},\qquad\zeta_2(s,x,y)=\sum_{n\ge2}r(s)^nZ_n(x,y),
+\]
+where $\hat\ell(s,\cdot)$ is the graph function of the solution $\ell(s)$ of Proposition \ref{ev:wave}, for the functions $\lambda$, $B$ of Lemma \ref{st:t}(iii).
+
+\begin{lemma}\label{st:wave}\leavevmode
+\begin{itemize}
+\item[(i)] $\partial_s\ell=\lambda\partial_x\{\mathcal D'(0)\ell-By\ell\}$. There is a constant $C_5$ with $|\hat\ell|_{C^1(E)}\le Q^{C_5}r_e$ on $I$ and $|\hat\ell+r\,e_+|_{C^1(E)}\le Q^{-1/5}r+Q^{C_5}r_e$ on $J$.
+\item[(ii)] $\partial_s\zeta_2=\lambda_f\partial_x\{\mathcal D^f{}'(0)\zeta_2+\mathcal Q^f(rZ_1+\zeta_2)\}$ and $\displaystyle\int(1+|k|)^2e^{\rho_0|k|}\sup_{s_0\le s\le0}r(s)^{-2}|\hat\zeta_2(s,k)|_{C^2(E)}\,d\mathfrak m(k)\le CL^2$.
+\item[(iii)] $\ell$ and $\zeta_2$ are real and change their sign under $(x,y)\mapsto(-x,-y)$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) The equation is \eqref{ev:eq} with $F=0$, compare \eqref{nl:symbol}. On $I$ we use Lemma \ref{ev:graph}(ii) for $|\hat\ell(s_0)|_{C^1}\le Q^C\|\ell(s_0)\|$, and then \eqref{ev:g0}, \eqref{ev:g1} and \eqref{ev:ell}, where $|s_0|\le Q^2$ and $\lambda+B\le Q^{C_\Lambda}$. On $J$ let
+$g=\hat\ell+r\,e_+$. This is the graph function of $\ell(s)-rX_1$, so $|\phi g|_{L^2}\le2Q^{-1/4}r$ by \eqref{ev:ell}. As $he_+=i\lambda_f(-Ue_++G_{\lambda_f}*(pe_+))$, we have $g_s=i\lambda(-U_Bg+G_\lambda*(pg)+N)$ with
+\[
+\lambda N=r\,\lambda_f\bigl(-Ue_++G_{\lambda_f}*(pe_+)\bigr)-r\,\lambda\bigl(-U_Be_++G_\lambda*(pe_+)\bigr),\qquad|N|_{C^1}\le CQ^{-1/2}r ,
+\]
+by ($\Lambda$2), Lemma \ref{fr:kernels}(iv) and the smoothness of $e_+$. Now \eqref{ev:g0} and \eqref{ev:g1}, applied on $[s_e,s]$ one after the other, and $\int_{s_e}^sr\,du\le h^{-1}r(s)$ give the claim. More explicitly the two integrations cost at most $C(1+S)^2$ multiplying $Q^{-1/4}r(s)$ and the initial error at $s_e$. Since $(1+S)^2=o(Q^{1/20})$, the first term fits into $Q^{-1/5}r(s)$ and a fixed increase in $C_5$ covers the second.
+
+(ii) $Z=rZ_1+\zeta_2$ solves $Z_s=\lambda_f\partial_x\mathcal D(Z)$ by Proposition \ref{nl:N6}(c), and $rZ_1$ solves the linear equation. Since $r(s)\le r_0$ we have $r(s)^{-2}|\hat\zeta_2(s,k)|_{C^2}\le\sum_{n\ge2}r_0^{n-2}|\hat Z_n(k)|_{C^2}$ for all $s$, so the supremum in $s$ is controlled before summing the frequencies. The right-hand side vanishes at $k=0$ by Proposition \ref{nl:N6}(a). Since $2e^{\rho_0}r_0/\mu=O(L^{-38})$, estimate \eqref{nl:N6c} applies with $r=r_0$, $a=m=2$. By $(1+|k|)^2\le C(1+\lambda_f|k|)^2$ and Tonelli's theorem the desired integral is at most $C(1+\mu^{-2}r_0)\le CL^2$. (iii) follows from $\ell(s)\in\mathsf H_{\rm r}$, see Section \ref{ev:select}, and from Proposition
+\ref{nl:N6}(a).
+\end{proof}
+
+\subsection{The equation for the remainder}\label{st:s:rem}
+We look for a solution $Z=Z_0+z$, $Z_0=f_b+\ell+\zeta_2$, of \eqref{st:lev} on $[t_0,T]$ with $\Psi=\Psi^\sharp:=\Psi_0^\sharp+\Psi_1$. As $\partial_t=\nu\partial_s$, equation \eqref{st:lev} is
+$\partial_sZ=\lambda\partial_x\{\mathcal D_d(Z)-\frac12\hat B(y+Z)^2+\nu^{-1}\Psi^\sharp(t,x/\lambda,y+Z)\}$. We work in the small ball specified below and impose $\hat z(s,0)=0$ at the atom of $\mathfrak m$. By \eqref{st:slowe} and Lemma \ref{st:wave} we obtain
+\begin{equation}\label{st:zeq}
+\partial_sz=\lambda\partial_x\bigl\{\mathcal D'(0)z-Byz+N(z)\bigr\},
+\end{equation}
+\begin{align}
+N(z)={}&\mathcal D_d(Z_0+z)-\mathcal D_d(f_b)-\mathcal D'(0)(\ell+z)+By(\ell+z)-\tfrac12\hat B\bigl[(y+Z_0+z)^2-(y+f_b)^2\bigr]\notag\\
+&+\nu^{-1}\bigl[\Psi^\sharp(t,\tfrac x\lambda,y+Z_0+z)-\Psi_0^\sharp(t,\tfrac x\lambda,y+f_b)\bigr]-\frac{\lambda_f}\lambda\bigl[\mathcal D^f{}'(0)\zeta_2+\mathcal Q^f(rZ_1+\zeta_2)\bigr].\label{st:N}
+\end{align}
+We take the nonzero output coefficients in \eqref{st:N} after forming all products and compositions. A density against $dk$ is represented against $\mathfrak m$ by setting its values at all integers to zero. The integer wave coefficients are added separately. The condition at the atom imposes no decay as $k\to0$ through nonintegers, so we read the formulas at each nonzero frequency separately. That is, $\mathcal D'(0)z$ is the family of the functions \eqref{nl:symbol}, and $N(z)$ is given by its transform $\hat N(z)(s,k,\cdot)$, $k\ne0$. By Proposition
+\ref{nl:N5}(b) the only part of $\hat N(z)$ which is possibly not integrable near $k=0$ is the scalar $(\gamma_d(\kappa)-\gamma(\kappa))\langle p,\hat z(k)\rangle$, $\kappa=\lambda k$. After multiplication by $\kappa$ it is integrable, since $|\kappa||\gamma_d(\kappa)-\gamma(\kappa)|\le Cd^{-\alpha}$ by
+\eqref{nl:gdiff}. So $\lambda\partial_x\mathcal D'(0)z$ and $\lambda\partial_xN(z)$ are the functions with the transforms $i\lambda k(\mathcal D'(0)z)^\wedge(k)$ and $i\lambda k\hat N(z)(k)$ for $k\neq0$, and $0$ for $k=0$. In \eqref{st:zeq} the two terms with $\mathcal D'(0)z$ cancel for every $k\ne0$. After
+that $z$ occurs only in $\mathcal D_d(Z_0+z)$, where $d<\infty$, in products and in compositions with $\Psi^\sharp$, and all these are functions of $x$. At the zero atom $\partial_s\hat z=0$ and the derivative on the right is zero. The background $f_b$ has an absolutely continuous spectral measure, and $\ell,\zeta_2$ have zero constant coefficient by construction. Thus \eqref{st:zeq} recovers \eqref{st:lev} in the chosen zero-mode class. We never evaluate $\gamma(0)$.
+
+By \eqref{ev:F} the function $\hat z(\cdot,k)$ has to be, for $\mathfrak m$-almost every $k\ne0$, the graph function of a solution of \eqref{ev:eq} with $F=i\lambda k\,\iota\hat N(z)(k)$. We select the solution $\mathcal V_kF$ of Definition \ref{ev:sel}, so that we have to solve the fixed point equation
+\begin{equation}\label{st:fix}
+z=\mathcal K(z),\qquad\mathcal K(z)^\wedge(\cdot,k)=\text{graph function of }\mathcal V_k\bigl(i\lambda k\,\iota\hat N(z)(k)\bigr)\quad(k\ne0),\qquad\mathcal K(z)^\wedge(\cdot,0)=0 .
+\end{equation}
+
+\emph{Weights.} Let $\omega_e=Q^{C_6}r_e$ and let $\rho:[-Q^2,0]\to[\frac12\rho_0,\rho_0]$ be the decreasing function which is affine on $[-Q^2,s_e]$ and on $J$, with $\rho(-Q^2)=\rho_0$ and with the slope $-\rho_0/(4Q^2)$ on the first interval and $-\rho_0/(4S)$ on $J$. For $i=0,1$ let
+\[
+\begin{aligned}
+&\mathsf w(s)=\omega_e,&&\Lambda_i(s)=Q^{(1+i)C_7}&&\text{for }s<s_e,\\
+&\mathsf w(s)=r(s)+\omega_e,&&\Lambda_i(s)=\mu^{-3-2i}+Q^{(1+i)C_7}r_e/r(s)&&\text{for }s\in J,
+\end{aligned}
+\qquad\qquad\mathsf w_2=\mathsf w^2+\varepsilon_*^{1/2}\mathsf w .
+\]
+At the common endpoint $s_e$ we use the $J$ values. They are between the left limits and twice the left limits, so the estimates on $I$ include this endpoint up to an absolute factor. We choose first $C_6\ge\max\{C_*+1,\,C_5+C_\Lambda+2\}$ and then $C_7\ge\max\{C_{10}+C_6+1,\,\frac12(C_{11}+C_6+1)\}$, where $C_*$ and $C_5$ are the constants of Proposition \ref{ev:E} and Lemma \ref{st:wave}, and $C_{10},C_{11}\ge0$ are constants which occur in the
+proof of Lemma \ref{st:lin} below and which depend neither on $C_6$ nor on $C_7$. Since $Q^Cr_e\le e^{-c_0L/2}\le\varepsilon_*^2$, we have on $J$
+\begin{gather}
+r^{-1}\mathsf w_2\le4r_0,\qquad\mathsf w\cdot\mathsf w\Lambda_i\le\mu^{-3-2i}\mathsf w_2,\qquad(\mathsf w\Lambda_1)^2\le2\mu^{-10}\mathsf w_2,\qquad\mathsf w\Lambda_1\le L^{130},\label{st:w1}\\
+\mathsf w_2(u)\Lambda_i(u)\le4r_0\,\mathsf w(s)\Lambda_i(s),\qquad\mathsf w(u)\Lambda_0(u)\le4\mu^2\,\mathsf w(s)\Lambda_1(s)\qquad(s_e\le u\le s\le0).\label{st:w2}
+\end{gather}
+Indeed $\mathsf w^2/r\le2r+2\omega_e^2/r_e\le3r_0$ and $\mathsf w/r\le1+Q^{C_6}$. This gives the first three inequalities, because $\mathsf w^2Q^{(1+i)C_7}r_e/r\le Q^Cr_e\mathsf w\le\varepsilon_*\mathsf w$ and $(\mathsf wQ^{2C_7}r_e/r)^2\le Q^Cr_e^2\le\varepsilon_*\mathsf w$. Next,
+$\mathsf w_2(u)\Lambda_i(u)\le4r_0(r(u)\mu^{-3-2i}+Q^{(1+i)C_7}r_e)\le4r_0r(s)\Lambda_i(s)$. The four terms of
+$\mathsf w\Lambda_0(u)=(r+\omega_e)\mu^{-3}+Q^{C_7}r_e+\omega_eQ^{C_7}r_e/r$ are compared with $\mathsf w(s)\Lambda_1(s)\ge(r(s)+\omega_e)\mu^{-5}$ and $\mathsf w(s)\Lambda_1(s)\ge Q^{2C_7}r_e$.
+
+\emph{The space.} Let $\mathfrak T=\{k:||k|-1|\le\mu\}$, $\varpi=L^{-5}$ on $\mathfrak T$ and $\varpi=1$ on $\mathbb R\setminus\mathfrak T$. For $z(s,x,y)=\int e^{ikx}\hat z(s,k,y)\,d\mathfrak m(k)$, $s\in[-Q^2,0]$, let
+\begin{gather*}
+z^v(k)=\sup_s\frac{e^{\rho|k|}}{\mathsf w}|\phi\hat z(s,k)|_{L^2(E)},\qquad z^i(k)=\sup_s\frac{e^{\rho|k|}}{\mathsf w\Lambda_i}|\partial_y^i\hat z(s,k)|_{C^0(E)}\quad(i=0,1),\\
+\|z\|=\int(1+|k|)\bigl(\varpi z^v+z^0+z^1\bigr)d\mathfrak m .
+\end{gather*}
+Let $\mathcal Z$ be the Banach space of all real $z$ with $\hat z\in L^1(\mathfrak m;C([-Q^2,0];C^1(E)))$, $\|z\|<\infty$, $z(s,-x,-y)=-z(s,x,y)$, $\hat z(\cdot,0)=0$ and $z(s)=z(s_0)$ for $s\le s_0$. The norm does not depend on the data. Functions on $[s_0,0]$ are extended to $[-Q^2,0]$ in this way.
+For fixed scales, $\mathsf w,\Lambda_i$ and their reciprocals are bounded. Hence this norm is equivalent to the integral of $(1+|k|)\sup_s e^{\rho(s)|k|}|\hat z(s,k)|_{C^1}$. Multiplying the coefficients by $(1+|k|)e^{\rho(s)|k|}$ identifies the ambient space with a Bochner $L^1$ space. The stated conditions define a closed real subspace.
+
+\begin{lemma}[Linear step]\label{st:lin}
+There is a constant $C_8$, which depends on $C_6$ and $C_7$, such that the following holds. Let $k\neq0$, let $N=N'+N^0$ with $N'(s)\in C^1(E)$ and $N^0(s)\in\mathbb C$ for $s\in[s_0,0]$. Assume that $N'$ and $N^0$ are strongly measurable in time and that the four bounds below are finite. Let $a,a^0,a^1$ be nonnegative numbers such that for all $s\in J$
+\begin{gather*}
+e^{\rho|k|}\bigl(|\phi N'|_{L^2(E)}+\min(1,|k|)|N^0|\bigr)\le\mathsf w_2\,a,\\
+e^{\rho|k|}\bigl(|N'|_{C^0}+\min(1,|k|)|N^0|\bigr)\le\mathsf w_2\Lambda_0\,a^0,\qquad
+e^{\rho|k|}|\partial_yN'|_{C^0}\le\mathsf w_2\Lambda_1\,a^1,
+\end{gather*}
+and let $a_I$ be a nonnegative number such that $e^{\rho|k|}\bigl(|N'|_{C^1}+\lambda|k||N^0|\bigr)\le\omega_e\,a_I$ for all $s\in I$.
+Let $f$ be the graph function of $\mathcal V_k(i\lambda k\,\iota N)$. Extend $f$ constantly to the left of $s_0$. With $\mathfrak c(k)$ from \eqref{ev:ck} for $|k|\le\frac72$ and $\mathfrak c(k)=S$ for $|k|>\frac72$ we have
+\[
+f^v\le C\mathfrak c(k)r_0\,a+Q^{C_8}a_I,\qquad f^0\le\mu f^v+CSr_0\,a^0+Q^{C_8}a_I,\qquad f^1\le L^2\mu\,(f^v+f^0)+CSr_0\,a^1+Q^{C_8}a_I .
+\]
+\end{lemma}
+\begin{proof}
+It suffices to consider $k>0$. Since $\rho$ is decreasing with the slopes given above, $\lambda\le Q^{C_\Lambda}$, and $\lambda\le2\lambda_f=32\rho_0$ on $J$,
+\begin{equation}\label{st:abs}
+\begin{aligned}
+\int_{s_0}^{\min(s,s_e)}\lambda(u)|k|e^{-(\rho(u)-\rho(s))|k|}du&\le Q^{C} &&(s_0\le s\le0),\\
+\int_{s_e}^s\lambda(u)|k|e^{-(\rho(u)-\rho(s))|k|}du&\le CS &&(s\in J).
+\end{aligned}
+\end{equation}
+Indeed, for $k\ne0$ integrating $|k|e^{-b(s-u)|k|}$ on $u\le s$ gives $1/b$, and the two values of $b$ are the absolute slopes on the respective intervals. For the first integral with $s\in J$ we can replace $\rho(s)$ by $\rho(s_e)$ in the upper bound.
+
+\emph{The norm $f^v$, $k\le\frac72$.} Here $e^{\rho|k|}\le C$. In Proposition \ref{ev:E} we have $n_I\le Q^C\omega_ea_I$, and, by \eqref{ev:star} and \eqref{st:w1}, $n_J\le C\sup_Jr^{-1}\mathsf w_2\,a\le Cr_0a$. As $C_6\ge C_*+1$, \eqref{ev:EI} and \eqref{ev:EJ} give
+\begin{align*}
+\|X(s)\|&\le Q^{C}\omega_ea_I+Q^{C_*}Cr_0a\,r_e\le(Q^Ca_I+r_0a)\,\omega_e&&(s\in I),\\
+\|X(s)\|&\le C\mathfrak c(k)r_0a\,r(s)+r_0a\,\omega_e+Q^{C+C_6}a_I\,r(s)&&(s\in J).
+\end{align*}
+\emph{The norm $f^v$, $k>\frac72$.} Now $X(s)=\int_{s_0}^s\Phi(s,u)F(u)\,du$ and $\|F\|\le C\lambda k(|\phi N'|_{L^2}+|N^0|)$. By the last statement of Proposition \ref{ev:E}, by \eqref{st:abs} and because $\mathsf w_2$ is nondecreasing on $J$ and $\mathsf w_2\le4r_0\mathsf w$, we get
+$e^{\rho(s)k}\|X(s)\|\le Q^C\omega_ea_I$ on $I$ and $\le Q^C\omega_ea_I+CS\,4r_0\mathsf w(s)a$ on $J$.
+
+\emph{The norm $f^0$.} We have $f(s_0)=0$ if $k>\frac72$, and $|f(s_0)|_{C^1}\le Q^C\|X(s_0)\|$ if $k\le\frac72$, by Lemma \ref{ev:graph}(ii). So \eqref{ev:g0}, \eqref{st:abs} and $\kappa^\alpha\le1+\kappa$ yield
+\begin{equation}\label{st:f0I}
+e^{\rho(s)k}|f(s)|_{C^0}\le Q^{C_{10}}\omega_e(f^v+a_I)\qquad(s\in I),
+\end{equation}
+where $C_{10}$ does not depend on $C_6$, $C_7$. On $J$ we apply \eqref{ev:g0} with $s_1=s_e$. By \eqref{st:abs}, \eqref{st:w2} and $\kappa^\alpha\le C+\kappa$, $\kappa|N^0|\le C(1+\kappa)\min(1,|k|)|N^0|$,
+\[
+e^{\rho(s)k}|f(s)|_{C^0}\le Q^{C_{10}}\omega_e(f^v+a_I)+CS\,\mathsf w(s)f^v+CS\,4r_0\,\mathsf w(s)\Lambda_0(s)a^0 .
+\]
+We divide by $\mathsf w\Lambda_0$. On $J$ we have $\mathsf w\Lambda_0\ge Q^{C_7}r_e$ and $\Lambda_0\ge\mu^{-3}$, while $CS\le\frac12\mu^{-2}$. This proves the estimate of $f^0$, because $C_7\ge C_{10}+C_6+1$.
+
+\emph{The norm $f^1$.} On $I$ we get from \eqref{ev:g1}, \eqref{st:f0I} and \eqref{st:abs} that $e^{\rho(s)k}|\partial_yf(s)|_{C^0}\le Q^{C_{11}}\omega_e(f^v+a_I)$, where $C_{11}$ depends on $C_{10}$ only. On $J$ \eqref{ev:g1}, \eqref{st:abs} and \eqref{st:w2} give
+\[
+e^{\rho(s)k}|\partial_yf(s)|_{C^0}\le Q^{C_{11}}\omega_e(f^v+a_I)+CS\,4\mu^2\,\mathsf w(s)\Lambda_1(s)f^0+CS\,4r_0\,\mathsf w(s)\Lambda_1(s)a^1 .
+\]
+Since $\mathsf w\Lambda_1\ge Q^{2C_7}r_e$ and $2C_7\ge C_{11}+C_6+1$, we obtain the claim. For $s<s_0$ the function is constant. It vanishes there if $k>\frac72$, and otherwise $e^{\rho(s)k}\le Ce^{\rho(s_0)k}$.
+\end{proof}
+
+By $S\le CL\mu^{-1}$, $r_0=L^{-78}$ and \eqref{ev:ck} we have $\varpi\mathfrak cr_0\le CL^{-1}$ on $\mathfrak T$ and $\mathfrak cr_0\le CL^{-17}$ outside $\mathfrak T$, $Sr_0\le CL^{-37}$, and $\mu\le L^{-5}\varpi$. Let the strongly measurable coefficient families $N(s,k)$ and $\hat f(s,k)$ be related as in Lemma \ref{st:lin} for $\mathfrak m$-almost every $k\ne0$, with measurable controls and with $\hat f(\cdot,0)=0$. Set $a,a^0,a^1,a_I$ equal to zero at $k=0$. Integrating the lemma with these conventions gives
+\begin{equation}\label{st:linn}
+\|f\|\le C\int(1+|k|)\Bigl[\bigl(L^{-1}1_{\mathfrak T}+L^{-17}1_{\mathbb R\setminus\mathfrak T}\bigr)a+L^{-37}(a^0+a^1)+Q^{C_8}a_I\Bigr]d\mathfrak m(k).
+\end{equation}
+Indeed the terms involving $\mu f^v$ and $L^2\mu f^v$ are bounded by $C\varpi f^v$, and $L^2\mu f^0\le f^0$. The zero-mode condition is necessary. With $N=0$ and $f(s,x,y)=y$ all the nonzero-frequency relations hold with zero controls, yet $\|f\|>0$.
+
+\subsection{Estimates of the source}\label{st:s:src}
+We need the following complement to Proposition \ref{nl:N2}. In its notation
+\begin{equation}\label{st:N2w}
+(1+\lambda|k|)\,\tau(\mathcal R)\le C\bigl(\ell_1(z_1)+\ell_1(z_2)\bigr)\star\mathfrak E(\mathfrak g)\star\bigl((1+\lambda|\cdot|)\tau(\zeta)\bigr).
+\end{equation}
+Indeed $\mathcal R$ is the sum over $n\ge2$ of $n(n-1)$ terms $\mathcal D_n(w_1,\dots,w_{n-2},z_\nu,\zeta)$ with $\ell_1(w_i)\le\mathfrak g$, see \eqref{nl:teles}. By \eqref{nl:leibf} $\lambda\partial_x$ of such a term is a sum of $n$ terms in which one factor is differentiated. If this factor is $\zeta$ or $z_\nu$, then we apply \eqref{nl:L2} with
+$\zeta$ and $z_\nu$ as the free factors. If it is $w_i$, then the free factors are $\zeta$ and $\lambda\partial_xw_i$, and $z_\nu$ is estimated by $\ell_1(z_\nu)$. In all cases we get at most $C8^n\ell_1(z_\nu)\star\mathfrak g^{\star(n-2)}\star((1+\lambda|\cdot|)\tau(\zeta))$, and \eqref{nl:sum} yields \eqref{st:N2w}.
+In particular the differentiated input is always one of the two free factors, and its $\sigma_0$ is bounded by the original $\ell_1$. The same product majorants therefore justify the termwise integrals in \eqref{nl:leibf}.
+
+For a function $f(s,x,y)$, a set $\mathcal J\subset[s_0,0]$ and a function $\omega>0$ on $\mathcal J$ let
+\[
+\mathcal M_{\mathcal J}(f;\omega)=\int(1+|k|)\,\sup_{s\in\mathcal J}\frac{(1+\lambda|k|)e^{\rho|k|}}{\omega(s)}|\hat f(s,k)|_{C^1(E)}\,d\mathfrak m(k) .
+\]
+We have $\lambda\ge\lambda_f$ on $[s_0,0]$, hence $1+|k|\le C(1+\lambda|k|)$, and $\lambda\le2\lambda_f$ on $J$, $\lambda\le Q^{C_\Lambda}$ on $I$. By Lemmas \ref{st:slow}(i) and \ref{st:wave}, where the supremum over $s$ is inside of the integrals, by $r\le r_e$ on $I$ and because $C_6\ge C_5+C_\Lambda+2$,
+\begin{equation}\label{st:masses}
+\begin{gathered}
+\mathcal M_{[s_0,0]}(f_b;1)\le C\varepsilon_*^3,\qquad\mathcal M_J(\ell;\mathsf w)\le C,\qquad\mathcal M_I(\ell;\omega_e)\le1,\\
+\mathcal M_J(\zeta_2;\mathsf w^2)\le CL^2,\qquad\mathcal M_I(\zeta_2;\omega_e)\le\varepsilon_* .
+\end{gathered}
+\end{equation}
+For $z\in\mathcal Z$ we only have one factor $1+|k|$, and
+\begin{equation}\label{st:zmass}
+\int\sup_{J}\frac{(1+\lambda|k|)e^{\rho|k|}}{\mathsf w\Lambda_1}|\hat z|_{C^1(E)}\,d\mathfrak m\le C\|z\|,\qquad
+\int\sup_{I}\frac{(1+\lambda|k|)e^{\rho|k|}}{\omega_e}|\hat z|_{C^1(E)}\,d\mathfrak m\le Q^C\|z\| .
+\end{equation}
+Let $\mathfrak B=\{z\in\mathcal Z:\|z\|\le Q^{-1/7}\}$. By \eqref{st:w1}, \eqref{st:masses} and \eqref{st:zmass}, for $z\in\mathfrak B$ the norms $|\cdot|_{(1,1),\rho}$ of $f_b$, $\ell$, $\zeta_2$, $z$, with the supremum over $s$ inside of the integral, are as small as we please. So the hypotheses of the
+propositions of Section \ref{sec:nl} are satisfied. Because of Remark \ref{nl:param} and \eqref{nl:weight} we can multiply their estimates by $e^{\rho|k|}$, by $1+|k|$ and by functions of $s$.
+More explicitly, for $z\in\mathfrak B$ the integral of $\sup_s e^{\rho(s)|k|}\ell_1(z)$ is bounded by $C(L^{130}+Q^C\omega_e)Q^{-1/7}=o(1)$. For $Z_0$ the corresponding integral is $O(\varepsilon_*^3+r_0+L^2r_0^2+\omega_e)$. Thus even the sum of the three majorants for $Z_0,z_1,z_2$ has mass below $1/32$. In particular \eqref{nl:sup} applies term by term, including the free factors used for vertical derivatives in Lemma \ref{nl:tame}. In convolutions we distribute the exponential at the same $s$, then take the supremum over $s$ on each factor before integrating in $k$.
+
+\begin{lemma}\label{st:src}\leavevmode
+\begin{itemize}
+\item[(i)] For $N=N(0)$ there is a decomposition as in Lemma \ref{st:lin} with $\int(1+|k|)(a+a^0+a^1)\,d\mathfrak m\le Q^{-1/6}$ and $\int(1+|k|)a_I\,d\mathfrak m\le\varepsilon_*^{2/3}$.
+\item[(ii)] Let $z_1,z_2\in\mathfrak B$ and $\zeta=z_1-z_2$. For $N=N(z_1)-N(z_2)$ there is a decomposition as in Lemma \ref{st:lin} with
+\[
+a(k)\le C\bigl(\zeta^v(k-1)+\zeta^v(k+1)\bigr)+a'(k),\qquad\int(1+|k|)a'\,d\mathfrak m\le L^{-70}\|\zeta\| ,
+\]
+$\int(1+|k|)(a^0+a^1)\,d\mathfrak m\le C\|\zeta\|$ and $\int(1+|k|)a_I\,d\mathfrak m\le\varepsilon_*^{1/2}\|\zeta\|$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+All decompositions in this proof are at nonzero output frequencies. We use the zero extensions of the controls in \eqref{st:linn}. When a term $R$ is said to have size $b(s)$ on a time interval $\mathcal J$ in $C^1(E)$, the convention is
+\[
+  \int(1+|k|)\sup_{s\in\mathcal J}
+  \frac{e^{\rho(s)|k|}\sigma_1(R)(s,k)}{b(s)}\,d\mathfrak m(k)\le C
+\]
+unless a different norm is specified. Here and below constant multiples can be absorbed into the bound. The letter $g$ in the estimates denotes a nonnegative majorant independent of $s$ with $\int(1+|k|)g\,d\mathfrak m\le C$ and may change at each occurrence.
+
+We specify how the decompositions are represented. Separate
+$(\mathcal D_d'(0)-\mathcal D'(0))z$ in \eqref{st:N} and keep its scalar part as $N^0$.
+The remaining physical potential, with this entire linear discrepancy removed, has integrable $C^1(E)$ coefficients at each time by the estimates below. We identify it up to a function independent of $x$ by subtracting its value at $x=0$. Thus the terms constructed below represent this potential at every time, since the physical identities hold up to horizontal constants. Uniqueness of Fourier transforms of finite measures gives equality of the coefficients for $\mathfrak m$-almost every $k\ne0$ at each fixed time. For the $C^1(E)$-valued coefficients it suffices to test values on a countable dense subset of $E$.
+
+The product integrals and series give jointly measurable representatives by Remark \ref{nl:param} and the summable bounds below. Fubini therefore gives equality almost everywhere in time for almost every nonzero frequency, which suffices for the integrals in the selected solution. The four bounds themselves hold at all times in the respective closed intervals for the constructed representatives, outside a single frequency null set. To transfer them to the continuous coefficient paths used in Proposition \ref{st:z}, first compare at a countable dense set of times in each interval including its endpoints. Restore the same linear discrepancy on both sides. The scalar coefficient is continuous at each fixed nonzero frequency under consideration. The bounds then extend by continuity on each interval separately, since the early bounds use $\omega_e$ even at $s_e$. Measurable upper bounds for the four controls suffice by monotonicity in Lemma \ref{st:lin}.
+
+We use the operators $\mathcal T$ and $\mathcal N$ of Propositions \ref{nl:N1}, \ref{nl:N2} for the kernel $G_d$, and $\mathcal Q_d=\sum_{n\ge2}\mathcal D_n$ for $G_d$ and $\lambda=\lambda(s)$. On $J$ we have $\lambda_f\le\lambda\le2\lambda_f$, $\nu^{-1}\le2$, $\hat B\le Q^{-1/2}$, $|\lambda-\lambda_f|\le Q^{-1/2}$, and on $I$ the numbers $\lambda$,
+$\nu^{-1}$, $B$, $\hat B$ are at most $Q^C$. As $\Lambda_i\ge1$, a bound for $e^{\rho|k|}|N'|_{C^1}/\mathsf w_2$ is a bound for $a$, $a^0$ and $a^1$, up to a factor $C$. We recall $\varepsilon_*^{1/2}\mathsf w\le\mathsf w_2$, $\mathsf w^2\le\mathsf w_2$, and that $Q^C$ and $L^C$ are smaller than any negative power of $\varepsilon_*$.
+
+(ii) From \eqref{st:N}, \eqref{nl:T} and \eqref{nl:NN}, $N(z_1)-N(z_2)=\sum_{i=1}^6T_i$ with
+\begin{align*}
+T_1&=\mathcal T\zeta\;(\text{background }Z_0),&T_2&=\bigl(\mathcal D_d'(0)-\mathcal D'(0)\bigr)\zeta,&T_3&=\mathcal N(Z_0,z_1)-\mathcal N(Z_0,z_2),\\
+T_4&=(B-\hat B)\,y\,\zeta,&T_5&=-\hat B\bigl(Z_0+\tfrac12(z_1+z_2)\bigr)\zeta,&T_6&=\zeta\int_0^1\nu^{-1}(\partial_Y\Psi^\sharp)\bigl(t,\tfrac x\lambda,y+Z_0+z_2+\theta\zeta\bigr)d\theta .
+\end{align*}
+\emph{$T_1$ on $J$.} By Proposition \ref{nl:N1}(a), $\tau(\mathcal T\zeta)\le C\bigl(\sigma_0(Z_0)+\sigma_0(Z_0)\star\ell_1(Z_0)\star\mathfrak E(\ell_1(Z_0))\bigr)\star\tau(\zeta)$, and $\sigma_0(Z_0)\le\sigma_0(\ell)+\sigma_0(\zeta_2)+\sigma_0(f_b)$, where $\sigma_0(\ell)$ is carried by $k=\pm1$ and is at most
+$C\mathsf w$. With \eqref{st:masses} this gives
+\[
+e^{\rho|k|}\tau(\mathcal T\zeta)(s,k)\le C\mathsf w^2\bigl(\zeta^v(k-1)+\zeta^v(k+1)\bigr)+\mathsf w\,(L^2\mathsf w^2+\varepsilon_*)\,(g\star\zeta^v)(k),\qquad\int(1+|k|)g\,d\mathfrak m\le C .
+\]
+So $a\le C(\zeta^v(k-1)+\zeta^v(k+1))+a'$ with $a'=\sup_J\mathsf w(L^2\mathsf w^2+\varepsilon_*)\mathsf w_2^{-1}\,g\star\zeta^v$, where the supremum is at most $2L^2r_0+\varepsilon_*^{1/2}\leq 3L^{-76}$. Since $\int(1+|k|)\zeta^v\le L^5\|\zeta\|$, the integrated error here is at most $CL^{-71}\|\zeta\|$. To see that $g$ can be chosen independent of $s$, normalize $f_b,\ell,\zeta_2$ by the respective bounds in \eqref{st:masses} and take their weighted coefficient suprema. Their $(1+|k|)$ moments are bounded. In the series $\mathfrak E(\ell_1(Z_0))$ the unnormalized weighted moment of the argument is $o(1)$ by \eqref{st:masses}, so the geometric series also has bounded moment. In the same way Proposition \ref{nl:N1}(a),(b) for the norms
+in $C^0$ gives
+\[
+e^{\rho|k|}|(\mathcal T\zeta)^\wedge|_{C^0}\le C(\mathsf w+\varepsilon_*)\,\mathsf w\Lambda_0\,g\star\zeta^0,\qquad
+e^{\rho|k|}|\partial_y(\mathcal T\zeta)^\wedge|_{C^0}\le C(\mathsf w+\varepsilon_*)\,\mathsf w\Lambda_1\,g\star(\zeta^1+\zeta^0),
+\]
+so that $a^0\le Cg\star\zeta^0$ and $a^1\le Cg\star(\zeta^0+\zeta^1)$. On $I$ the integral of $(1+|k|)\sup_Ie^{\rho|k|}\ell_1(Z_0)$ is at most $\varepsilon_*^2$, and Proposition \ref{nl:N1}(a),(b) gives $a_I\le Q^C\varepsilon_*^2\,g\star(\zeta^0+\zeta^1)$.
+
+\emph{$T_2$.} We apply Proposition \ref{nl:N5}(b) with $N^0=(\gamma_d(\kappa)-\gamma(\kappa))\langle p,\hat\zeta(k)\rangle$ and $N'=R_d(k)\hat\zeta(k)$. On $J$ \eqref{nl:gdiff} with exponent $1$ gives $\min(1,|k|)|\gamma_d-\gamma|\le Cd^{-\alpha}$, and on $I$ $\lambda|k||\gamma_d-\gamma|\le Cd^{-\alpha}$. Moreover
+$|\langle p,\hat\zeta\rangle|\le C|\phi\hat\zeta|_{L^2}$, $|R_d\hat\zeta|_{L^2(\phi^2dy)}\le Cd^{-1-\alpha}|\phi\hat\zeta|_{L^2}$ and $|R_d\hat\zeta|_{C^i}\le Cd^{-1-\alpha}|\hat\zeta|_{C^i}$. As $Q^Cd^{-\alpha}\le\varepsilon_*^2$, all contributions are at most $\varepsilon_*\,(\zeta^v+\zeta^0+\zeta^1)$.
+
+\emph{$T_3$.} Proposition \ref{nl:N2}(c) controls all four quantities directly. Put
+$b_3(s)=(1+\lambda(s))\mathsf w(s)\Lambda_1(s)$.
+For $u=z_1,z_2,\zeta$ the definition of the norm gives
+\[
+ e^{\rho|k|}\ell_1(u)(s,k)\le b_3(s)(1+|k|)(u^0(k)+u^1(k)).
+\]
+Use this estimate on the two distinguished factors in Proposition \ref{nl:N2}(c), and the common small majorant following \eqref{st:zmass} on the remaining series. Since $1+|k|\le C(1+\lambda|k|)$, we get
+\[
+ \int (1+|k|)\sup_{s_0\le s\le0}
+ \frac{e^{\rho|k|}\sigma_1(T_3)}{b_3(s)^2}\,d\mathfrak m
+ \le C(\|z_1\|+\|z_2\|)\|\zeta\|.
+\]
+By \eqref{st:w1}, $b_3^2\le CL^{400}\mathsf w_2$ on $J$. On $I$, including $s_e$, $b_3^2\le Q^C\omega_e^2\le\varepsilon_*^{1/2}\omega_e$. Take $N^0=0$ for this term. As $|\phi f|_{L^2}\le\sqrt2|f|_{C^0}$ and $\Lambda_i\ge1$, each of the three late moments costs at most $CL^{400}Q^{-1/7}\|\zeta\|\le L^{-70}\|\zeta\|/16$. The early moment costs at most $CQ^{-1/7}\varepsilon_*^{1/2}\|\zeta\|\le\varepsilon_*^{1/2}\|\zeta\|/16$.
+
+\emph{$T_4$, $T_5$.} We estimate both terms in the full $C^1(E)$ norm. Write $\epsilon=\varepsilon_*$ for this calculation. Take $C_6,C_7$ to be integers satisfying the preceding lower bounds. Fix an integer $m\ge\max(2,2C_7+1,A_1+3)$ and put $K=Q^m$. By \eqref{st:eps} and $r_e=r_0e^{-c_0L}$, for all sufficiently large $l$ we have
+\[
+ L^{200}+Q^{2C_7}\le K,\qquad K\sqrt\epsilon\le1,\qquad
+ 2K^3\epsilon\le1,\qquad \omega_e\le\epsilon^3 .
+\]
+In particular $|\hat B|\le K$ on $I$ by (H2), $H_p\le Q^2$ and $\nu^{-1}\le Q^{A_1}$. On $J$ we use $|\hat B|\le Q^{-1/2}$. The input and output weights $p_*,u_*$ for these estimates are
+\[
+ (p_*,u_*)=(K\omega_e,\omega_e)\quad\text{on }I,\qquad
+ (p_*,u_*)=(\mathsf w\Lambda_1,\mathsf w_2)\quad\text{on }J .
+\]
+Each pair is used on its own closed interval. Since $\Lambda_0\le\Lambda_1$, for $f=z_1,z_2,\zeta$ and $\mathcal J=I,J$ we have
+\[
+ \int(1+|k|)\sup_{s\in\mathcal J}
+ \frac{e^{\rho(s)|k|}\sigma_1(f)(s,k)}{p_*(s)}\,d\mathfrak m(k)
+ \le \int (1+|k|)(f^0+f^1)\,d\mathfrak m\le\|f\| .
+\]
+At $s_e$ the bound from $I$ follows by continuity from the left, so no jump factor is needed. For both terms take $N^0=0$. A bound with weight $u_*$ in the same integral controls the weighted integral of $a_I$ on $I$, and those of $a,a^0,a^1$ on $J$ up to an absolute factor, since $|\phi g|_{L^2}\le\sqrt2|g|_{C^0}$ and $\Lambda_i\ge1$. Projection away from the output atom can only reduce the bound.
+
+For $T_4$ use $|y\hat\zeta|_{C^1}\le3|\hat\zeta|_{C^1}$ and $|B-\hat B|\le\epsilon^2$. On $I$ the ratio $|B-\hat B|p_*/u_*$ is at most $K\epsilon^2$. On $J$ we have
+\[
+ \epsilon p_*\le \epsilon K\mathsf w\le\sqrt\epsilon\,\mathsf w\le u_*,
+ \qquad |B-\hat B|p_*\le\epsilon u_* .
+\]
+The two contributions after integration are therefore bounded by $CK\epsilon^2\|\zeta\|$ on $I$ and $C\epsilon\|\zeta\|$ on $J$.
+
+For $T_5$ the $C^1$ product inequality and \eqref{nl:weight} allow multiplication of the two time weights before taking suprema. By \eqref{st:masses}, $f_b$ has size $\epsilon^3$ and $\ell+\zeta_2$ has size at most $Cp_*$ on each interval. It thus suffices to bound $|\hat B|(\epsilon^3+p_*)p_*/u_*$. On $I$ this is at most $2K^3\epsilon^3\le\epsilon^2$. On $J$, \eqref{st:w1} gives $p_*^2\le2L^{400}u_*$, while $\epsilon^3p_*\le u_*$. Hence the ratio is at most $3L^{400}Q^{-1/2}$.
+After integration the bounds are $C\epsilon^2\|\zeta\|$ on $I$ and $CL^{400}Q^{-1/2}\|\zeta\|\le Q^{-1/3}\|\zeta\|$ on $J$. Together $T_4,T_5$ cost $o(\epsilon^{1/2})\|\zeta\|$ on $I$ and $o(L^{-70})\|\zeta\|$ on $J$. The former remains negligible after multiplication by $Q^{C_8}$ in \eqref{st:linn}, by \eqref{st:eps}.
+
+\emph{$T_6$.} Put $\Psi_Y(t,x,Y)=\nu(t)^{-1}(\partial_Y\Psi^\sharp)(t,x/\lambda(t),Y)$ and write $\widehat{\Psi_Y}$ for its density against $dk$. At each fixed $t\in[t_0,T]$ define
+\[
+ P(t,k)=(1+\lambda(t)|k|)^2 e^{\rho_0|k|}
+       \sup_{Y\in D_+\cup D_-}|\widehat{\Psi_Y}(t,k,Y)|.
+\]
+For fixed $t,Y$ the rescaled coefficients are continuous in $k$ away from zero by the compactly supported transform and the dominated integral in Lemma \ref{st:ext}(c).
+Hence the supremum over $t,Y$ of their weighted moduli is lower semicontinuous there and measurable. The value at zero is immaterial for $dk$.
+For the part from $\Psi_0^\sharp$, \eqref{st:resc} gives the coefficient
+$\nu(t)^{-1}\lambda(t)\partial_Y\hat\Psi_0^\sharp(t,\lambda(t)k,Y)$. On its support $\lambda(t)|k|\le2\Xi\le1$, so both the polynomial and the exponential weights are bounded, since $\lambda(t)\ge\lambda_f=16\rho_0$. Also $\nu(t)\ge\nu(t_0)$ by (H2). This part of $P(t,k)$ is therefore bounded by $C\nu(t_0)^{-1}\psi_0(k)$. For the part from $\Psi_1$, the bound is $\psi_1(k)$ by Lemma \ref{st:ext}(c). Thus
+\[
+ \int_{\mathbb R}\sup_{t_0\le t\le T}P(t,k)\,dk
+ \le C\nu(t_0)^{-1}\int_{\mathbb R}\psi_0\,dk+\int_{\mathbb R}\psi_1\,dk
+ \le \varepsilon_*^2
+\]
+by Lemmas \ref{st:ext}, \ref{st:t} and \eqref{st:eps}. In this argument the weight is evaluated at the time of the coefficient, before taking the supremum. Since $\lambda_f\ge c_\lambda>0$, the same majorants up to constants control the weaker weight $1+|k|$. We represent these majorants by densities vanishing at the integers when passing to $\mathfrak m$.
+
+Write $Z=Z_0+(1-\theta)z_2+\theta z_1$ and $A_*=\int_0^1\Psi_Y(t,x,y+Z)\,d\theta$. Expand in $Z$ as in Proposition \ref{nl:N4}. By \eqref{nl:cau} the $C^1(E)$ norm of $\partial_Y^q\widehat{\Psi_Y}(t,k,\cdot)/q!$ is at most $C(q+1)(20/3)^q\sup_{D_+\cup D_-}|\widehat{\Psi_Y}|$. The integral of $(1+|k|)\sup_s e^{\rho(s)|k|}\sigma_1(Z)$ is $o(1)$ uniformly in $\theta$ by \eqref{st:masses}, \eqref{st:zmass} and \eqref{st:w1}. Submultiplicativity and summation of the resulting geometric series with a linear factor give
+\[
+ \int(1+|k|)\sup_s e^{\rho(s)|k|}\sigma_1(A_*)\,d\mathfrak m\le C\varepsilon_*^2 .
+\]
+For $T_6=\zeta A_*$, use $\tau(\zeta A_*)\le\tau(\zeta)\star\sigma_0(A_*)$ and the ordinary product estimates for zero and one vertical derivative. On $J$ we use $\Lambda_0\le\Lambda_1$ and $\mathsf w/\mathsf w_2\le\varepsilon_*^{-1/2}$, giving a total contribution at most $C L^5\varepsilon_*^{3/2}\|\zeta\|$. On $I$ the bound is $Q^C\varepsilon_*^2\|\zeta\|$. Both are at most $\varepsilon_*\|\zeta\|$.
+
+We now add the bounds for $T_1,T_2,T_3,T_4+T_5,T_6$. Keep the two translates in $T_1$ separate. For large $l$ each of these five contributions to the remaining energy moment costs at most $L^{-70}\|\zeta\|/8$, and each early moment costs at most $\varepsilon_*^{1/2}\|\zeta\|/8$. The two late jet moments for $T_1$ sum to at most $C\|\zeta\|$. Each other late jet moment is at most $L^{-70}\|\zeta\|/8$. Adding the regular and scalar parts separately and using the triangle inequality proves (ii).
+
+(i) We write
+\begin{align*}
+N(0)={}&\underbrace{(\mathcal D_d'(0)-\mathcal D'(0))\ell+(B-\hat B)y\ell}_{r_1}\;\underbrace{-\hat By\zeta_2-\tfrac12\hat B\bigl[(f_b+\ell+\zeta_2)^2-f_b^2\bigr]}_{r_2}\;+\;\underbrace{\mathcal D_d'(0)\zeta_2-\tfrac{\lambda_f}\lambda\mathcal D^f{}'(0)\zeta_2}_{r_3}\\
+&+\underbrace{\mathcal Q_d(f_b+\ell+\zeta_2)-\mathcal Q_d(f_b)-\mathcal Q_d(\ell+\zeta_2)}_{r_4}+\underbrace{\mathcal Q_d(\ell+\zeta_2)-\tfrac{\lambda_f}\lambda\mathcal Q^f(rZ_1+\zeta_2)}_{r_5}\\
+&+\underbrace{(\ell+\zeta_2)\int_0^1\nu^{-1}(\partial_Y\Psi_0^\sharp)\bigl(t,\tfrac x\lambda,y+f_b+\theta(\ell+\zeta_2)\bigr)d\theta}_{r_6}+\underbrace{\nu^{-1}\Psi_1\bigl(t,\tfrac x\lambda,y+Z_0\bigr)}_{r_7}.
+\end{align*}
+\emph{$r_1$:} the frequencies are $\pm1$, so that \eqref{nl:N5high} applies with $C^1$, and $r_1$ is at most $C(Q^Cd^{-1-\alpha}+\varepsilon_*^2)|\hat\ell|_{C^1}$. By \eqref{st:masses} this contributes at most $\varepsilon_*$ to all integrals.
+\emph{$r_2$.} With $F=\ell+\zeta_2$ we have $r_2=-\hat B\{y\zeta_2+(f_b+\tfrac12 F)F\}$. Use the two output weights above and again write $\epsilon=\varepsilon_*$. On $I$, \eqref{st:masses} gives sizes $C\epsilon\omega_e$ for $\zeta_2$ and $C\omega_e$ for $F$. The ratio to $\omega_e$ therefore costs at most $CK(\epsilon+\epsilon^3+\omega_e)\le3CK\epsilon$ after integration. On $J$ the corresponding sizes are $CL^2\mathsf w^2$ and $C\mathsf w$, since $L^2\mathsf w\le1$. Both $L^2\mathsf w^2$ and $(\epsilon^3+\mathsf w)\mathsf w$ are bounded by $2L^2\mathsf w_2$. The integrated cost with weight $\mathsf w_2$ is at most $CL^2Q^{-1/2}$. These bounds are $o(\epsilon^{2/3})$ on $I$ and $o(Q^{-1/5})$ on $J$.
+\emph{$r_3$:} $\zeta_2$ has only frequencies $|k|\ge1$. On $J$ we apply Lemma \ref{nl:lam}(c) with $f=\zeta_2$, $m=1$ and divide $\lambda\partial_xr_3$ by $\lambda|k|\ge\lambda_f|k|$. The factor $(1+|k|)/(\lambda|k|)$ is bounded on these frequencies. As $|\lambda-\lambda_f|+d^{-1-\alpha}\le2Q^{-1/2}$, we get $C Q^{-1/2}L^2\mathsf w^2$. On $I$ both terms of $r_3$ are at most $C\sigma_1(\zeta_2)$, since
+$|G_{\kappa,d}|,|G_\kappa|\le C$ for $|\kappa|\ge\lambda_f$.
+\emph{$r_4$:} every term in the expansion contains a factor $f_b$ and a factor $\ell+\zeta_2$. By Lemma \ref{nl:tame}(a) $\ell_1(r_4)\le C\ell_1(f_b)\star\ell_1(\ell+\zeta_2)\star\mathfrak E(\ell_1(f_b)+\ell_1(\ell+\zeta_2))$, which is at most $C\varepsilon_*^3\mathsf w$ on $J$ and
+$C\varepsilon_*^3\omega_e$ on $I$.
+\emph{$r_5$ on $J$:} by Lemma \ref{nl:tame}(a) $\mathcal Q_d(\ell+\zeta_2)-\mathcal Q_d(rZ_1+\zeta_2)$ is at most $C(Q^{-1/5}r+Q^{C_5}r_e)\,\mathsf w\le CQ^{-1/5}\mathsf w^2$, because the difference of the arguments is $\ell-rZ_1$ and $Q^{C_5}r_e\le Q^{-2}\omega_e$. The remaining difference
+$\mathcal Q_d(rZ_1+\zeta_2)-\frac{\lambda_f}\lambda\mathcal Q^f(rZ_1+\zeta_2)$ is treated with the last statement of Lemma \ref{nl:lam}(c), and is at most $CQ^{-1/2}r^2$ for the frequencies $k\ne0$. All nonzero outputs of this wave expression have $|k|\ge1$, so division by $\lambda|k|$ again pays for $1+|k|$. Here and for $r_3$ the supremum over $s$ is inside the integral over $k$. Indeed $2e^{\rho_0}r_0\le c_*\mu$ for large $L$. In the frequency estimates of Lemma \ref{nl:lam}(c) we may replace $\zeta_2/r^2$ by its coefficient majorant from Lemma \ref{st:wave}(ii). For $(rZ_1+\zeta_2)/r$ this gives a bounded $(2,2)$ norm at radius $\rho_0$, since $L^2r_0=o(1)$. Each nonlinear term contains at least two factors of $r$. After division by $r^2$ all remaining powers are bounded by the corresponding powers of $r_0$, and the same summation as in Lemma \ref{nl:lam}(c) applies by Remark \ref{nl:param}.
+On $I$ $r_5$ is at most $Q^C\omega_e^2$.
+\emph{$r_6$:} as for $T_6$, at most $C\varepsilon_*^2\mathsf w$ on $J$ and $C\varepsilon_*^2\omega_e$ on $I$. \emph{$r_7$:} as for $T_6$, now with $\Psi_1$ itself, at most $Ce^{-c_1L/2}$ after integration. Since $c_0\le\frac1{16}c_1$, this is at most $\varepsilon_*^2\omega_e$.
+
+We sum the seven residuals with the same weights. On $J$, dividing by $\mathsf w_2$ uses
+$\mathsf w^2\le\mathsf w_2$ and $\varepsilon_*^2\mathsf w\le\varepsilon_*^{3/2}\mathsf w_2$.
+For all sufficiently large $l$, each residual contributes at most $Q^{-1/6}/32$ to each of the three late moments. Indeed the bounds above reduce to $C(Q^{-1/5}+L^2Q^{-1/2}+\varepsilon_*)$, which is $o(Q^{-1/6})$. On $I$ each moment after division by $\omega_e$ is at most $Q^C\varepsilon_*\le\varepsilon_*^{2/3}/8$. Thus all three late moments together cost at most $(21/32)Q^{-1/6}$, and the early moment costs at most $(7/8)\varepsilon_*^{2/3}$. This proves (i).
+\end{proof}
+
+\subsection{Solution on \texorpdfstring{$[t_0,T]$}{[t0,T]}}\label{st:s:sol}
+\begin{proposition}\label{st:z}
+If $l$ is large, then $\mathcal K$ has exactly one fixed point $z$ in $\mathfrak B$. The function $Z=f_b+\ell+\zeta_2+z$ is of class $C^1$ on $[t_0,T]\times\mathbb R\times E$, admissible for every $t$, and solves \eqref{st:lev} with $\Psi=\Psi^\sharp$. Moreover
+\begin{align}
+&|Z-rZ_1|_{C^0}+|\lambda\partial_x(Z-rZ_1)|_{C^0}\le L^{-75}r+\varepsilon_*^2\quad(s\in J),\qquad|Z|_{C^0}+|\lambda\partial_xZ|_{C^0}\le\varepsilon_*^2\quad(s\in I),\label{st:Zbd}\\
+&|\partial_x^i\partial_y^j(Z-f_b)(t_0,\cdot)|\le Q^{C_m}\omega_e\quad\text{for }i+j\le m,\ l\ge l(m).\label{st:Zs0}
+\end{align}
+\end{proposition}
+\begin{proof}
+Let $z\in\mathfrak B$. By Lemma \ref{st:src} the functions $a,a^0,a^1,a_I$ belonging to $N(z)$ are finite for almost all $k$. For $\mathfrak m$-almost every $k\ne0$, the source coefficient is continuous in $s$ with values in $C^1(E)$ and is strongly measurable in $k$ with values in $C([s_0,0];C^1(E))$. Indeed the background and $z$ have this property. For the exterior coefficients at fixed $k\ne0$ it follows from \eqref{st:resc}, (H3), (H4) and the dominated kernel integrals in Lemma \ref{st:ext}, since $\lambda(t)|k|$ stays away from zero. For the products, multilinear terms and Taylor series, Remark \ref{nl:param} and the summable time-supremum majorants above give the claim by passage to the limit in the space of continuous functions. The scalar term of $T_2$ has the same property at each such $k$ by continuity of its multiplier off zero. Thus the forcing belongs to $L^1$ in time for each of these frequencies and the selected graph is defined. For $N(z)$ add the measurable controls for $N(0)$ and $N(z)-N(0)$ constructed in Lemma \ref{st:src}. For the difference one may use a common majorant for the two late jet bounds, at the expense of doubling their constant. Since $\mathcal V_{-k}$ is the conjugate of $\mathcal V_k$, the paired coefficients give a real function $\mathcal K(z)$. If $Z$ changes its sign under $(x,y)\mapsto(-x,-y)$, then all terms of
+\eqref{st:N} are even up to functions of $y$ and $s$, that is, $i\lambda k\,\iota\hat N(z)(k)\in\mathsf H_{\rm r}$. Hence $\mathcal K(z)$ has the symmetry required in $\mathcal Z$. Lemma \ref{ev:cont}(iii) gives strong measurability of these graphs in $k$. Constant extension to the left preserves this property. The bounds and symmetry place $\mathcal K(z)$ in $\mathcal Z$ by \eqref{st:linn}. By \eqref{st:linn} and Lemma \ref{st:src}(i), $\|\mathcal K(0)\|\le C(Q^{-1/6}+Q^{C_8}\varepsilon_*^{2/3})\le\frac14Q^{-1/7}$. Let
+$z_1,z_2\in\mathfrak B$, $\zeta=z_1-z_2$. If $k\in\mathfrak T$, then $k\pm1\notin\mathfrak T$, so that $\varpi(k\pm1)=1$. Moreover integer translations preserve $\mathfrak m$ and $1+|k|\le2(1+|k\pm1|)$. Therefore \eqref{st:linn} and Lemma \ref{st:src}(ii) give
+\[
+\|\mathcal K(z_1)-\mathcal K(z_2)\|\le CL^{-1}\|\zeta\|+CL^{-17}L^5\|\zeta\|+CL^{-1}L^{-70}\|\zeta\|+CL^{-37}\|\zeta\|+CQ^{C_8}\varepsilon_*^{1/2}\|\zeta\|\le\tfrac14\|\zeta\| .
+\]
+So $\mathcal K$ maps the closed ball into itself and has exactly one fixed point $z$ there. For almost every $k$ the function $\hat z(\cdot,k)$ is of class $C^1$ on $[s_0,0]$ with values in $C^1(E)$ by the graph equation with continuous source. To pass to the inverse transform, write $C_L$ for a constant at the fixed scales. The linear terms in $\partial_s\hat z$ have $C^0$ norm bounded by $C_L(|k|+|k|^\alpha)|\hat z|_{C^0}$ by Lemma \ref{fr:kernels}. For the source use
+\[
+ \sup_s\lambda|k|\bigl(|N'|_{C^0}+|N^0|\bigr)
+ \le C_L(1+|k|)(a^0+a_I)\qquad(k\ne0).
+\]
+The factor $|k|$ compensates the possible singularity in $N^0$. These bounds and $(1+|k|)\sup_s|\hat z|_{C^1}$ are integrable against $\mathfrak m$. Differentiating the inverse transform now gives a $C^1$ solution of \eqref{st:zeq}, so $Z$ solves \eqref{st:lev}.
+
+On $J$ we have $|z|_{C^0}+|\lambda\partial_xz|_{C^0}\le C\mathsf w\Lambda_0\|z\|\le Q^{-1/8}r+Q^Cr_e$. The other parts of $Z-rZ_1$ are estimated in Lemmas \ref{st:slow} and \ref{st:wave}, where $L^2r^2\le L^{-76}r$ and $Q^Cr_e\le\varepsilon_*^3$. On $I$ all parts of $Z$ except $f_b$ are at most $Q^C\omega_e$. This proves \eqref{st:Zbd}, and
+with similar estimates for $\partial_yZ$ the admissibility. For \eqref{st:Zs0} we use Lemma \ref{ev:graph}(ii): $\hat z(s_0,k)=0$ for $|k|>\frac72$, and for the other $k$
+$|\hat z(s_0,k)|_{C^m}\le Q^{C_m}|\phi\hat z(s_0,k)|_{L^2}\le Q^{C_m}\omega_ez^v(k)$. Similarly $|\hat\ell(s_0)|_{C^m}\le Q^{C_m}r_e$, and for $\zeta_2$ we use \eqref{nl:N6c}.
+\end{proof}
+
+On $[t_0,T]$ let $W$ be the function with the level sets $y+Z$. By Lemma \ref{st:level}
+\begin{equation}\label{st:Wlate}
+\mathcal AW+(\nu K_dW+V_0^\sharp+V_1)\cdot\nabla W=0\qquad\text{on }[t_0,T]\times\mathbb R^2 .
+\end{equation}
+Here and in the sequel $V_1\cdot\nabla W$ is extended by zero across $|Y|\le2\gamma$, since $\nabla W$ vanishes on a larger open strip.
+
+\subsection{The early interval}\label{st:s:early}
+Let $\chi_1$ be a fixed smooth even function of $Y$, equal to $1$ for $.7\le|Y|\le1.3$ and supported in $\frac12\le|Y|\le\frac32$. Write $V_{\rm ext}=\chi_1(V_0^\sharp+V_1)$, extended by zero off this band. On $[0,t_0]$ we solve
+\begin{equation}\label{st:Wearly}
+\mathcal AW+\mathbf V\cdot\nabla W=0,\qquad\mathbf V=\nu K_dW+V_{\rm ext},
+\end{equation}
+with the given value $W(t_0)$ at the right endpoint.
+
+\begin{lemma}\label{st:early}
+There is a unique classical solution with bounded $W$ and bounded spatial gradient. It takes values in $[0,1]$, with $W=1$ for $|Y|\le.85$ and $W=0$ for $|Y|\ge1.15$. If $m\ge2$ and $l$ is large in terms of $m$, its spatial derivatives through order $m$ are bounded and jointly continuous, and $u=W-W_b$ satisfies $|\partial_X^i\partial_Y^ju|\le e^{-c_0L/2}$ on $[0,t_0]\times\mathbb R^2$ for $i+j\le m$.
+\end{lemma}
+\begin{proof}
+Fix $m\ge2$ and take $l$ large enough also for Lemma \ref{st:slow} at order $m+1$. Thus $\nabla W_b$ is bounded in $C_b^m$, where the norm is the sum of the suprema of the spatial derivatives through the indicated order.
+
+\emph{Terminal comparison.}
+At $t_0$ put $F_b(X,y)=f_b(t_0,\lambda(t_0)X,y)$ and $F(X,y)=Z(t_0,\lambda(t_0)X,y)$. On each closed band $I$ of $E$, the estimates in the proof of Lemma \ref{st:slow}(ii), \eqref{st:Zs0} and $\lambda(t_0)=Q^{A_1}$ give
+\[
+ \|F_b\|_{C_b^{m+1}}\le C_m\varepsilon_*^3,\qquad
+ \delta_*:=\|F-F_b\|_{C_b^m}\le Q^{C_m}\omega_e .
+\]
+Here the $X$-derivatives of the difference cost at most $Q^{mA_1}$, absorbed into the exponent. Both vertical perturbations have Lipschitz constant at most $1/2$. Let $\pi_I$ denote projection onto $I$ and solve
+\[
+ \eta=Y-F(X,\pi_I\eta),\qquad \eta_b=Y-F_b(X,\pi_I\eta_b).
+\]
+Contraction gives globally Lipschitz functions of $(X,Y)$ and $|\eta-\eta_b|\le 2\delta_*$. In the image of the open band these are the ordinary inverses for the respective graphs.
+
+Write the contribution of $I$ to \eqref{st:W} as $b_I(\eta)$ with $b_I(r)=\int_r^\infty p\,1_I$. In the open image, each positive-order inverse derivative through order $m$ is a polynomial in derivatives of $F$ through that order and $(1+F_y)^{-1}$ at $(X,\eta)$. This follows inductively by moving $F_y D^j\eta$ to the left. Evaluate these polynomials at the clamped labels $\pi_I\eta,\pi_I\eta_b$ for the respective graphs. Their values differ by at most $C_m\delta_*$, since projection is nonexpansive, the denominators are bounded below by $1/2$ and only the background needs one more derivative to change labels.
+
+Each positive-order derivative of $b_I(\eta)$ in the image is a sum of products of these polynomials with a derivative of $p\,1_I$ at the label. At the clamped label these expressions vanish outside the image. They hold at either edge by induction, since every derivative of the weight is flat there and the labels are Lipschitz. Each preceding expression, including the primitive, differs from its edge value by $o(|h|)$ for a displacement $h$ there. The comparison costs $C_m\delta_*$ even if the point lies in only one image. At order zero use the Lipschitz bound of the primitive. Summing the two bands gives $W(t_0)\in C_b^m$ and
+\begin{equation}\label{st:ut0}
+|\partial_X^i\partial_Y^ju(t_0)|\le Q^{C_m}\omega_e\qquad(i+j\le m,\ l\ge l(m)).
+\end{equation}
+
+\emph{Local construction at fixed scales.}
+Put $z=P_t(X,Y)=(\lambda(t)X+\beta_\circ(t)Y,Y)$, with $\beta_\circ(t)=\int_t^{t_0}\lambda(r)b_*(r)\,dr$ in physical time. Then $\mathcal A z=0$ by \eqref{st:lam} and Lemma \ref{st:t}(i). Both $P_t$ and $P_t^{-1}$ are uniformly bounded on $[0,t_0]$ at fixed scales by (H1) and that lemma. Changing variables in the convolution and using the chain rule, \eqref{st:Wearly} is equivalent, for $v(t,z)=W(t,P_t^{-1}z)$, to
+\[
+ \partial_t v+D_zv\,U[v]=0,\qquad U[v]=k^P_t*v+E^P,\qquad
+ k^P_t(z)=\frac{\nu(t)}{\det P_t}P_t(J\nabla G_d)(P_t^{-1}z),
+\]
+where $E^P(t,z)=P_tV_{\rm ext}(t,P_t^{-1}z)$. The equivalence holds also for one-sided time derivatives at the endpoints. At fixed $d$, $\nabla G_d\in L^1(\mathbb R^2)$ by compact support and $\alpha<1$. Approximation by continuous compactly supported functions shows that $t\mapsto k^P_t$ is continuous in $L^1$. The spatial derivatives of $E^P$ of every order are jointly continuous and bounded by (H3), (H4) and Lemma \ref{st:ext}. For $V_1$ the cutoff band stays a positive distance from the support of $\vartheta$, so time continuity in $L^1$ in (H4) suffices.
+
+Consider an interval $[t_*-\Delta,t_*]\subset[0,t_0]$ with terminal value $v_*=W(t_*,P_{t_*}^{-1}\cdot)\in C_b^m$. Let $B_*\ge1$ bound $\|k^P_t\|_1$ and the suprema of the spatial derivatives through order two (including the values) of $v_*$ and $E^P$, using operator norms. Take $K_*=17B_*^2$ and $\Delta K_*\le1/8$. Iterate from $v_*$ constant in time, transporting $v_*$ backwards at each step by the velocity of the preceding iterate. Work with jointly continuous pairs $(w,D_zw)$ with both entries bounded by $16B_*$ and spatially Lipschitz with constant $16B_*$. This is a complete space for the uniform distance of the pairs (maximum norm). Indeed the first-order Taylor remainder is bounded by $16B_*|z-z'|^2$, an inequality preserved in the limit that identifies the derivative.
+
+For a frozen $w$ in this space, $U[w]$ and $D_zU[w]$ have bounds and spatial Lipschitz constants at most $K_*$, by passing the derivative onto $w$. They are jointly continuous by $L^1$ continuity of the kernel and dominated convergence with a fixed kernel. Write $\Phi_{s,t}(z)$ for the characteristic of $U[w]$ starting at $z$ at time $t$ and evaluated at $s\in[t,t_*]$. The integral equation is a contraction on continuous paths on the whole plane. Its spatial derivative $A_{s,t}$ satisfies
+\[
+ A_{s,t}=I+\int_t^s D_zU[w](r,\Phi_{r,t})A_{r,t}\,dr.
+\]
+The inverse of the identity minus this linear integral operator has norm at most $2$, since the operator norm is at most $\Delta K_*$. Thus $\|A\|_\infty\le2$, and subtraction at two starting points gives $\operatorname{Lip}_z A\le8\Delta K_*\le1$. These identities follow by difference quotients in the path equation, whose Taylor remainder is quadratic. The path and derivative are jointly continuous, as is seen by rescaling $[t,t_*]$ to $[0,1]$ in the two contraction equations. The update $v_*\circ\Phi_{t_*,t}$ consequently lies in the same space. Its gradient is bounded by $2B_*$ and has spatial Lipschitz constant at most $4B_*+B_*$.
+
+If two frozen velocities and their first derivatives differ by at most $b'$ in supremum norm, subtraction gives path difference at most $2\Delta b'$ and tangent difference at most $4\Delta(b'+2K_*\Delta b')\le5\Delta b'$. By the chain rule the updated pairs differ by at most $9B_*\Delta b'$. Since $b'$ can be taken equal to $B_*$ times the distance of the input pairs, the iteration contracts by a factor at most $1/2$. Its limit $v$ is constant along its own characteristics. Each characteristic extends in both time directions within the interval by the uniform bounds on the velocity and its derivative. Comparing $v(s,z)$ with $v(s,\Phi_{s,t}(z))$ as $s\to t$ along the characteristic through $(t,z)$ gives $\partial_t v=-D_zv\,U[v]$, also at the ends by one-sided limits. Conversely every classical solution has the characteristic representation. For two bounded solutions with bounded gradients and the same terminal data, integrate their difference along the second velocity. Its source is bounded by $\|D_zv\|_\infty\|k^P_t\|_1$ times the spatial supremum of the difference, with $v$ the first solution. Gronwall's inequality gives uniqueness on every common interval ending at $t_*$.
+
+\emph{Higher spatial derivatives.}
+We recover the order $m$ on the same interval. Suppose that $v$ has bounded, jointly continuous spatial derivatives through order $n$, $1\le n<m$, and put
+\[
+ \omega_n(\delta)=\sup_{t,\ |z-z'|\le\delta}|D_z^nv(t,z)-D_z^nv(t,z')| .
+\]
+For every $\epsilon>0$ the oscillation of $D_z^nU[v]$ at distances at most $2\delta$ is bounded by
+\[
+ C_\epsilon\delta+\epsilon\omega_n(2\delta).
+\]
+Indeed $D_z^n$ passes onto $v$. By compactness of the family $k^P_t$ in $L^1$ we can approximate each member to within $\epsilon$ by one of finitely many smooth compactly supported kernels. On the smooth part move one more derivative to the kernel, whose derivative has uniformly bounded $L^1$ norm for this finite family. For the remainder take the difference of the two translates of $D_z^nv$. The exterior field contributes only a Lipschitz term.
+
+This estimate passes to $D_z^nv$ at distances at most $\delta$. To see this, use the flow of $U[v]$ and differentiate its integral equation through order $n$. At each order $j\ge1$ the term containing $D_z^j\Phi$ has the same linear operator as in the equation for $A$. For $j\ge2$ all other terms are products of $D_z^iU[v]$ along the path, $2\le i\le j$, with $i$ positive-order derivatives of $\Phi$ of orders summing to $j$. Successive differentiation is justified by the continuous coefficients and the bounded inverse above, or directly by taking difference quotients at each order. This gives bounded jointly continuous derivatives of $\Phi$ of orders $1$ through $n$. Two paths starting within $\delta$ stay within $2\delta$. Subtract the order-$n$ equations along them. Lower derivatives of the velocity and positive-order derivatives of the paths of order below $n$ have Lipschitz bounds. The difference of $D_z^n\Phi$ on the right is absorbed using the same inverse, and the only remaining term requiring a modulus is the difference of $D_z^nU[v]$ along the paths. For $n=1$ this is the difference of the two coefficients in the equation for $A$. Applying the chain rule to $v=v_*\circ\Phi_{t_*,t}$ uses only bounded derivatives of $v_*$ through order $n+1$. Consequently
+\[
+ \omega_n(\delta)\le C'_{\epsilon}\delta+C'\epsilon\omega_n(2\delta),
+\]
+where $C'$ depends on the existing bounds, independently of $\epsilon,\delta$. Choose $C'\epsilon\le1/4$. Iterating $q$ times gives $\omega_n(\delta)\le2C'_\epsilon\delta+2\cdot4^{-q}\|D_z^nv\|_\infty$. Thus $D_z^nv$ is uniformly Lipschitz in space, without any initial assumption of uniform continuity at order $n$.
+
+At each time, $D_z^nv$ now has bounded weak derivatives represented by its almost everywhere derivatives. For each fixed evaluation point, Rademacher's theorem \cite[Ch.~2]{ErnGuermond} and dominated differentiation against $k^P_t$ give a classical derivative of $k^P_t*D_z^nv$ there, bounded by $\|k^P_t\|_1\operatorname{Lip}_z(D_z^nv)$. To see joint continuity near a given time, approximate its kernel in $L^1$ by a single smooth compactly supported kernel. The derivative error is bounded by the $L^1$ error times the same Lipschitz constant, uniformly in space, and remains small for nearby times. With the smooth kernel the derivative falls on the kernel and continuity follows by dominated convergence. Hence $U[v]$ has bounded jointly continuous spatial derivatives through order $n+1$. Applying the flow differentiation argument once more and composing with $v_*$ gives the same conclusion for $v$. This completes the induction. It uses no derivative of the terminal perturbation beyond order $m$. The extra background derivative in the terminal comparison and in the source estimate below comes from Lemma \ref{st:slow} at order $m+1$.
+
+\emph{Restart.}
+Returning through $P_t$ preserves these bounds at fixed scales. The step length above can be chosen uniformly at every restart with bounded spatial $C_b^2$ norm, and higher orders already present are propagated over that step. The weighted estimates below apply on every closed interval of existence ending at $t_0$. Once they bound $W$ in $C_b^m$ there uniformly, we can restart within one step of any putative left endpoint and use uniqueness on the overlap. This extends the solution to $0$ without requiring a limit in the global $C_b^m$ norm at the endpoint.
+
+\emph{Vertical displacement.}
+Transport preserves $0\le W\le1$. For estimates uniform in $d$, note that
+\[
+ \sup_Y\int_{|Y'|\le5/4}\int_{\mathbb R}|\nabla G_d(r,Y-Y')|\,dr\,dY'\le C.
+\]
+Indeed $|\nabla G_d(r,v)|\le C|(r,v)|^{-1-\alpha}$, integrable near zero and integrable in $r$ at infinity on any such band. As long as $W$ vanishes for $|Y|\ge5/4$, the vertical speed is thus at most $C\nu+\varepsilon_*$ by Lemma \ref{st:ext}. By Lemma \ref{st:t}(ii) the total vertical displacement from $t_0$ is at most $CQ^{-1000}+T\varepsilon_*<1/100$. At $t_0$ the plateau extends to $.865$ and the support to at most $1.135$, since $\varepsilon_0\le1/10$ and $|Z|\le1/32$. This gives the claimed stronger margins $.85$ and $1.15$ throughout the interval of existence. Indeed a first exit from $|Y|<5/4$ for the transported support is excluded by these strict margins and the uniform bound on vertical speed at fixed scales.
+
+As $\chi_1=1$ on the support of $\nabla W_b$, Lemma \ref{st:slow}(ii) shows
+\begin{equation}\label{st:ueq}
+\mathcal Au+\mathbf V\cdot\nabla u=-(\nu K_du+\chi_1V_1)\cdot\nabla W_b .
+\end{equation}
+For $0\le t\le t_0$ let
+\[
+p_1(t)=\frac{\lambda(t_0)}{\lambda(t)},\quad\pi(t)=\max_{t\le t'\le t_0}\frac{\lambda(t')}{\lambda(t_0)},\quad\mathsf N=Q^5,\quad[u](t)=\max_{i+j\le m}(\mathsf N\pi)^{-j}p_1^i\,|\partial_X^i\partial_Y^ju(t)|_{C^0}.
+\]
+Lemma \ref{st:t}(i) gives $p_1\le l^2$ and $\pi\ge1$, $1\le p_1\pi\le l^2$, $\pi\le e^{Cl}$. Since $p_1'=2\chi p_1$, we get from \eqref{st:ueq}, for $\beta=(i,j)$ and $\partial^\beta=\partial_X^i\partial_Y^j$,
+\begin{equation}\label{st:comm}
+\begin{aligned}
+(\mathcal A+\mathbf V\cdot\nabla)(p_1^i\partial^\beta u)=-p_1^i\Bigl\{&j\,b_*\,\partial_X^{i+1}\partial_Y^{j-1}u+\sum_{0\ne\beta'\le\beta}\tbinom\beta{\beta'}\partial^{\beta'}\mathbf V\cdot\nabla\partial^{\beta-\beta'}u\\
+&+\partial^\beta\bigl[(\nu K_du+\chi_1V_1)\cdot\nabla W_b\bigr]\Bigr\}.
+\end{aligned}
+\end{equation}
+Here and below the shear term is absent when $j=0$. At $|\beta|=m$, \eqref{st:comm} means the identity integrated along the characteristics. To obtain it, differentiate the identity for $u$ composed with the flow in its starting point through order $m$. The chain rule and the invertibility of the spatial flow derivative give the displayed commutators, without using any derivative of $u$ of order $m+1$.
+
+Let $R_\beta$ be the right-hand side. Since $\pi$ is nonincreasing in $t$, integration backwards gives
+\[
+ {}[u](t)\le[u](t_0)+\int_t^{t_0}\max_{\beta=(i,j),\ i+j\le m}
+ (\mathsf N\pi(t'))^{-j}|R_\beta(t')|_{C^0}\,dt'.
+\]
+All suprema here are measurable, being suprema over a countable dense set of spatial points. We estimate the weighted terms, writing $\beta'=(i',j')$.
+
+\emph{Shear.} Its contribution is at most $m|b_*|(\mathsf N\pi p_1)^{-1}[u]\le C_mQ^3\mathsf N^{-1}[u]$, since $|b_*|\le2C_HH_p\le Q^3$ for large $l$.
+
+\emph{Commutators.} The terms with the first and with the second component of $\mathbf V$ are at most
+\begin{equation}\label{st:cw}
+C_m(\mathsf N\pi)^{-j'}p_1^{i'-1}|\partial^{\beta'}\mathbf V_1|\,[u]\qquad\text{and}\qquad C_m(\mathsf N\pi)^{1-j'}p_1^{i'}|\partial^{\beta'}\mathbf V_2|\,[u] .
+\end{equation}
+Since $i'+j'\ge1$ and $p_1^{-1}\le\pi$, $\pi\le l^2p_1^{-1}$, the weights in \eqref{st:cw} are at most $l^{2m}$ and $\mathsf N l^{2m}$, respectively. We have $\mathbf V=\nu K_db+\nu K_d(W_b-b)+\nu K_du+\chi_1(V_0^\sharp+V_1)$. The spatial derivatives through order $m$ of the first two terms are bounded by $C_m\nu$ by the uniform band integral, and those of the last one are at most $\varepsilon_*$. For the third one
+$|\partial^{\beta'}K_du|\le C|\partial^{\beta'}u|_{C^0}\le C(\mathsf N\pi)^{j'}p_1^{-i'}[u]$, and \eqref{st:cw} is at most $C_m\nu\mathsf N\pi[u]^2$.
+
+Here we used the uniform band integral above, with derivatives passed to the scalar. In the first component the remaining factor is $p_1^{-1}\le\pi$, and in the second it is $\mathsf N\pi$.
+
+\emph{Source.} For $0\le\beta'\le\beta$, the term $\nu\partial^{\beta'}K_du\cdot\nabla\partial^{\beta-\beta'}W_b$ contributes at most $C_m\nu l^{2m}[u]$, since the remaining weight $p_1^{i-i'}(\mathsf N\pi)^{j'-j}$ is at most $l^{2m}$. Here we use $m+1$ derivatives of $W_b$. By Lemma \ref{st:ext}(c) the term with $V_1$ contributes at most $C_ml^{2m}R_be^{-c_1L}$.
+
+\emph{Continuation.} We may thus take
+\[
+ \alpha_1=C_m\bigl(Q^3/\mathsf N+\mathsf N l^{2m}(\nu+\varepsilon_*)\bigr),\qquad
+ \alpha_2=C_m\nu\mathsf N\pi .
+\]
+Using $\int_0^{t_0}\nu\,dt\le Q^{-1000}$, $T\le L^{40}$ and \eqref{st:eps}, we get
+\[
+ \begin{aligned}
+ {}[u](t)&\le B_u(t):=a+\int_t^{t_0}\bigl(\alpha_1+\alpha_2[u]\bigr)[u]\,dt',
+ &a&=[u](t_0)+e^{-c_1L/2},\\
+ \int_0^{t_0}\alpha_1\,dt'&\le Q^{-1},
+ &\int_0^{t_0}\alpha_2\,dt'&\le e^{Cl}.
+ \end{aligned}
+\]
+By \eqref{st:ut0}, $c_0\le c_1/16$ and $\omega_e=Q^{C_6}L^{-78}e^{-c_0L}$ we have $0<a\le Q^{C_m}\omega_e$ and $ae^{Cl}\le1/16$. On each compact interval of existence $B_u$ is continuous by local boundedness and measurability of $[u]$. If $B_u\le2a$ on $[t,t_0]$, then
+\[
+ B_u(t)\le a+2aQ^{-1}+4a^2e^{Cl}<2a .
+\]
+Since $B_u(t_0)=a$, this precludes a first contact with $2a$ going backwards. No continuity in time of the highest derivative in the global supremum norm is required. It follows that
+\[
+ |\partial_X^i\partial_Y^ju|\le(\mathsf N\pi)^jp_1^{-i}[u]\le e^{C_ml}Q^{C_m}\omega_e\le e^{-c_0L/2}
+ \qquad(i+j\le m),
+\]
+because $l=L^{4/5}$. This bounds $W$ in $C_b^m$ and therefore extends the solution to $0$. Take $m=2$ first, and use uniqueness to identify the solutions for the other admissible orders.
+\end{proof}
+
+\subsection{Velocity near the centre, and proof of (S1)--(S4)}\label{st:s:vel}
+\begin{lemma}\label{st:vel}
+Let $W$ be measurable with $0\le W\le1$, $W=1$ for $|Y|\le.85$ and $W=0$ for $|Y|\ge1.15$. In (i) use the uniform bound for $W-b$, also for merely measurable $W$.
+\begin{itemize}
+\item[(i)] $|K_dW|\le C$ and $|(K_dW)_2|\le C|W-b|_{C^0}$ for $|Y|\le\frac32$. For $|Y|\le\frac12$ and every $\beta$, $|\partial^\beta(K_dW-(U_d,0))|\le C_\beta|W-b|_{C^0}$, where $U_d(Y)=\int dr\int_Ep(y')G_d(r,Y-y')dy'$.
+\item[(ii)] If $W$ has the level sets $y+Z$ with an admissible function $Z$, then $|W-b|_{C^0}\le C|Z|_{C^0}$, and
+\[
+D(K_dW)(0)=\begin{pmatrix}0&U_d'(0)\\0&0\end{pmatrix}+\int_{\mathbb R}dr\int_Ep(y')\,D_{(r,v)}J\nabla G_d(r,-y')\,Z(-\lambda r,y')\,dy'+O(|Z|_{C^0}^2).
+\]
+The integral defines a bounded linear map on $C_b^0(\mathbb R\times E)$ with the uniform norm. For $Z=\epsilon Z_1$, $\epsilon\in\mathbb R$, its entry in the second row and first column is $\epsilon\,\beta_1(\lambda,d)$ with
+\[
+\beta_1(\lambda,d)=2\lambda^2\,\frac{2\int_{E_+}G_{\lambda,d}\,\phi\,\xi\,dy}{|f_+|_{C^0(E)}},
+\]
+where $\xi$ and $f_+$ are as in Proposition \ref{ev:wave}. There are $d_*\ge8$ and $\delta_*>0$, independent of the scales, such that $c\le\beta_1(\lambda,d)\le C$ if $d\ge d_*$ and $|\lambda-\lambda_f|\le\delta_*$. In particular this holds for the present $d$ and $|\lambda-\lambda_f|\le Q^{-1/2}$ for large $l$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) Even for bounded measurable $W$, the derivative of $G_d*W$ is $(DG_d)*W$.
+Indeed the latter is continuous by continuity of translations in $L^1$.
+For fixed $x,h$ the segment $x+th-y$, $0\le t\le1$, misses the singularity
+for almost every $y$. Integrate the fundamental theorem of calculus along
+these segments. The absolute double integral is at most
+$\|W\|_\infty |h|\|DG_d\|_1$, so Fubini gives the increment as
+$\int_0^1((DG_d)*W)(x+th)h\,dt$. Continuity proves the derivative formula.
+
+We have $|\partial^\beta G_d(z)|\le C_\beta|z|^{-\alpha-|\beta|}$ and $\int_{|v|\le3}|\nabla G_d|\,dr\,dv\le C$. The first claim follows, and since $K_db$ depends on $Y$ only and has the second component zero, $(K_dW)_2=(K_d(W-b))_2$. For $|Y|\le\frac12$ we have $K_db=(-\partial_Y(G_d*b),0)=(U_d,0)$, because $b'=-p$. The function
+$W-b$ vanishes unless $.85\le|Y|\le1.15$. So only points with $|v|\ge.35$ enter in $\partial^\beta K_d(W-b)$, and $\int_{.35\le|v|\le2}|z|^{-1-\alpha-|\beta|}dr\,dv\le C_\beta$.
+
+(ii) For two admissible graphs $Z,\tilde Z$ at a common horizontal argument $x$, write $\delta=\sup_{y\in E}|Z(x,y)-\tilde Z(x,y)|$. The indicators in \eqref{st:W} differ only if $|Y-y'-Z(x,y')|\le\delta$. The derivative of $y'\mapsto y'+Z(x,y')$ is at least $31/32$ on each component of $E$. Thus the set where the indicators differ has length at most $4(32/31)\delta$. Multiplication by $\sup|p|$ gives a bound $C\delta$ for the difference of the two functions, uniform in $Y$ and valid even at the ends of the transition regions. Taking $\tilde Z=0$ gives the first inequality. Also, by \eqref{st:W},
+\[
+G_d*(W-b)(X,Y)=\int_{\mathbb R}dr\int_Ep(y')\int_0^{Z(\lambda(X-r),y')}G_d(r,Y-y'-v)\,dv\,dy' .
+\]
+After the substitution $r\to X-r$ the derivatives with respect to $X$ and $Y$ fall on $G_d$. This gives the formula, since $D^2G_d$ and $D^3G_d$ are integrable with respect to $r$, uniformly for $.35\le|v|\le2$. The entry in question is
+$\int dr\int p(y')\,\partial_r^2G_d(r,y')\,Z(-\lambda r,y')\,dy'$. For $Z=\epsilon Z_1$ it equals $2\epsilon\lambda^2\operatorname{Re}\int_EpG_{\lambda,d}e_+dy'$. From $-\overline{e_+(-y)}=e_+(y)$ and $\operatorname{Re}e_+=\xi/(\phi|f_+|_{C^0})$ on $E_+$ we get
+$\operatorname{Re}\int_EpG_{\lambda,d}e_+=2\int_{E_+}G_{\lambda,d}\phi\xi/|f_+|_{C^0}$. By Lemma \ref{fr:smooth}(i),(iii) we have $\xi\ge\frac12a\phi$ and $\frac12a\le|f_+|_{C^0}\le C\|\xi\|\le C'a$. By Lemma \ref{fr:lambda} the frequencies $\lambda_f$ lie in a compact subinterval of $(0,\infty)$, so $G_{\lambda_f}$ has a uniform positive lower bound on $E_+$. Take $\delta_*$ small enough that $\lambda$ stays in a slightly larger compact subinterval. Lemmas \ref{nl:Gk}(c) and \ref{fr:kernels}(iv) give $|G_{\lambda,d}-G_{\lambda_f}|\le C(d^{-1-\alpha}+|\lambda-\lambda_f|)$ there. Decreasing $\delta_*$ and increasing $d_*$ makes the error less than half the lower bound, proving both estimates since $\int_{E_+}\phi^2=1$.
+\end{proof}
+
+\begin{proof}[Proof of (S1)--(S4)]
+\emph{(S1).} $W$ is of class $C^1$ on $[0,t_0]\times\mathbb R^2$ and on $[t_0,T]\times\mathbb R^2$. Its spatial gradients agree at $t_0$ because the two traces agree there as functions of $(X,Y)$. On both intervals
+\[
+\operatorname{supp}\nabla W(t)\subset\{.85\le|Y|\le1.15\}.
+\]
+On this set $\chi_1=1$, so \eqref{st:Wlate} and \eqref{st:Wearly} give the same time derivative at $t_0$. Off the set both time derivatives vanish. Thus $W$ is $C^1$ across the join. It is even for $t\ge t_0$ by the symmetry of $Z$ and for $t\le t_0$ by uniqueness. By admissibility, Lemma \ref{st:slow}(ii) and Lemma \ref{st:early} we have $|\nabla W|\le C\le Q$. Within $|X|\le R_b$ the indicated support lies in the domain in (H3) and is separated from $|Y|\le 2\gamma$ in (H4). In this region we extend the products with $\nabla W$ by zero wherever the exterior fields are undefined. The residual is then $(V_0-V_0^\sharp)\cdot\nabla W$, bounded by $Ce^{-3M_a}\le e^{-2M_a}$ by Lemma \ref{st:ext}(a).
+
+\emph{(S2).} By Lemma \ref{st:vel}, \eqref{st:Zbd} and $\nu\,dt=ds$,
+\[
+\begin{aligned}
+\int_0^T\sup_{X\in\mathbb R,\,|Y|\le\frac12}|(\nu K_dW)_2|\,dt
+&\le C\int_0^{t_0}\nu\,dt+C\int_I\varepsilon_*^2\,ds+C\int_J(r+\varepsilon_*^2)\,ds\\
+&\le C\bigl(Q^{-1000}+Q^2\varepsilon_*^2+r_0h^{-1}\bigr)\le L^{-37}\le\frac\gamma8 .
+\end{aligned}
+\]
+
+\emph{(S3).} Let $\omega\in C_c^\infty(\mathbb R^2)$ be even and nonnegative with $\int\omega=1$ and support in the unit disc, $\omega_\epsilon(z)=\epsilon^{-2}\omega(z/\epsilon)$ with $\epsilon=e^{-4M_a}$, and let $\varrho_1(X)$ be an even smooth function, $\varrho_1=1$ for $|X|\le.6$, $\varrho_1=0$ for
+$|X|\ge.9$, $0\le\varrho_1\le1$. We define
+\begin{equation}\label{st:q0}
+q^0(z)=\bigl(\omega_\epsilon*[\varrho_1(X/R_b)\,W(0,X,Y)]\bigr)(z/w).
+\end{equation}
+This function is even and takes values in $[0,1]$. For $\epsilon<.1$ and $R_b\ge1$ its support and plateau have the margins in (S3), since $W=1$ for $|Y|\le.85$ and $W=0$ for $|Y|\ge1.15$. For $|z_1|\le R_bw/2$ the cut-off is one throughout the averaging disc, so the error is at most $\epsilon\sup|\nabla W|\le e^{-2M_a}$. For $i\le m$ and $l\ge l(m)$, Lemma \ref{st:early} and $W_b(0)=b$ bound the derivatives of order $i$ of $W(0)$ by $C_i$. Applying the product rule before convolution gives $w^i|D^iq^0|\le C_i$. Here we take $l(m)$ large enough for Lemmas \ref{st:slow} and \ref{st:early}, including the background estimate of order $\max(m,2)+1$. At every fixed scale and for \emph{all} $i$, differentiating the mollifier instead gives
+\[
+ w^i|D^iq^0|\le\|D^i\omega_\epsilon\|_{L^1}=\|D^i\omega\|_{L^1}e^{4iM_a}.
+\]
+These bounds have the stated dependencies since $M_a=Q^{C_M}$.
+
+To make a single choice for all orders, take for each $n\ge0$ a threshold $l_n$ sufficient for the construction through order $n+2$, including continuous dependence below. Enlarge these thresholds so that they are nondecreasing and $l_n\ge n+1$. For $l\ge l_0$ take the largest $n$ with $l_n\le l$. This choice precedes $H_p,T,w$ and all four input paths. It tends to infinity with $l$, so the same assignment has the asserted bounds at every fixed order once $l$ is large enough.
+
+\emph{(S4).} Write
+\[
+ A(t)=D(K_db)(0)+\iint (DJ\nabla G_d)(-X',-Y')\,(W(t,X',Y')-b(Y'))\,dX'\,dY'.
+\]
+The difference vanishes for $|Y'|<.85$. As in Lemma \ref{st:vel}(i), differentiation of this term at the origin is therefore legitimate. The integrand is bounded by $C|(X',Y')|^{-2-\alpha}1_{\{.85\le|Y'|\le1.15\}}$, which is integrable. The continuity of $W$ and dominated convergence now give $A\in C([0,T];\mathbb R^{2\times2})$ including at $t_0$. The matrix is trace free because $K_dW$ is divergence free.
+By Lemma \ref{nl:U}(b), whose proof works for all $|y|\le\frac32$, $|U_d'(0)-U'(0)|\le Cd^{-1-\alpha}$, and \eqref{nl:Uform} gives $\beta_0=U'(0)=2(1-\alpha)g_0\int_{E_+}py^{-\alpha}dy>0$. If $s(t)\le s_e$, then $|W-b|\le C\varepsilon_*^2$ by \eqref{st:Zbd}, respectively by Lemmas \ref{st:slow}(ii)
+and \ref{st:early}, and Lemma \ref{st:vel}(i) shows that the difference is at most $C(\varepsilon_*^2+d^{-1-\alpha})$. For every $n$ the numbers $Q^n(\varepsilon_*^2+d^{-1-\alpha})$ are bounded for all $l$, by a constant which depends on $n,\alpha,C_M$ only. This proves the claim. Let $s\in J$. We insert $Z=rZ_1+(Z-rZ_1)$ in Lemma \ref{st:vel}(ii) and use \eqref{st:Zbd}. All entries of $D(K_dW)(0)$ differ from those of $\bigl(\begin{smallmatrix}0&\beta_0\\0&0\end{smallmatrix}\bigr)$ by at most $C(r+\varepsilon_*^2+d^{-1-\alpha})$, and
+$|A_{21}-\beta_1(\lambda,d)r|\le C(L^{-75}r+\varepsilon_*^2+r^2)$. Since $r\le L^{-78}$ and $\varepsilon_*^2+d^{-1-\alpha}=o(L^{-400})$, Lemma \ref{st:vel}(ii) and $\beta_0>0$ give the bounds with $c,C$ depending on $\alpha$ and $\phi$ only. Finally, on $J$,
+\[
+\partial_sA=\iint(DJ\nabla G_d)(-X',-Y')\,\partial_sW(X',Y')\,dX'dY',\qquad|DJ\nabla G_d(z)|\le C|z|^{-2-\alpha},
+\]
+where by \eqref{st:Wlate} $\partial_sW=-(2\chi\nu^{-1}X+\hat BY)\partial_XW-(K_dW+\nu^{-1}(V_0^\sharp+V_1))\cdot\nabla W$, and $\partial_sW=0$ unless $.85\le|Y|\le1.15$. Here $\chi\nu^{-1}+\hat B\le Q^{-1/2}$, $|\partial_XW|\le C|\lambda\partial_xZ|_{C^0}$, $|(K_dW)_2|\le C|Z|_{C^0}$ and $|V_0^\sharp+V_1|\le\varepsilon_*$ on the support of $\nabla W$. Also $\nu^{-1}\le2$ on $J$ by \eqref{st:lam} and $\lambda\le2\lambda_f$. As
+$(1+|X|)|z|^{-2-\alpha}$ is integrable on $.35\le|Y|\le2$ for $\alpha>0$, these bounds justify differentiation under the integral and yield $|\partial_sA|\le C(|Z|_{C^0}+|\lambda\partial_x Z|_{C^0}+\varepsilon_*)\le CL^{-78}$.
+\end{proof}
+
+\subsection{Continuous dependence: proof of (S5)}\label{st:s:cont}
+We use the following simple fact.
+\begin{lemma}\label{st:abstract}
+Let $E_{\rm amb}$ be a vector space with a norm $|\cdot|'$, let $E_n\subset E_{\rm amb}$, $n\in\mathbb N\cup\{\infty\}$, be Banach spaces with norms $\|\cdot\|_n$, $|\cdot|'\le K\|\cdot\|_n$, let $\mathfrak B_n=\{\|z\|_n\le\delta_*\}$, and let $\mathcal K_n:\mathfrak B_n\to\mathfrak B_n$ be contractions with the constant $\frac12$ and the fixed
+points $z_n$. Suppose that $\zeta_n\in\mathfrak B_n$, $\zeta\in\mathfrak B_\infty$ and $|\zeta_n-\zeta|'\to0$ always imply $|\mathcal K_n(\zeta_n)-\mathcal K_\infty(\zeta)|'\to0$. Then $|z_n-z_\infty|'\to0$.
+\end{lemma}
+\begin{proof}
+By induction on $i$ we have $|\mathcal K_n^i(0)-\mathcal K_\infty^i(0)|'\to0$ for every $i$, and $|z_n-\mathcal K_n^i(0)|'\le K2^{1-i}\delta_*$ for all $n\in\mathbb N\cup\{\infty\}$.
+\end{proof}
+
+Let $(M^n,b_0^n,V_0^n,\vartheta^n)$ converge to $(M,b_0,V_0,\vartheta)$ as in (S5). We fix $l,H,H_p,T,w$, all the constants and the auxiliary cut-offs. Bounds in this proof may depend on the fixed scales but are uniform in $n$. The topology of the data is metrizable. We will show $W^n\to W$ locally uniformly on $[0,T]\times\mathbb R^2$. This implies (S5). Indeed, the functions inside the convolution in \eqref{st:q0} have a common compact support and converge uniformly. All derivatives can be placed on the fixed mollifier, and the resulting functions $q^{0,n}$ also have a common compact support. Further,
+\[
+A^n(t)-A(t)=\iint(DJ\nabla G_d)(-X',-Y')(W^n-W)(t,X',Y')\,dX'dY'
+\]
+tends to zero uniformly in $t$ by dominated convergence applied to the time supremum of the absolute integrand, with the majorant used for (S4).
+
+\emph{Step 1. The coefficients.} Uniform convergence of $M^n$ gives uniform convergence of the fundamental matrices by Gronwall's inequality. Thus $g^n,\lambda^n,\nu^n,\chi^n,b_*^n$ converge uniformly on $[0,T]$ by (H1). Since $\lambda$ is strictly decreasing near $t_0$ with $\lambda'(t_0)\ne0$, $t_0^n\to t_0$. Also $s^n(t)\to s(t)$ uniformly and $s_0^n\to s_0$. The derivatives $\nu^n$ of $s^n$ have a common positive lower bound at these fixed scales. Hence the inverse times $t^n(s)$ on $[s_0^n,0]$, extended by $t_0^n$ to the left, converge uniformly on $[-Q^2,0]$ to the analogous extension of $t(s)$. This follows by comparing the inverses at $\max(s,s_0^n)$ and $\max(s,s_0)$ and using the lower bound. Thus $\lambda^n,B^n,\hat B^n,\nu^n$ as functions of $s$, extended by constants to the left, converge uniformly. In either time variable $\lambda^n/\lambda\to1$ uniformly.
+
+By \eqref{st:Psisharp} the functions $\xi\hat\Psi_0^{\sharp,n}$ and $\partial_Y\hat\Psi_0^{\sharp,n}$ converge uniformly for $t\in[0,T]$, $\xi\in\mathbb R$, $|Y|\le2$. This follows from uniform convergence of the finitely many Taylor coefficients before truncation on a common compact support. Their transforms after truncation are supported in $|\xi|\le2\Xi$. By the proof of Lemma \ref{st:ext}(c), on the set considered there and for $\xi\ne0$,
+\[
+ |\hat\Psi_1^n-\hat\Psi_1|\le C|\xi|^{-(1-\alpha)}e^{-|\xi|/8}|\vartheta^n(t)-\vartheta(t)|_{L^1}.
+\]
+The Gaussian integral in that proof also gives joint continuity of the limiting transform away from $\xi=0$, uniformly on compact subsets. These statements hold for the required vertical derivatives by Cauchy's inequality on smaller discs. Consequently at any fixed $k\ne0$ the rescaled coefficients in \eqref{st:resc} converge uniformly in time, also after composition with the extended inverse times on the late interval. At fixed scales an integrable majorant, uniform in $n$, follows from Lemma \ref{st:ext}. For the first part one can use a constant times the indicator of a fixed bounded frequency interval, and for the second a constant times $|k|^{\alpha-1}e^{-c|k|}$ with $c>0$ on the late interval, allowing a smaller $c$ for polynomial factors. These are majorants for Lebesgue densities, which we set to zero at the integers when using $\mathfrak m$.
+
+\emph{Step 2. The slow part.} We identify the spaces for the different
+data by using the weighted Fourier density itself as the coordinate. Set
+$R_*=\varepsilon_*^3$ and $\mathcal B=L^1(dk;C([0,T];C^1(E)))$.
+Let $U_nf=w_b^n\hat f$ and let $K_n=U_n\mathcal K_b^n U_n^{-1}$.
+Omit the subscript for the limiting data. By Lemma \ref{st:slow} and
+its proof, $K_n$ and $K$ contract the closed ball of radius $R_*$ in
+$\mathcal B$ by a factor at most $1/2$ and send zero into the ball of
+radius $R_*/4$. Thus $F_n=U_nf_b^n$ and $F=Uf_b$ have norm at most
+$R_*/2$. We claim that for each fixed $G$ in this smaller ball,
+\begin{equation}\label{st:gconv}
+ \|K_n G-KG\|_{\mathcal B}\longrightarrow0.
+\end{equation}
+
+First, $\bar\lambda^n\to\bar\lambda$ uniformly, since taking running minima
+does not increase the uniform distance. For each fixed frequency the
+weights and their reciprocals converge uniformly in time. In the weighted
+coordinates both integration operators in \eqref{st:duh} have the ratio
+$w_b^n(t,k)/w_b^n(u,k)$ inside the integral, and the horizontal operator
+also has the factor $i\lambda^n(u)k$. At each fixed $k$ these operators
+converge on continuous paths. The proof of \eqref{st:duh} bounds their
+path norms by $T$ and $Tl^2 Q^{C_3}/D$ uniformly in $k,n$. Hence they
+converge strongly on $\mathcal B$ by dominated convergence and may also
+be applied to convergent inputs. The two bounded multipliers of the
+continuous splitting in Lemma \ref{st:slow} converge strongly by the
+same argument. The weighted coefficients of the exterior polynomial and
+of the separate $\partial_X\Psi_0^\sharp$ term converge in $\mathcal B$
+by Step 1 and their common bounded frequency support.
+
+For each multilinear term of degree $j$ on fixed weighted inputs
+$G_1,\ldots,G_j$, the ratio of weights is
+$w_b^n(t,\sum k_i)/\prod_i w_b^n(t,k_i)$. For products it is at most one.
+For the internal term, retain the polynomial factors of the weights.
+The estimate of Lemma \ref{nl:tame}, with
+$1+\lambda^n|k|\le l^2(1+\bar\lambda^n|k|)$, then bounds the weighted
+integrand in the time supremum norm by
+$C_{j,l}\prod_i\sup_t|G_i(t,k_i)|_{C^1(E)}$.
+For almost every tuple of frequencies this integrand converges uniformly
+in time by Remark \ref{nl:param} and compactness of the ranges of the
+continuous input paths. Dominated convergence and Lemma \ref{nl:push}
+give convergence in $\mathcal B$. The same product bounds allow
+convergent inputs, including the exterior coefficients, by telescoping.
+
+For clarity, let $A_{n,j}$ denote the $j$-linear coefficient of the
+nonlinear flux before the horizontal integration, $j\ge2$. The estimates
+in the proof of Lemma \ref{st:slow} bound
+$\sum_{j\ge2}j\|A_{n,j}\|R_*^{j-1}$ uniformly in $n$ at the fixed scales.
+After a fixed scale factor the internal bound is $(8l^2 R_*)^{j-2}$ times a
+polynomial in $j$. Here $8l^2R_*\le1/8$ by \eqref{st:eps}, and the exterior expansion is finite. On the smaller
+ball each degree therefore contributes at most $C_l R_*2^{-j}$.
+This proves \eqref{st:gconv}. In particular
+\[
+ \|F_n-F\|_{\mathcal B}\le2\|K_nF-KF\|_{\mathcal B}\longrightarrow0 .
+\]
+Removing the weights gives
+$|f_b^n-f_b|'=\int\sup_{0\le t\le T}|\hat f_b^n-\hat f_b|_{C^1(E)}\,dk\to0$,
+by the bound $1/w_b^n\le1$ and dominated convergence on the fixed path $F$.
+
+\emph{Step 3. The remainder $z$.} The left end point $s_0^n$ of the interval on which $z^n$ is defined depends on $n$. Let $\theta_n(s)=\max(s,s_0^n)$ and $\theta(s)=\max(s,s_0)$ for $s\in[-Q^2,0]$. To extend a function from $[s_0^n,0]$ to the left as a constant means to compose it with $\theta_n$, and all functions
+belonging to the $n$-th data, including the sources of the linear equations, are extended in this way; those belonging to the limit are composed with $\theta$. We have $\theta_n\to\theta$ uniformly. By Step 1 the extended functions $\lambda^n,B^n,\hat B^n,1/\nu^n$, and the times $t^n(\theta_n(s))$ which belong to them,
+converge uniformly on $[-Q^2,0]$. For functions of $s\in[-Q^2,0]$ let $|z|'=\int\sup_s|\hat z(s,k)|_{C^1(E)}\,d\mathfrak m$, where the supremum is taken over the whole interval $[-Q^2,0]$. In the definition of $\mathcal Z$ use $s_0^n$ in place of $s_0$ to obtain $\mathcal Z_n$. Only the interval of constancy changes. The embedding constant in Lemma \ref{st:abstract} is uniform since $\mathsf w(\Lambda_0+\Lambda_1)$ is bounded at fixed scales independently of $n$. Let
+$z_n\in\mathfrak B_n$, $z\in\mathfrak B$ and $|z_n-z|'\to0$. We show that $|\mathcal K^n(z_n)-\mathcal K(z)|'\to0$. It suffices to find in every subsequence a further subsequence with this property.
+
+\emph{(a) The background.} Let $Z_0^n=f_b^n+\ell^n+\zeta_2$. Then $|Z_0^n-Z_0|'\to0$. For $f_b^n$ this follows from Step 2 and from $\sup_s|\hat f_b(t^n(\theta_n(s)),k)-\hat f_b(t(\theta(s)),k)|_{C^1(E)}\to0$ for almost every $k$, by dominated convergence. Here $\hat f_b(\cdot,k)$ is continuous in $t$. The function
+$\hat\ell^n$ at the nonexceptional frequency $1$ converges to $\hat\ell$ uniformly on $[\max(s_0^n,s_0),0]$ by Lemma \ref{ev:cont}(ii), and it is Lipschitz continuous on $[s_0^n,0]$ with values in $C^1(E)$, uniformly in $n$, because it solves a linear equation with bounded coefficients and has the uniform bound in Lemma \ref{st:wave}(i). So the remaining interval, whose length is $|s_0^n-s_0|$, contributes
+nothing in the limit. The convergence of $\zeta_2$ composed with $\theta_n$ follows from $r(\theta_n(s))\to r(\theta(s))$ uniformly and the summable majorant in Lemma \ref{st:wave}(ii).
+
+\emph{(b) The sources.} For each \emph{output} $k\ne0$ decompose $\hat N^n(z_n)=N^{\prime,n}+N^{0,n}$ as in Lemma \ref{st:src}, with
+\[
+ N^{0,n}=(\gamma_d(\kappa)-\gamma(\kappa))\langle p,\hat z_n\rangle,\qquad\kappa=\lambda^nk .
+\]
+Use $N',N^0$ for the corresponding parts of the limit. Set both pairs of outputs to zero at the atom $k=0$ without evaluating $\gamma(0)$. Products and compositions in \eqref{st:N} are formed with their full inputs before restricting the output. For $k\ne0$ put
+\[
+ R_n(k)=\sup_{-Q^2\le s\le0}\Bigl(|N^{\prime,n}-N'|_{C^1(E)}+\min(1,|k|)|N^{0,n}-N^0|\Bigr).
+\]
+Then $R_n(0)=0$ by extension, and we claim that $\int_{|k|\le K}R_n\,d\mathfrak m\to0$ for each $K$.
+
+At time $s$ evaluate every input of the $n$-th source at $\theta_n(s)$,
+including the inverse time in the exterior coefficients. First replace
+$f_b^n,\ell^n,\zeta_2\circ\theta_n,z_n$ and $(r\circ\theta_n)Z_1$ by their limits.
+The errors tend to zero in the primed norm by (a), the assumption on $z_n$
+and uniform convergence of the coefficient of the two first modes.
+
+Here is the smallness check for Proposition \ref{nl:N2}(b) with zero background.
+For each of the arguments $G=f_b,Z_0+z,(r\circ\theta)Z_1+\zeta_2\circ\theta$,
+use the extended paths and put
+\[
+ H_G(k)=\sup_s(1+\lambda(s)|k|)|\widehat G(s,k)|_{C^1(E)},
+\]
+using $\lambda_f$ in the frozen term. Define $H^n_{G^n}$ with its own scale.
+By \eqref{st:masses}, \eqref{st:zmass} and Lemma \ref{st:wave}, take the
+scales large enough that each of these masses in $L^1(\mathfrak m)$ is at most
+$1/128$, uniformly in $n$. Constant extension preserves the bounds.
+Since $\inf_s\lambda(s)>0$, uniform convergence in Step 1 gives, eventually,
+$1+\lambda^n(s)|k|\le2(1+\lambda(s)|k|)$ for every $s,k$.
+At the new scale the two inputs therefore have combined mass at most
+$3/128<1/32$. Thus the free difference estimate gives a vanishing error for
+$\mathcal Q_d$ and $\mathcal Q^f$ in the claimed integral.
+After replacement the fixed input has the single integrable majorant $2H_G$,
+of mass at most $1/64$. No pointwise domination of all the moving inputs
+by this function is needed.
+
+Products are controlled by \eqref{nl:star}, and the compositions by the estimate for $T_6$ in Lemma \ref{st:src} with the exponential and polynomial output weights dropped. For the linear terms, $R_d(k)$ and $\min(1,|k|)|\gamma_d(\kappa)-\gamma(\kappa)|$ are uniformly bounded by Proposition \ref{nl:N5}(b). The remaining linear multipliers act on the frequencies of $\ell$ and $\zeta_2$, all with $|k|\ge1$, where they too are bounded.
+
+With the graphs fixed, the multilinear terms converge by the product argument of Step 2, now using $\mathfrak m$ and the free factors of Proposition \ref{nl:N2}(b). The coefficients of the power series for the compositions converge by Step 1. Cauchy's inequalities and the small graph masses give the summable bounds used for $T_6$. In the frozen wave terms use also the uniform convergence of $r\circ\theta_n$. The linear multipliers are continuous in $|\kappa|>0$ and the scalar difference is controlled with its factor $\min(1,|k|)$. Dominated convergence proves the claim.
+
+\emph{(c) The selected solutions.} By a diagonal extraction on bounded frequency intervals we can arrange $R_n(k)\to0$ for $\mathfrak m$-almost all $k$. For example, require the $j$-th extracted integral on $|k|\le j$ to be less than $2^{-j}$. The selected solutions vanish at $k=0$. For $k\ne0$ exclude the null sets in the source estimates for the countably many data and the exceptional frequencies of the limit, using $|k|$ in Lemma \ref{ev:cont}(i). The latter set is finite and contains no integer. At every remaining $k$ with $R_n(k)\to0$, the extended sources converge uniformly in $s$ in $C^1(E)$ since $\min(1,|k|)>0$. They are strongly measurable and uniformly bounded for this $k$. Indeed, the input paths are continuous, and the product integrals and series converge in the continuous path space for almost every output by Remark \ref{nl:param} and the majorants in (b).
+
+Let $f_n=\mathcal K^n(z_n)^\wedge(\cdot,k)$ and $f=\mathcal K(z)^\wedge(\cdot,k)$. Lemma \ref{ev:cont}(ii) with $m=1$, using conjugation for $k<0$, gives uniform convergence in $C^1(E)$ on $[\max(s_0^n,s_0),0]$ and a time Lipschitz bound $C_k$ on each original interval. On the interval between the two left ends the additional error for the constant extensions is therefore at most $C_k|s_0^n-s_0|$, and to its left both are constant. Thus $\sup_{[-Q^2,0]}|f_n-f|_{C^1(E)}\to0$. On $|k|\le K$ Lemma \ref{st:lin} gives
+\[
+\sup_s|f_n|_{C^1(E)}\le C(L,K)\sup_s\bigl(|N^{\prime,n}|_{C^1(E)}+\min(1,|k|)|N^{0,n}|\bigr)\le C(L,K)\bigl(\mathsf M(k)+R_n(k)\bigr),
+\]
+where $\mathsf M=\sup_s(|N'|_{C^1(E)}+\min(1,|k|)|N^0|)$ belongs to $L^1(\{|k|\le K\},\mathfrak m)$ by Lemma \ref{st:src}. The constants here may depend on the fixed scales since the positive time weights are bounded above and away from zero there. For the difference the bound is $C(L,K)(2\mathsf M+R_n)$. Subtract $C(L,K)R_n$ from $\sup_s|f_n-f|_{C^1(E)}$ and take the positive part. Dominated convergence applies to this part and (b) bounds the subtracted integral. Thus
+$\int_{|k|\le K}\sup_s|f_n-f|_{C^1(E)}\,d\mathfrak m\to0$. The part $|k|\ge K$ of $|\mathcal K^n(z_n)-\mathcal K(z)|'$ is at most $C(L)e^{-\rho_0K/2}$, because $\mathcal K^n(z_n)\in\mathfrak B_n$, $\mathcal K(z)\in\mathfrak B$ and $\rho\ge\frac12\rho_0$.
+This proves $|\mathcal K^n(z_n)-\mathcal K(z)|'\to0$ for the extracted subsequence, hence for the original sequence by the subsequence criterion. Lemma \ref{st:abstract} gives $|z^n-z|'\to0$ for the fixed points.
+
+\emph{Step 4. Late times and the joining values.} The extended graphs converge in the primed norm by Steps 2 and 3. They therefore converge uniformly in $(s,x,y)$, and the limit is uniformly continuous in $s$ with values in the uniform norm in $(x,y)$ by dominated convergence of its Fourier integral. Since $s^n(t)\to s(t)$ uniformly, we obtain uniform convergence of $Z^n(t,x,y)$ to $Z(t,x,y)$ on $\max(t_0^n,t_0)\le t\le T$ for all $x\in\mathbb R$, $y\in E$. Replacing $\lambda^n(t)X$ by $\lambda(t)X$ in the limiting graph costs $o(1)$ for $|X|\le K$ by admissibility and the positive lower bound on $\lambda$. The indicator estimate in Lemma \ref{st:vel}(ii) then gives uniform convergence of $W^n$ to $W$ there for every fixed $K$.
+
+At the respective joining times the extended graph values are exactly their values at $s=-Q^2$. Moreover $\lambda^n(t_0^n)=Q^{A_1}=\lambda(t_0)$, so the horizontal arguments coincide for \emph{every} $X$. The same indicator estimate gives
+\[
+ d_n:=\|W^n(t_0^n)-W(t_0)\|_{L^\infty(\mathbb R^2)}\longrightarrow0 .
+\]
+On $[t_0^n,T]$ and $|X|\le K$, \eqref{st:Wlate} gives $|\partial_tW^n|\le C_K$ uniformly in $n$. Indeed, on the support of the gradient the drift is bounded there, the exterior velocities satisfy Lemma \ref{st:ext}, and Lemma \ref{st:vel}(i) bounds $K_dW^n$. Off that support the derivative vanishes. The bound also holds for $W$ on $[t_0,T]$.
+
+\emph{Step 5. Early times and the moving interval.}
+Set $\tau_n=\min(t_0,t_0^n)$ and use the maximum norm on the plane and its induced operator norms. Write
+\[
+ P(z)=1+X^2+Y^2,\qquad
+ v(t,z)=(2\chi X+b_*Y,0)+\nu K_d W+V_{\rm ext},\qquad z=(X,Y),
+\]
+and define $v^n$ analogously. At the fixed scales let $B\ge1$ in this step be a common bound for the values and first spatial derivatives of $W,V_{\rm ext}$ and for $|\nu|,|\chi|,|b_*|$, including the corresponding quantities for every $n$, each on its own early interval. Such a bound follows from (H1), Lemmas \ref{st:t}, \ref{st:ext}, \ref{st:slow} and \ref{st:early}. Put
+\[
+ m_d=\int_{\mathbb R^2}\|J\nabla G_d(y)\|\,dy,\qquad
+ U_*=B^2m_d+4B .
+\]
+Here $m_d$ is finite by compact support and $\alpha<1$. Both velocities are spatially Lipschitz, by passing the spatial derivative in the convolution onto the scalar, and bounded by $U_*(1+\|z\|)$. Their characteristics thus exist throughout the respective intervals. By \eqref{st:Wearly} and $1+\|z\|\le2P(z)$, the early time derivatives satisfy
+\[
+ |\partial_tW(t,z)|\le2BU_*P(z),\qquad
+ |\partial_tW^n(t,z)|\le2BU_*P(z).
+\]
+At $\tau_n$ only the solution with the later join has to be compared with its own joining value. Thus Step 4 gives, with $e_n(t)=\sup_z |W(t,z)-W^n(t,z)|/P(z)$ on $[0,\tau_n]$,
+\[
+ e_n(\tau_n)\le a_n:=d_n+2BU_*|t_0^n-t_0|.
+\]
+
+Let $\epsilon_n\ge0$ bound the differences of $\nu,\chi,b_*$ and the quotient $\|V_{\rm ext}^n-V_{\rm ext}\|/P$ uniformly on the common early interval. We can take $\epsilon_n\to0$. Indeed Step 1 gives convergence of the rates. For the exterior fields use \eqref{st:Psisharp} with fixed truncations and convergence of all spatial derivatives in (H3), and the $L^1$ convergence in (H4) with the kernel gradient bounded away from its singularity on the cutoff band. This gives uniform convergence on every fixed spatial ball, while the quotient outside the ball of radius $R$ is at most $2B/(1+R^2)$.
+
+For $\|y\|\le d$ one has $P(z-y)\le(2+4d^2)P(z)$. Since $J\nabla G_d$ vanishes for $\|y\|>d$, this yields
+\[
+ \frac{\|v-v^n\|(t,z)}{P(z)}
+ \le Bm_d(2+4d^2)e_n(t)+\epsilon_n(m_dB+4).
+\]
+Indeed the convolution of the scalar difference uses the translation bound, the difference of the two factors $\nu$ costs at most $\epsilon_nm_dB$, and the drift and exterior differences cost at most $3\epsilon_n$ and $\epsilon_n$ after division by $P$.
+
+Along any characteristic $z(t)$ of $v^n$ the derivative of $W-W^n$ is $D_zW(v^n-v)$. Moreover $|\frac d{dt}P(z(t))|\le4\|z(t)\|U_*(1+\|z(t)\|)\le8U_*P(z(t))$. Consequently
+\[
+ \begin{gathered}
+ \left|\frac d{dt}\frac{(W-W^n)(t,z(t))}{P(z(t))}\right|
+ \le R_*e_n(t)+\epsilon_n F_*,\\
+ R_*=B^2m_d(2+4d^2)+8U_*,\qquad F_*=B(m_dB+4).
+ \end{gathered}
+\]
+For the backward Gronwall estimate let $D_n=\sup_{0\le t\le\tau_n}e^{-2R_*(\tau_n-t)}e_n(t)$, finite by boundedness. Insert $e_n(t)\le D_ne^{2R_*(\tau_n-t)}$ on the right and integrate from $t$ to $\tau_n$ along the characteristic through any given point. The first term integrates to $\frac12D_n(e^{2R_*(\tau_n-t)}-1)$. Taking the weighted supremum gives
+\[
+ D_n\le\tfrac12 D_n+a_n+\tau_n\epsilon_nF_*,
+ \qquad \sup_{0\le t\le\tau_n}e_n(t)
+ \le 2(a_n+t_0\epsilon_n F_*)e^{2R_*t_0}\longrightarrow0 .
+\]
+This proves uniform convergence on each fixed spatial ball throughout the common early interval. For $|X|\le K$ we may restrict to $|Y|\le1.15$ since both functions vanish outside this band. The early time derivative bound there is at most $2BU_*(1+K^2+1.15^2)$. Enlarge $C_K$ in Step 4 to include this bound.
+
+Finally for $t$ between $t_0^n$ and $t_0$, in either order, compare each function with its own joining value. The early and late bounds give, for $|X|\le K$,
+\[
+ |W^n(t,X,Y)-W(t,X,Y)|\le d_n+C_K\bigl(|t-t_0^n|+|t-t_0|\bigr)
+ = d_n+C_K|t_0^n-t_0| .
+\]
+Together with the two common intervals this proves locally uniform convergence on $[0,T]\times\mathbb R^2$ and completes the proof of Proposition \ref{st:S}. \hfill$\square$
+
+\subsection{The first strip}\label{st:s:first}
+Now $L=L_1$, $\mu=L^{-40}$, and $\lambda_f,h,r_0$ are as before. Let
+\[
+T=L^{40}=\mu^{-1},\qquad N=\lceil L^{200/\alpha}\rceil,\qquad\delta_1=\lambda_f/N,\qquad a_1=\delta_1^\alpha,\qquad r(t)=r_0e^{h(t-T)} .
+\]
+Since $hT=\lambda_f$, we have $cr_0\le r\le r_0$ on $[0,T]$. On $\mathbb T^2=(\mathbb R/2\pi\mathbb Z)^2$ let $\mathcal U=J\nabla(-\Delta)^{-1+\alpha/2}$, where the constant functions are mapped to zero.
+
+\begin{proposition}\label{st:S1}
+Let $c_1\in(0,1]$, $\gamma\in(0,\frac1{16}]$, and let $L_1$ be large depending on $c_1,\gamma$. There is a map assigning to each $\vartheta\in C([0,T];L^1(\mathbb T^2))$ which is even in $z$, bounded by $e^{-c_1L_1}$ in absolute value and zero for $2\gamma\delta_1<|z_2|\le\pi$, a function $W_1:[0,T]\times\mathbb T^2\to[0,1]$ with the following properties. The spatial conditions on $\vartheta(t)$ hold almost everywhere for each $t$.
+\begin{itemize}
+\item[(i)] $W_1$ is of class $C^1$, $W_1(t,\cdot)$ is smooth and even, $W_1=1$ for $|z_2|\le\frac34\delta_1$, $W_1=0$ for $\frac54\delta_1\le|z_2|\le\pi$, and
+\begin{equation}\label{st:W1eq}
+\partial_tW_1+(a_1\,\mathcal UW_1+\mathcal U\vartheta)\cdot\nabla W_1=0\qquad\text{on }[0,T]\times\mathbb T^2 .
+\end{equation}
+\item[(ii)] $\int_0^T\sup_{|z_2|\le\delta_1/2}|(a_1\,\mathcal UW_1)_2|\,dt\le\gamma\delta_1/8$.
+\item[(iii)] $|D^iW_1(0,\cdot)|\le C_{i,L_1}$ for every $i$, where $C_{i,L_1}$ depends on $i$, $L_1$, $\alpha$ and $\phi$ only.
+\item[(iv)] $A(t)=a_1D(\mathcal UW_1)(t,0)$ is trace free, and with $c,C>0$ depending on $\alpha,\phi$ only
+\[
+c\le A_{12}\le C,\qquad|A_{11}|\le Cr(t),\qquad cr(t)\le A_{21}\le Cr(t),\qquad|\partial_tA|\le CL_1^{-78}\qquad(0\le t\le T).
+\]
+\item[(v)] The map $\vartheta\mapsto(W_1(0,\cdot),A)\in C^\infty(\mathbb T^2)\times C([0,T])$ is continuous with respect to the convergence of $\vartheta$ in $C([0,T];L^1(\mathbb T^2))$.
+\end{itemize}
+\end{proposition}
+The rest of this section contains the proof. It is a simpler version of the proof of Proposition \ref{st:S}. There is no slow part, no time dependence of $\lambda$ and $B=0$, but we have to take into account the periodicity.
+
+\emph{Step 1: rescaling.} Let $\mathsf L=2\pi/\delta_1$ and $W(t,X,Y)=W_1(t,\delta_1X,\delta_1Y)$. We take the mean-zero Green function
+\[
+G_{\mathbb T^2}(z)=(2\pi)^{-2}\sum_{0\ne n\in\mathbb Z^2}|n|^{-2+\alpha}e^{in\cdot z}
+\]
+in the sense of distributions. The heat-kernel argument in the proof of Lemma \ref{ou:ker}(a), subtracting the mean of the potential, shows that $G_{\mathbb T^2}$ is real analytic off $0$ and $G_{\mathbb T^2}-G$ is real analytic near $0$. This argument uses only the kernel, independently of any strip hypothesis. Let
+$G^{\rm per}(X,Y)=\delta_1^\alpha G_{\mathbb T^2}(\delta_1X,\delta_1Y)$, a function with the periods $\mathsf L$. Then $\mathcal UW_1(\delta_1\,\cdot)=\delta_1^{1-\alpha}J\nabla(G^{\rm per}*W)$, where the convolution is taken over a period cell. So \eqref{st:W1eq} is equivalent to
+\begin{equation}\label{st:Wper}
+\begin{gathered}
+\partial_tW+(K^{\rm per}W+J\nabla\Psi_1)\cdot\nabla W=0,\\
+K^{\rm per}W=J\nabla(G^{\rm per}*W),\qquad\Psi_1=\delta_1^{-\alpha}G^{\rm per}*[\vartheta(t,\delta_1\,\cdot)] .
+\end{gathered}
+\end{equation}
+Let $d=\mathsf L/8$ and $\mathsf E=G^{\rm per}-G_d$, where the function $G_d$, which vanishes for $|r|\ge d$, is restricted to $|r|\le\frac12\mathsf L$ and then extended periodically in $r$. By homogeneity $\mathsf E(r,v)=\mathsf L^{-\alpha}\mathsf E_1(r/\mathsf L,v/\mathsf L)$ with a fixed function $\mathsf E_1$. For the second argument in a fixed complex neighbourhood of zero, the vertical cut-off is identically one on the real slice and is continued as one. Near $(0,0)$ the two singularities cancel. Elsewhere on the horizontal period the kernels are analytic in the second variable, and the horizontal cut-off is smooth. Compactness gives a common complex neighbourhood for these continuations and all fixed horizontal derivatives. Thus $\mathsf E$ is smooth for real $|v|\le4$, $\mathsf L$-periodic in $r$, even in $r$ and in $v$, and Cauchy's estimate gives
+\begin{equation}\label{st:Eper}
+|\partial_r^i\partial_v^q\mathsf E(r,v)|\le C_iC^q\,q!\,\mathsf L^{-\alpha-i-q},\qquad\mathsf L^{-\alpha}\le CL^{-200},\quad\mathsf L^{-1-\alpha}\le CL^{-400}.
+\end{equation}
+
+\emph{Step 2: the level set equation.} Let $x=\lambda_f X$. Since $\lambda_f\mathsf L=2\pi N$, we use the lattice $N^{-1}\mathbb Z$ with counting measure $\mathfrak m_N$ and Fourier coefficients
+\[
+\hat f(k,y)=\frac1{2\pi N}\int_0^{2\pi N}e^{-ikx}f(x,y)\,dx .
+\]
+Each frequency, including zero, has mass one. The convolution, multilinear and kernel comparison estimates of Section \ref{sec:nl} used below carry over to this lattice under the same summability assumptions. Indeed Lemma \ref{nl:push} simply groups absolutely summable terms by their sum and \eqref{nl:weight} applies term by term. The constants are independent of the mesh. We use Lemma \ref{nl:res} and Proposition \ref{nl:N6} only on $\mathbb Z$, extending the wave coefficients by zero to the other lattice points. The integer sublattice is closed under addition. The hypotheses on the resolvent there give no estimates at general fractional frequencies.
+
+The restriction is essential. By Lemmas \ref{fr:rate}(iii) and \ref{fr:lambda}, $\sigma(\lambda_f k,0)^2$ equals $h^2$ at $k=1$ and has derivative between $-C$ and $-c$ in a fixed left neighbourhood of $1$ for large $L$. Indeed $\sigma^2=\kappa^2\tau^2$ and $\tau^2$ is small there. Thus there is $k_*<1$ with $1-k_*\asymp\mu^2$ and $\sigma(\lambda_f k_*,0)=2h$. The nearest lattice point $k$ differs from $k_*$ by at most $1/N\ll\mu^2$, giving $|2h-\sigma(\lambda_f k,0)|\le C/(N\mu)$. Applied to the growing graph, the inverse of $2h-\mathcal L_k$ with the same symbol as in Section \ref{nl:s:wave} at that frequency, if it exists, has norm at least $cN\mu\gg\mu^{-2}$. The remainder will instead use a finite-interval evolution at every nonzero lattice frequency.
+
+For admissible $Z$ with period $2\pi N$ in $x$ define $W$ by \eqref{st:W} for $|Y|\le\frac12\mathsf L$ and extend periodically. In the convolution at $Y=y+Z$, integration in the vertical source variable starts at $-\mathsf L/2$ and ends at $y'+Z(x-\lambda_fr,y')$ for the indicator in \eqref{st:W}. The primitive evaluated at the common lower endpoint cancels by $\int_Ep=0$. Thus $(G^{\rm per}*W)(X,y+Z)=\mathcal D_d(Z)+\mathcal E(Z)$, where, with $V=y-y'+Z(x,y)-Z(x-\lambda_fr,y')$,
+\[
+\mathcal E(Z)(x,y)=-\int_{|r|\le\mathsf L/2}dr\int_Ep(y')\int_0^{V}\mathsf E(r,v)\,dv\,dy',
+\]
+and $W$ solves \eqref{st:Wper} if
+\begin{equation}\label{st:levper}
+\partial_tZ=\lambda_f\partial_x\bigl\{\mathcal D_d(Z)+\mathcal E(Z)+\Psi_1(t,x/\lambda_f,y+Z)\bigr\} .
+\end{equation}
+We expand $\mathsf E$ at $v=0$. As $\mathsf E$ is even in $v$ and $\int_Ep=0$, we have $\mathcal E(Z)=\mathcal E^0Z+\mathcal E^1(Z)$ up to a constant, with
+\begin{gather*}
+(\mathcal E^0Z)^\wedge(k)=e_\kappa\langle p,\hat Z(k)\rangle,\qquad e_\kappa=\int_{|r|\le\mathsf L/2}\mathsf E(r,0)e^{-i\kappa r}dr,\\
+\mathcal E^1(Z)=-\sum_{q\ge1}\int_{|r|\le\mathsf L/2}dr\int_Ep(y')\,\partial_v^{2q}\mathsf E(r,0)\frac{V^{2q+1}}{(2q+1)!}dy'.
+\end{gather*}
+Here $\kappa=\lambda_fk\in\frac{2\pi}{\mathsf L}\mathbb Z$, so that $e^{-i\kappa r}$ is periodic. We integrate by parts and use \eqref{st:Eper}, and obtain $|\kappa|^i|e_\kappa|\le C_i\mathsf L^{1-\alpha-i}$.
+
+To estimate $\mathcal E^1$ let $Z_1,Z_2$ be admissible, $\zeta=Z_1-Z_2$ and $V_i=y-y'+Z_i(x,y)-Z_i(x-\lambda_fr,y')$. Put
+\[
+b=3\cdot1_{\{0\}}+2\sigma_1(Z_1)+2\sigma_1(Z_2),\qquad g=b\star b\star\sum_{q\ge0}(C\mathsf L^{-1})^{2q}\,b^{\star2q}.
+\]
+A translation in $x$ multiplies the transforms by numbers of modulus one. So, for fixed $r,y,y'$, the transforms of $V_1$, $V_2$ and of $\partial_yV_1$, $\partial_yV_2$ are at most $b$, and the transform of $V_1-V_2$ is at most $|\hat\zeta(k,y)|+|\hat\zeta(k,y')|$. We use
+$V_1^{2q+1}-V_2^{2q+1}=(V_1-V_2)\sum_{i=0}^{2q}V_1^iV_2^{2q-i}$, the derivative of this identity with respect to $y$, the bound $|\partial_v^{2q}\mathsf E(r,0)|\le C^{2q}(2q)!\,\mathsf L^{-\alpha-2q}$ and $\int_E|p(y')||\hat\zeta(k,y')|dy'\le\sqrt2\,\tau(\zeta)(k)$. The integration over $|r|\le\frac12\mathsf L$ gives
+a factor $\mathsf L$. A derivative of the polynomial in $V_1,V_2$ replaces one of its factors by a factor bounded by the same $b$ in Fourier space. The resulting polynomial factors in $q$ are absorbed by increasing $C$ in $g$ and the outer constant. Absolute summability follows since $\int b\,d\mathfrak m_N$ is bounded and $C/\mathsf L$ is small. Since $q\ge1$ in $\mathcal E^1$, we get
+\begin{equation}\label{st:E1}
+\begin{aligned}
+\tau\bigl(\mathcal E^1(Z_1)-\mathcal E^1(Z_2)\bigr)&\le C\mathsf L^{-1-\alpha}g\star\tau(\zeta),\\
+\sigma_i\bigl(\mathcal E^1(Z_1)-\mathcal E^1(Z_2)\bigr)&\le C\mathsf L^{-1-\alpha}g\star\sigma_i(\zeta)\quad(i=0,1).
+\end{aligned}
+\end{equation}
+Let now $Z_1,Z_2$ depend on a time $s$, and let $\rho(s)\ge0$. As $e^{\rho(s)|\cdot|}$ is submultiplicative for each $s$, the function $\sup_se^{\rho(s)|k|}g(s,k)$ is bounded by the expression for $g$ with $\sup_se^{\rho(s)|\cdot|}b(s,\cdot)$ in place of $b$. Under the hypothesis below the weighted $\ell^1$ norm of this majorant for $b$ with weight $1+|k|$ is at most $5$, so the geometric sum converges. Therefore
+\begin{equation}\label{st:E1g}
+\begin{gathered}
+\int(1+|k|)\sup_se^{\rho(s)|k|}g\,d\mathfrak m_N\le C\\
+\text{if}\qquad \int(1+|k|)\sup_se^{\rho(s)|k|}\bigl(\sigma_1(Z_1)+\sigma_1(Z_2)\bigr)d\mathfrak m_N\le1 .
+\end{gathered}
+\end{equation}
+Only the radius which $Z_1$ and $Z_2$ have at the time $s$ enters here. This matters, since the radius of the remainder below decreases with time.
+
+\emph{Step 3: the exterior function.} Take $L$ large enough that $\mathsf L\ge16$ and $0<\delta=\delta_1=2\pi/\mathsf L\le1$. We write $\Psi_1=\sum_\kappa e^{i\kappa X}\hat\Psi_1(t,\kappa,Y)$, $\kappa\in\frac{2\pi}{\mathsf L}\mathbb Z$, taking the horizontal average with factor $\mathsf L^{-1}$. Denote the unnormalized horizontal integral of the periodic kernel by $H_\kappa(v)$. For $\kappa\ne0$,
+\[
+H_\kappa(v)=\int_{|r|\le\mathsf L/2}e^{-i\kappa r}G^{\rm per}(r,v)\,dr
+=\frac1{\mathsf L}\sum_{p\in\mathbb Z}
+\frac{e^{2\pi ipv/\mathsf L}}{(\kappa^2+(2\pi p/\mathsf L)^2)^{1-\alpha/2}}
+=\sum_{n\in\mathbb Z}G_\kappa(v+\mathsf L n).
+\]
+For real $v$ $H_\kappa(v)$ depends
+continuously on $v$ by dominated convergence, with majorant
+ $C_{\mathsf L}(1+|r|^{-\alpha})$
+almost everywhere on the central horizontal interval. This bound follows from the
+local form of the Green function and periodicity, and is integrable
+because $\alpha<1$.
+For fixed $\kappa\ne0$ the heat integral makes $G_\kappa$ continuous and gives $G_\kappa(v)\le C_{\alpha,\kappa}/(1+v^2)$. Indeed, in the heat representation one uses $v^2e^{-v^2/(4t)}\le4t$ for the tail. Thus the periodization converges locally uniformly on the real axis. Its vertical Fourier coefficients agree with those of the continuous slice $H_\kappa$, so equality holds everywhere. The sum of translates provides its holomorphic continuation away from the singularities on the regions used below.
+Let $v=Y-Y'$, where $|Y'|\le2\gamma$ and $Y$ belongs to the set considered in Lemma \ref{st:ext}(c). The term with $n=0$ is estimated as in the proof of this lemma. If $n\ne0$, then $\operatorname{Re}((v+\mathsf L n)^2)\ge(\mathsf Ln/2)^2$, and the corresponding term is at
+most $C|\kappa|^{-(1-\alpha)}e^{-|\kappa|\mathsf L|n|/4}$, where $|\kappa|\mathsf L\ge2\pi$.
+
+Taking the vertical Fourier coefficients of $H_0$
+therefore identifies it everywhere with the absolutely convergent
+series below, using the mean-zero convention on the torus.
+\[
+\begin{aligned}
+H_0(v)
+ &=\frac1{\mathsf L}\sum_{p\in\mathbb Z\setminus\{0\}}
+        |\delta p|^{-(2-\alpha)}e^{i\delta pv}\\
+ &=\frac{\delta}{2\pi\Gamma(2-\alpha)}
+    \int_0^\infty u^{1-\alpha}
+    \sum_{\pm}\frac{1}{\exp(\delta(u\pm iv))-1}\,du .
+\end{aligned}
+\]
+Indeed, for $u>0$ expand each fraction in powers of
+$\exp(-\delta(u\pm iv))$. The sum of the integrals of the absolute
+values, before the prefactor, is
+$2\Gamma(2-\alpha)\sum_{p\ge1}(\delta p)^{-(2-\alpha)}<\infty$.
+Thus termwise integration gives the first line. In particular, only
+the joint frequency $(0,0)$ has been removed.
+
+The estimates in the proof of Lemma~\ref{st:ext}(c) give
+$\operatorname{Re}(v^2)>1/16$ and $|v|<3$ even on the closed
+$1/20$-neighbourhood of the indicated $Y$-sets, for $v=Y-Y'$ and
+$|Y'|\le2\gamma$. Take $L$ large enough that $\delta\le1$. For
+$w=\delta(u\pm iv)=x+iy$ we have $|y|\le\pi$ and
+\[
+\frac{|e^w-1|^2}{e^x}=2(\cosh x-\cos y)
+  \ge x^2+\frac{y^2}{4}
+  \ge \frac{\delta^2}{80}(1+u^2).
+\]
+The first inequality uses $|\sin(y/2)|\ge |y|/\pi$.
+For the last, use $1\le16(\operatorname{Re}v)^2$ and
+$u^2\le2(u\mp\operatorname{Im}v)^2+2(\operatorname{Im}v)^2$.
+It follows that $\delta/|e^w-1|\le 10e^2e^{-\delta u/2}$,
+while the modulus of the $v$-derivative of $\delta/(e^w-1)$ is at
+most $80/(1+u^2)$. After multiplication by $u^{1-\alpha}$ both
+majorants are integrable for fixed $\delta>0$, since $0<\alpha<1$.
+The second is independent of $\delta$. This proves
+holomorphy and a uniform bound for $H_0'$.
+
+Let $\mathcal C=[-\mathsf L/2,\mathsf L/2]^2$. The normalization
+of the source coefficient is
+\[
+\hat\Psi_1(t,\kappa,Y)=\frac{\delta^{-\alpha}}{\mathsf L}
+ \int_{\mathcal C} e^{-i\kappa X'}H_\kappa(Y-Y')
+        \vartheta(t,\delta X',\delta Y')\,dX'\,dY' .
+\]
+For real $Y$ in the bands this follows by Fubini and translating the
+horizontal integral over one period, since the source is separated
+from $Y$. The formula then gives the holomorphic extension. For
+$\kappa\ne0$ the bounds above hold on the same $1/20$-neighbourhood.
+The translates with $n\ne0$ are summable there since
+$e^{-|\kappa|\mathsf L|n|/4}\le e^{-|\kappa|/8}e^{-|n|/8}$.
+The rescaled source has $L^1(\mathcal C)$ norm at most
+$4\gamma\mathsf L e^{-c_1L}$. Applying Cauchy's estimate to
+$H_\kappa$ for $\kappa\ne0$ and to $H_0'$ for $\kappa=0$ gives
+\[
+\begin{aligned}
+|\partial_Y^i\hat\Psi_1(t,\kappa,Y)|
+ &\le C_i\delta^{-\alpha}|\kappa|^{\alpha-1}e^{-|\kappa|/8}e^{-c_1L}
+ &&(\kappa\ne0,\ i\ge0),\\
+|\partial_Y^i\hat\Psi_1(t,0,Y)|
+ &\le C_i\delta^{-\alpha}e^{-c_1L}&&(i\ge1).
+\end{aligned}
+\]
+For real $1/2\le |Y|\le3/2$ the convolution is continuous in $X$ by separation from the support. For fixed $L$ the bounds above imply absolute uniform convergence of the horizontal series and its spatial derivatives of every fixed order on these bands, with the undifferentiated average included separately. Uniqueness of Fourier coefficients therefore gives the convolution pointwise. Writing $k=m/N$ and $\kappa=\lambda_f k$ gives $e^{i\kappa X}=e^{ikx}$. The two components of $J\nabla\Psi_1$ have horizontal coefficients $-\partial_Y\hat\Psi_1$ and $i\kappa\hat\Psi_1$. Thus the horizontal average of the potential can produce a horizontal velocity. Its contribution to the graph equation is $+\lambda_f Z_x\,\partial_Y\hat\Psi_1(t,0,y+Z)$.
+
+Let $\psi_1(k)$ be the supremum of
+$|\partial_Y\hat\Psi_1(t,\lambda_fk,Y)|$ over time and
+$Y\in D_+\cup D_-$. For $k\ne0$ add the corresponding supremum
+of $|\hat\Psi_1(t,\lambda_fk,Y)|$. Then
+\begin{equation}\label{st:psiper}
+\int(1+|k|)^2 e^{\rho_0|k|}\psi_1(k)\,d\mathfrak m_N(k)
+  \le e^{-c_1L/2}.
+\end{equation}
+Indeed, choose $0<c\le\min(1,\lambda_f)$ independent of $L$.
+For $k=m/N\ne0$ put $a=|\lambda_fk|\ge c|m|/N$. Then
+$a^{\alpha-1}\le N/c$, $\rho_0|k|=a/16$, and
+\[
+ (1+|k|)^2e^{a/16-a/8}
+ \le C_c e^{-a/32}\le C_c N^2/m^2 .
+\]
+Each $m$ has mass one. Summing and adding the derivative term at
+$m=0$ therefore costs at most $C_c N^3\delta^{-\alpha}e^{-c_1L}$.
+The polynomial growth of $N$ and $\delta^{-1}$ gives
+\eqref{st:psiper} for large $L$.
+
+For differences of data the $L^1(\mathcal C)$ norm of the rescaled
+difference at time $t$ is exactly
+$\delta^{-2}\|\vartheta(t)-\vartheta'(t)\|_{L^1(\mathbb T^2)}$
+with area measure. The same estimates thus bound the weighted norm
+of the coefficient differences by
+$C_L\sup_t\|\vartheta(t)-\vartheta'(t)\|_{L^1(\mathbb T^2)}$.
+Applying them at two times gives continuity in time. The
+undifferentiated horizontal average is also bounded and continuous
+in time at fixed $L$, by the integrable majorant for $H_0$ above.
+
+\emph{Step 4: the remainder.} Let $s=t-T\in[-T,0]$ and $Z^w=\sum_{n\ge1}r^nZ_n=rZ_1+\zeta_2$ with the integer modes of Proposition \ref{nl:N6}. Thus $\partial_sZ^w=\lambda_f\partial_x\mathcal D(Z^w)$ with $\mathcal D=\mathcal D_\infty$. We write $P_{\ne0}$ for deletion of the horizontal output coefficient at zero. Then $Z=Z^w+z$ solves \eqref{st:levper} if
+$\partial_sz=\lambda_f\partial_x\{\mathcal D'(0)z+N_1(z)\}$, where
+\begin{align*}
+N_1(z)=P_{\ne0}\Big[&
+\bigl(\mathcal D_d'(0)-\mathcal D'(0)\bigr)(Z^w+z)+\mathcal Q_d(Z^w+z)-\mathcal Q(Z^w)\\
+&+\mathcal E^0(Z^w+z)+\mathcal E^1(Z^w+z)-\mathcal E^1(0)
++\Psi_1\bigl(t,\tfrac x{\lambda_f},y+Z^w+z\bigr)\Big].
+\end{align*}
+All linear symbols involving $\gamma(\lambda_fk)$ are evaluated only at $k\ne0$. In particular no value of $\gamma(0)$ occurs. For the exterior term we first compose using
+\[
+\Psi_1(t,X,y+Z)=\Psi_1(t,X,y)+Z\int_0^1\partial_Y\Psi_1(t,X,y+\theta Z)\,d\theta .
+\]
+Only then do we apply $P_{\ne0}$. In the first summand the horizontal zero mode disappears. In the integral the input $\partial_Y\hat\Psi_1(t,0,\cdot)$ can contribute at every output frequency carried by $Z$, even to first order. This accounts for the two different conventions in the definition of $\psi_1$.
+
+For $k>0$ the linear equation is $X_s=\mathcal A_{\lambda_fk,0}X+F$, $F=i\lambda_fk\,\iota\hat N_1$. Let $S_0(t)=e^{t\mathcal A_{\lambda_fk,0}}$. We select the solution
+\begin{align*}
+X(s)&=\int_{-T}^sS_0(s-u)(1-P_+)F(u)\,du-\int_s^0S_0(s-u)P_+F(u)\,du&&\text{if }\sigma(\lambda_fk,0)>h,\\
+X(s)&=\int_{-T}^sS_0(s-u)F(u)\,du&&\text{for the other $k>0$},
+\end{align*}
+and for $k<0$ the complex conjugate. The split is strict. In particular $k=1$ has $\sigma(\lambda_f,0)=h$ and uses the second rule. At $k=0$ put
+\[
+F(s,0)=X(s,0)=0,\qquad \hat f(s,0)=\hat z(s,0)=0,\qquad a(0)=a^0(0)=a^1(0)=0 .
+\]
+Here $\hat f$ is the graph function of $X$ at each frequency. The zero coefficient of $Z^w$ also vanishes. Hence the equation at zero reduces to $0=0$ because its right hand side is a horizontal derivative. We use the space of real $z$ with $z(s,-x,-y)=-z(s,x,y)$, $\hat z(s,0)=0$, continuous coefficients in $C^1(E)$ and finite norm
+\[
+\begin{gathered}
+\|z\|=\int(1+|k|)(\varpi z^v+z^0+z^1)\,d\mathfrak m_N,\\
+\mathsf w=r_0,\quad \Lambda_i=\mu^{-3-2i},\quad \mathsf w_2=r_0^2,\quad
+\rho(s)=\rho_0\bigl(1-\tfrac{s+T}{2T}\bigr).
+\end{gathered}
+\]
+For each $k$ its weighted coefficient norm is equivalent to the $C([-T,0];C^1(E))$ norm, so their $\ell^1$ sum is complete. The symmetry conditions are closed.
+
+\emph{Linear step.} If the inequalities of Lemma \ref{st:lin} for $a,a^0,a^1$ hold on $[-T,0]$ with these weights, then the resulting function $f$ satisfies
+\begin{equation}\label{st:lin1}
+f^v\le C\mathfrak c(k)r_0\,a,\qquad f^0\le\mu f^v+CTr_0\,a^0,\qquad f^1\le L^2\mu\,(f^v+f^0)+CTr_0\,a^1 .
+\end{equation}
+For $0<k\le\frac72$ apply Lemma \ref{ev:frozen}(i) with $c_0=1$, $B_0=0$ and $F$ extended by zero to $[-L/h,-T)$. The frozen estimate uses only $0\le B_0\le Q^{-1/2}$. On $[-T,0]$ we have $r\asymp r_0$ and $\|F\|_*\le Cr_0^2a$ by \eqref{ev:star}. The selection agrees with the restriction of the frozen formula. Equivalently, in this estimate alone one may take the duration factor $c_0=\lambda_f/L$,
+so $S=c_0L/h=T$. Indeed restricting a forward integral with zero past
+source and a backward integral with unchanged upper endpoint gives exactly
+the same formula. The bound on the short interval is thus uniform without
+any lower bound on the new factor $c_0$. For $k>\frac72$ the semigroup is bounded by Lemma \ref{fr:small}(IV) with $\delta=\min(1,\kappa_0/2)$, since $\lambda_f\ge\frac34\kappa_0$. The loss of one horizontal derivative is covered by
+\[
+\int_{-T}^s\lambda_f|k|e^{-(\rho(u)-\rho(s))|k|}\,du\le 2T\lambda_f/\rho_0 .
+\]
+The value $X(-T)$ vanishes except in the split case, where it belongs to the growing eigenspace. Thus $|\hat f(-T,k)|_{C^m}\le C_m\|X(-T)\|$ by Lemma \ref{fr:smooth}(iii). The proof of Lemma \ref{ev:graph}(i) uses no derivative or strict monotonicity of the coefficients, so its estimates apply on $[-T,0]$ with $\lambda=\lambda_f$, $B=0$. The sources are continuous in $C^1(E)$ for each nonzero mode by the majorants below. Using \eqref{ev:g0} and \eqref{ev:g1} with $m=1$ gives the other two estimates, since $\kappa^\alpha\le 1+\kappa$ for $\kappa>0$, $CT\mu^3\le\frac12\mu$ and $CT\mu^2\le\frac12L^2\mu$ for large $L$. As $T\le S$ with $c_0=1$, \eqref{st:linn} follows with $\mathfrak m_N$ in place of $\mathfrak m$ and without $a_I$.
+
+\emph{Source.} The function $Z^w$ has integer frequencies, and $\int(1+|k|)^2e^{\rho_0|k|}\sup_s|\hat Z^w(s,k)|_{C^2}\,d\mathfrak m_N\le Cr_0$, as in Lemma \ref{st:wave}(ii). If $\|z\|\le L^{-250}$, then $\int(1+|k|)\sup_se^{\rho(s)|k|}\sigma_1(z)\,d\mathfrak m_N\le2r_0\Lambda_1\|z\|\le2L^{-128}$. So the condition in
+\eqref{st:E1g} is satisfied for $Z_i=Z^w+z_i$ with $\|z_i\|\le L^{-250}$ and for $Z_i=0$, with the function $\rho(s)$ of the norm. From \eqref{nl:N5high}, Proposition \ref{nl:N5}(c), $|e_\kappa|\le C\mathsf L^{-1-\alpha}$ for $|\kappa|\ge\lambda_f$, \eqref{st:E1}, \eqref{st:E1g} and \eqref{st:psiper} we see that for $N_1(0)$ and $k\ne0$ the
+functions $a,a^0,a^1$ have integrals $\int(1+|k|)(\cdot)d\mathfrak m_N$ of at most $C(\mathsf L^{-1-\alpha}r_0+e^{-c_1L/2})r_0^{-2}\le L^{-320}$. Indeed the linear terms here see only $|k|\ge1$, where $|\kappa|d\ge d^{1/2}$ and we use two integrations by parts for $e_\kappa$. In the exterior composition the integral of $\partial_Y\Psi_1$ has weighted $C^1$ mass at most $Ce^{-c_1L/2}$ by \eqref{st:psiper} and the power series argument for $T_6$ in Lemma \ref{st:src}, with the radius $\rho(s)$ at the same time as the factors. The base term $\Psi_1(t,x/\lambda_f,y)$ needs only its nonzero frequencies. By \eqref{st:linn} the image of $0$ has norm at most $L^{-250}/4$.
+
+Let $\|z_1\|,\|z_2\|\le L^{-250}$ and $\zeta=z_1-z_2$. After taking nonzero output frequencies, with $\mathcal T,\mathcal N$ formed with $G_d$ and background $Z^w$,
+\begin{align*}
+N_1(z_1)-N_1(z_2)={}&\mathcal T\zeta+\mathcal N(Z^w,z_1)-\mathcal N(Z^w,z_2)+\bigl(\mathcal D_d'(0)-\mathcal D'(0)+\mathcal E^0\bigr)\zeta\\
+&+\mathcal E^1(Z^w+z_1)-\mathcal E^1(Z^w+z_2)+\zeta\int_0^1(\partial_Y\Psi_1)\bigl(t,\tfrac x{\lambda_f},y+Z^w+z_2+\theta\zeta\bigr)d\theta .
+\end{align*}
+As for $T_1$ in Lemma \ref{st:src}, the leading part of $a(k)$ is bounded by $C(\zeta^v(k-1)+\zeta^v(k+1))$. Its remainder has integrated $(1+|k|)$-weighted mass at most $CL^2r_0L^5\|\zeta\|\le L^{-70}\|\zeta\|$, using the estimate for $\zeta_2$ in Lemma \ref{st:wave}(ii). The analogous mass for $a^0+a^1$ is at most $C\|\zeta\|$. For the second term, \eqref{st:N2w} and Proposition \ref{nl:N2}(c) give, respectively,
+\[
+C\Lambda_1L^5 L^{-250}\|\zeta\|=CL^{-45}\|\zeta\|,\qquad
+C\Lambda_1^2\Lambda_0^{-1}L^{-250}\|\zeta\|=CL^{30}\|\zeta\|.
+\]
+For the third term put $N^0=(\gamma_d(\kappa)-\gamma(\kappa)+e_\kappa)\langle p,\hat\zeta(k)\rangle$, with $\gamma(\kappa)=G_\kappa(0)$ as in Section \ref{nl:s:ker}. By \eqref{nl:gdiff} and one integration by parts for $e_\kappa$,
+$\min(1,|k|)|\gamma_d(\kappa)-\gamma(\kappa)+e_\kappa|\le C\mathsf L^{-\alpha}$. The remaining operator $R_d$ satisfies Proposition \ref{nl:N5}(b). This term and the last two contribute at most $C(\mathsf L^{-\alpha}+e^{-c_1L/2})r_0^{-1}L^5\|\zeta\|\le L^{-110}\|\zeta\|$ to each mass, by \eqref{st:E1}, \eqref{st:E1g} and the preceding composition bound. Here the $\tau$ estimate uses the weighted $L^2$ norm of $\hat\zeta$ and the $C^i$ estimates use $\Lambda_i$ in the denominator, with $\Lambda_0\le\Lambda_1$. Since $k\in\mathfrak T$ implies $k\pm1\notin\mathfrak T$, the shifts cost the factor $L^5$ only on the complement of $\mathfrak T$. Thus \eqref{st:linn} gives a contraction of the ball
+$\|z\|\le L^{-250}$ with the constant
+\[
+C\bigl(L^{-1}+L^{-12}+L^{-1}(L^{-70}+L^{-45}+L^{-110})+L^{-37}(1+L^{30})\bigr)\le\tfrac14 .
+\]
+In particular $L^{-37}(1+L^{30})=O(L^{-7})$. The selection preserves reality by conjugation and the required odd symmetry by invariance of $\mathsf H_{\rm r}$ under the semigroup and the real spectral splitting. Indeed the source before horizontal differentiation is even under simultaneous reflection, and $P_+$ preserves this real space by the formula for the spectral projection. Continuity in $s$ holds frequency by frequency by the summable majorants above and Step 3. The uniform lower bound $\rho(s)\ge\rho_0/2$ and the factor $k$ on the scalar source give summable time suprema of the first derivatives as in Proposition \ref{st:z}. Consequently the unique fixed point yields an admissible $C^1$ graph $Z=Z^w+z$ solving \eqref{st:levper}, with
+\begin{equation}\label{st:Zbd1}
+|Z-rZ_1|_{C^0}+|\lambda_f\partial_x(Z-rZ_1)|_{C^0}\le CL^2r_0^2+C\mu^{-3}r_0L^{-250}\le L^{-75}r_0 .
+\end{equation}
+
+\emph{Step 5: conclusion.} Define $W$ by \eqref{st:W} on $|Y|\le\frac12\mathsf L$, extend periodically, and set $W_1(t,\delta_1X,\delta_1Y)=W(t,X,Y)$. The graph is admissible and $W$ vanishes in a neighbourhood of the vertical seam, so the argument of Lemma \ref{st:level} gives \eqref{st:Wper} and \eqref{st:W1eq}. The velocity due to $\vartheta$ is continuous even across its support. Indeed, approximating its integrable periodic kernel in $L^1$ by smooth kernels gives uniform approximation by continuous functions, by the uniform bound on $\vartheta$ and its continuity in $L^1$.
+
+Only the split modes and their conjugates can have $\hat z(-T,k)\ne0$. Each such coefficient is a multiple of the smooth growing graph at $\lambda_f|k|$ or its conjugate, and $|k|\le\frac72$. Thus
+$|\hat z(-T,k)|_{C^m}\le C_mr_0z^v(k)$. Summing costs at most $C_mr_0L^5\|z\|$ for the corresponding derivatives of $z$. By \eqref{nl:N6c} the wave has all derivatives bounded at $-T$. Since $1+\partial_yZ\ge31/32$ and $b$ is flat at the endpoints, inversion on the two transition regions gives the required bounds on $W(0,\cdot)$. Returning to the original coordinates costs $\delta_1^{-i}$ for order $i$. This gives the bounds in (iii), with the uniform choice specified below.
+
+It remains to show that $W(t,\cdot)$ is smooth. The exterior velocity $J\nabla\Psi_1$ need not be Lipschitz continuous in the strip $|Y|\le2\gamma$, where $\vartheta$ may be discontinuous; for example, if $\vartheta(t,\delta_1\,\cdot)$ is a nonzero multiple of the characteristic function of $\{|Y|\le b\}$, $0<b<2\gamma$, then $\partial_Y^2\Psi_1$ is of the size $\bigl||Y|-b\bigr|^{-\alpha}$ near
+$|Y|=b$. Indeed vertical differentiation of the integral over $[-b,b]$ gives a difference of the horizontally integrated kernels at the two endpoints. The derivative of the latter kernel has a nonzero multiple of $\operatorname{sign}(v)|v|^{-\alpha}$ as its leading term, by \eqref{nl:Uform} applied to the kernel difference before convolution with $p$. The periodic correction is smooth there. Since $\nabla W=0$ near the jump, we can change the velocity. Let $\chi_2$ be a smooth even function of
+$Y\in\mathbb R/\mathsf L\mathbb Z$ with $\chi_2=1$ for $.8\le|Y|\le1.2$ and $\chi_2=0$ for $|Y|\le\frac12$ and for $\frac32\le|Y|\le\frac12\mathsf L$, and let
+\begin{equation}\label{st:Vper}
+\mathbf V=K^{\rm per}W+J\nabla(\chi_2\Psi_1).
+\end{equation}
+As $Z$ is admissible, the support of $\nabla W$ is contained in $\{.85\le|Y|\le1.15\}$, and there $J\nabla(\chi_2\Psi_1)=J\nabla\Psi_1$. Hence $\partial_tW+\mathbf V\cdot\nabla W=0$ on the whole torus. The function $\Psi_1$ is bounded, and by Step 3 all its derivatives with respect to $(X,Y)$ are bounded for
+$\frac12\le|Y|\le\frac32$, uniformly in $t$, and continuous in $t$. Constants in the following smoothness argument may depend on $L$.
+
+\emph{A spatial Lipschitz bound for the gradient.}
+We use the terminal-value convention of Lemma \ref{st:early}. Lift $W$ periodically to the plane, write $z=(X,Y)$ and put
+\[
+ w(t,z)=W(T-t,z),\qquad e(t,z)=-J\nabla(\chi_2\Psi_1)(T-t,z).
+\]
+Let $k$ equal $-J\nabla G^{\rm per}$ on one period cell and zero elsewhere. Its $L^1(\mathbb R^2)$ norm $M$ is finite since the singularity is of order $1+\alpha<2$. Convolution on the plane with this kernel agrees on periodic inputs with the negative of $K^{\rm per}$. Thus $w_t+D w\,V=0$ with $V=k*w+e$, and $w(T)=W(0)$ is smooth. Here $D$ denotes spatial differentiation. All spatial derivatives of $e$ are bounded and jointly continuous.
+
+Take nonnegative bounds $K$ for $w,Dw$, $A_*$ for $e,De,D^2e$ and $F$ for $w(T),Dw(T),D^2w(T)$, in operator norms where applicable. Passing $D$ onto $w$ in the convolution gives $|V|,|DV|\le B:=MK+A_*$. Define
+\[
+ E_*=\exp(BT),\qquad R=(B+KM)E_*,\qquad C_*=2E_*(F+TKA_*),\qquad
+ \omega(t)=\exp(2R(T-t)).
+\]
+We claim for all $t,x,y$ and integers $n\ge0$ that
+\[
+ |Dw(t,x)-Dw(t,y)|\le(C_*|x-y|+d_n)\omega(t),\qquad d_n=2K\,2^{-n}.
+\]
+The bound for $n=0$ is immediate. For the induction let $P,Q$ be characteristics of $V$ starting at $x,y$ at time $t$, and put $a=|x-y|$. Their separation at $u\in[t,T]$ is at most $E_*a$ by Gronwall's inequality. Along either path, say $P$, we have
+\[
+ \frac{d}{du}Dw(u,P(u))=-Dw(u,P(u))DV(u,P(u)).
+\]
+This identity needs only first derivatives. For a constant vector $v$ the time derivative of $w(u,P(u)+\epsilon v)$ equals
+$Dw(u,P(u)+\epsilon v)\bigl(V(u,P(u))-V(u,P(u)+\epsilon v)\bigr)$.
+Subtract the identity at $\epsilon=0$, integrate in time and divide by $\epsilon\ne0$. As $\epsilon\to0$, the integrand is bounded by $KB|v|$ and tends to $-Dw(u,P(u))DV(u,P(u))v$. Dominated convergence gives the asserted identity, including one-sided derivatives at the endpoints.
+
+By the induction hypothesis the difference of $Dw$ at $P(u)-z,Q(u)-z$ is at most
+$H(u)=E_*(C_*a+d_n)\omega(u)$ for every translation $z$. Consequently the difference of $DV$ on the paths is at most $MH(u)+A_*E_*a$. For $p(u)=Dw(u,P(u))-Dw(u,Q(u))$ this gives
+\[
+ |p'(u)|\le (B+KM)H(u)+KA_*E_*a,\qquad |p(T)|\le FE_*a .
+\]
+Since $\int_t^T R\omega(u)\,du=(\omega(t)-1)/2$, even when $R=0$, integration gives
+\[
+ |p(t)|\le \tfrac12 C_*a+\tfrac12(C_*a+d_n)(\omega(t)-1)
+ \le (C_*a+d_{n+1})\omega(t).
+\]
+This proves the induction. Letting $n\to\infty$ gives $\operatorname{Lip}_z Dw(t)\le C_*\omega(0)$ on the full interval.
+
+\emph{Propagation on successive intervals.}
+Set $B_*=\max\{1,M,A_*,K,C_*\omega(0)\}$ and $\Delta=(8\cdot17B_*^2)^{-1}$. On any closed subinterval of length at most $\Delta$, the pairs $(w,Dw)$ and $(e,De)$ are bounded and spatially Lipschitz with constant $B_*$. The same holds for the terminal pair at its right endpoint. The Taylor remainder for $w$ at the terminal slice is then bounded by $B_*|x-y|^2$. This gives the first-order control needed in the local argument of Lemma \ref{st:early}. In particular the bounds for $V,DV$ and their spatial Lipschitz constants are at most $MB_*+A_*\le17B_*^2$. We use the existing solution on the subinterval, which is the terminal value composed with the characteristic map. The higher derivative argument there uses the terminal bounds through order $m$ to propagate that order, with no further reduction of $\Delta$. Indeed approximation of $k$ in $L^1$ gives the same oscillation estimate for $D^nV$ at each induction step, and $e$ has the required derivatives of every order.
+
+Starting at $T$ and stepping back by $\Delta$ or the remaining time, whichever is smaller, therefore propagates each fixed order $m\ge2$ to time zero in finitely many steps. The higher bounds may grow from one interval to the next. At each join the spatial functions agree identically, so their derivatives agree and the jointly continuous derivatives glue on the closed intervals. Reversing time proves spatial smoothness of $W$ throughout $[0,T]$ and completes (i).
+
+To check (ii) and (iv), apply Lemma \ref{st:vel} to the single vertical copy of $W$, still periodic horizontally. On the relevant range $|v|\le4$ the additional kernel $J\nabla\mathsf E$ and its first derivatives have size at most $C\mathsf L^{-1-\alpha}$. The period in $r$ has length $\mathsf L$, and the vertical support has bounded length. Hence the correction to the velocity and its first derivatives at the centre is $O(\mathsf L^{-\alpha})=O(L^{-200})$. Since $r\asymp r_0=L^{-78}$, this is $o(L^{-75}r_0)$ throughout the interval. Thus $(a_1\mathcal UW_1)_2=\delta_1(K^{\rm per}W)_2$ is bounded on $|Y|\le\frac12$ by $C\delta_1r_0$, giving (ii) since $Tr_0=L^{-38}$. Moreover $A=D(K^{\rm per}W)(t,0)$ is trace free and
+\[
+A_{12}=\beta_0+O(\mathsf L^{-\alpha}+r_0),\qquad A_{11}=O(r_0),\qquad
+A_{21}=\beta_1(\lambda_f,d)r+O(L^{-75}r_0+r_0^2+\mathsf L^{-\alpha}).
+\]
+By $r\asymp r_0$ and Lemma \ref{st:vel}(ii) these imply the stated two-sided bounds. On the support of $\nabla W$, \eqref{st:Zbd1} and inversion give $|\partial_X W|\le Cr_0$, while $|\partial_YW|\le C$, $|(K^{\rm per}W)_2|\le Cr_0$ and $|J\nabla\Psi_1|\le Cr_0$ by Step 3. The full $K^{\rm per}W$ is bounded there by Lemma \ref{st:vel}(i) and the correction estimate. Hence $|\partial_t W|\le Cr_0$, with support in $.85\le|Y|\le1.15$ in the central cell. There $DJ\nabla G^{\rm per}$ is integrable with uniformly bounded integral of its absolute value. Differentiation under the integral gives $|\partial_tA|\le Cr_0$ and continuity up to both endpoints. This proves (iv).
+
+(v) Fix the bounds in (iii) as follows. For each large $L$ take the
+largest integer $0\le n\le\lfloor L\rfloor$ for which Steps 1--4 and the
+initial derivative estimates hold throughout the class with $\gamma=1/16$
+and decay rate $c_2=1/(n+1)$. Use its bounds $C_{i,L}$. Each fixed $n$
+is eventually eligible, so $c_2\le c_1$ eventually for every $c_1>0$.
+Restrict the construction to the requested class. In (ii) impose
+$CL^{-38}\le\gamma/8$ with the actual $\gamma$, and in (iv) use Step 3
+with the actual $c_1$.
+
+On this entire subset of $C([0,T];L^1(\mathbb T^2))$, Step 3 bounds
+the difference of the contraction maps uniformly on the ball by
+$C_L\sup_t\|\vartheta(t)-\vartheta'(t)\|_{L^1}$. The fixed points differ
+by at most $4/3$ times this bound. Thus the graphs converge uniformly
+as the data converge, and so does $W_1$ by uniform invertibility and
+constant extension at the transition endpoints. By (iii) and
+Arzel\`a--Ascoli the initial profiles are precompact in $C^\infty$.
+Uniform convergence identifies every subsequential smooth limit.
+In the matrix difference the derivative kernel is integrable off the
+common plateau, giving uniform convergence in time. This proves (v).
+\hfill$\square$

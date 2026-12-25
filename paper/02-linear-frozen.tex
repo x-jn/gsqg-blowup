@@ -1,0 +1,1060 @@
+\section{The linearised operator with frozen coefficients}\label{fr:sec}
+
+\subsection{Setting and conventions}\label{fr:setting}
+
+\emph{Kernels.} Fix $0<\alpha<1$ and put $A_\alpha=(2\sqrt\pi\,\Gamma(1-\frac\alpha2))^{-1}$. For $v\in\mathbb R$ let
+\begin{equation}\label{fr:G}
+\begin{aligned}
+G_\kappa(v)&=A_\alpha\int_0^\infty t^{-\frac{1+\alpha}2}\,e^{-\kappa^2t-\frac{v^2}{4t}}\,dt\qquad(\kappa>0),\\
+G_0(v)&=-A_\alpha\int_0^\infty t^{-\frac{1+\alpha}2}\Bigl(1-e^{-\frac{v^2}{4t}}\Bigr)dt=-C_\alpha|v|^{1-\alpha}.
+\end{aligned}
+\end{equation}
+The integrals converge because $\frac12<\frac{1+\alpha}2<1$. The last equality is the substitution $t\mapsto v^2t$,
+and $C_\alpha>0$. Since $\lambda^{-1+\alpha/2}=\Gamma(1-\frac\alpha2)^{-1}\int_0^\infty t^{-\alpha/2}e^{-\lambda t}dt$
+for $\lambda>0$, the formulas for the heat kernels show that $G_\kappa$ is the convolution kernel of
+$(\kappa^2-\partial_y^2)^{-1+\alpha/2}$ on $\mathbb R$, and that $G(z)=\Gamma(1-\frac\alpha2)^{-1}\int_0^\infty
+t^{-\alpha/2}(4\pi t)^{-1}e^{-|z|^2/(4t)}dt=c_\alpha|z|^{-\alpha}$ is the kernel of $(-\Delta)^{-1+\alpha/2}$ on
+$\mathbb R^2$. Substitution of $|z|^2/(4t)$ for the integration variable gives
+$c_\alpha=4^{\alpha/2-1}\Gamma(\alpha/2)/(\pi\Gamma(1-\alpha/2))$. This is the normalization used for the
+plane kernel in Sections \ref{sec:nl} and \ref{ou:sec}. At horizontal frequency zero we subtract the constant
+before integration. In fact, by Tonelli's theorem applied to the nonnegative difference of the heat kernels,
+\[
+\int_{\mathbb R}\bigl(G(r,0)-G(r,v)\bigr)\,dr
+=A_\alpha\int_0^\infty t^{-(1+\alpha)/2}(1-e^{-v^2/(4t)})\,dt=-G_0(v).
+\]
+Thus $C_\alpha$ is precisely $g_0$ in \eqref{nl:Uform}. This renormalization of a one-dimensional kernel is distinct
+from setting the constant Fourier coefficient on the torus to zero. Moreover
+\[
+G_\kappa(v)=\lim_{\rho\to\infty}\int_{-\rho}^{\rho}G(r,v)\cos(\kappa r)\,dr\qquad(\kappa>0).
+\]
+Indeed $J_\rho(t)=\int_{-\rho}^{\rho}e^{-r^2/(4t)}\cos(\kappa r)\,dr$ satisfies $|J_\rho(t)|\le\min\{2/\kappa,(4\pi
+t)^{1/2}\}$ by the second mean value theorem, it converges to $(4\pi t)^{1/2}e^{-\kappa^2t}$ as $\rho\to\infty$, and
+$t^{-1-\alpha/2}\min\{1,t^{1/2}\}$ is integrable on $(0,\infty)$, so that dominated convergence applies.
+At finite $\rho$ Fubini's theorem follows from local integrability of $|r|^{-\alpha}$, which also dominates
+$|G(r,v)|/c_\alpha$.
+
+\emph{Profile.} Let $0<\varepsilon_0\le\frac14$, $E_+=[1-\varepsilon_0,1+\varepsilon_0]$, $E=E_+\cup(-E_+)$ and
+$j(y)=\operatorname{sign}y$. Let $\varphi\in C_c^\infty(\mathbb R)$ be even, positive in the interior of $E$, zero
+outside $E$, with $\int_{E_+}\varphi^2=1$. Put $p=j\varphi^2$ and $b(y)=\int_y^\infty p$. Then $p\in
+C_c^\infty(\mathbb R)$ is odd, $b$ is even, $b'=-p$, $b=1$ for $|y|\le1-\varepsilon_0$ and $b=0$ for
+$|y|\ge1+\varepsilon_0$. Let $U=G_0*p$, which is odd and smooth, and
+\[
+U_B(y)=U(y)+By\qquad(B\ge0).
+\]
+In particular, differentiation at a distance from $\operatorname{supp}p$ gives
+$U'(0)=2(1-\alpha)C_\alpha\int_{E_+}y^{-\alpha}\varphi(y)^2\,dy>0$.
+
+\emph{Operators.} $L^2$ denotes $L^2(E_+)$ with complex values, $\langle f,g\rangle=\int_{E_+}\bar f\,g\,dy$. We write
+$\|\cdot\|$ for the norm of $L^2$, for the norm of $L^2\times L^2$ and for the corresponding operator norms. Let
+$u=\varphi|_{E_+}$, so that $\|u\|=1$, and let $\Pi f=\langle u,f\rangle u$. For $\kappa\ge0$ and $y,y'\in E_+$ put
+\[
+G_\kappa^\pm(y,y')=G_\kappa(y-y')\pm G_\kappa(y+y'),\qquad
+(T_\kappa^\pm f)(y)=\varphi(y)\int_{E_+}G_\kappa^\pm(y,y')\varphi(y')f(y')\,dy'.
+\]
+For $\kappa>0$ and $B\ge0$ let
+\[
+D_{\kappa,B}=U_B-T_\kappa^+,\qquad K_{\kappa,B}=U_B-T_\kappa^-,\qquad
+\mathcal A_{\kappa,B}(P,Q)=(-i\kappa K_{\kappa,B}Q,\,-i\kappa D_{\kappa,B}P),\qquad S_{\kappa,B}(t)=e^{t\mathcal
+A_{\kappa,B}} .
+\]
+$D_{\kappa,B}$ and $K_{\kappa,B}$ are bounded, self-adjoint and have real coefficients. The function
+$(P,Q)(t)=S_{\kappa,B}(t)(P,Q)(0)$ is the solution of $P_t=-i\kappa KQ$, $Q_t=-i\kappa DP$. This is the equation
+$f_t=i\kappa(-U_Bf+G_\kappa*(pf))$ in $L^2(E,\varphi^2dy)$ for the class $f$ with $j\varphi f=P+jQ$, that is,
+$f=(jP+Q)/\varphi$ almost everywhere, where $P,Q$ are extended to $E$ as even functions.
+Indeed $\varphi f=jP+Q$, so one recovers $P,Q$ on $E_+$ as the odd and even parts, respectively, of $\varphi f$.
+Moreover $pf=\varphi(P+jQ)$ is in $L^1(E)$, with zero extension off $E$. Taking the odd and even parts of
+$\varphi f_t$ gives precisely the two equations above.
+We omit the indices $\kappa,B$ if no confusion is possible. For a negative horizontal frequency $-\kappa$ the system is $P_t=i\kappa KQ$,
+$Q_t=i\kappa DP$ with the same $K,D$. Its solutions are the complex conjugates of the solutions considered here, and
+we do not discuss it any further. If $M$ is a bounded measurable function on $E_+\times E_+$, then
+\begin{equation}\label{fr:sup}
+\Bigl|\iint_{E_+^2}\overline{f(y)}\varphi(y)M(y,y')\varphi(y')g(y')\,dy\,dy'\Bigr|\le\sup|M|\;\|f\|\,\|g\| ,
+\end{equation}
+because $\int_{E_+}\varphi|f|\le\|f\|$. If $P,Q$ are extended to $E$ as even functions and $v=P+jQ$, then
+$\|\varphi f\|_{L^2(E)}^2=\|v\|_{L^2(E)}^2=2\|(P,Q)\|^2$. Thus the correspondence preserves operator norms under
+conjugation. Quotients by $\varphi$ of general energy vectors are weighted $L^2$ classes. For instance
+$P=1,\ Q=0$ gives $1/\varphi$ on the interior of $E_+$, which is unbounded at either endpoint. We use pointwise
+values on a closed interval only after obtaining a continuous representative. It is unique because $\varphi>0$
+on the interior. For the eigenfunctions see Lemmas \ref{fr:D}(iii) and \ref{fr:smooth}.
+
+\emph{Constants.} $C,c>0$ depend only on $\alpha$; they do not depend on $\kappa$, $B$, $\varepsilon_0$ or the shape
+of $\varphi$. The constants $C_n$ may depend also on the integer $n$ and on the profile $\varphi$, but not on
+$\kappa,B$. Generic constants may change between successive inequalities, even on the same line. This convention excludes constants fixed explicitly. We write $x\asymp y$ if $cx\le y\le Cx$. We put
+\[
+\vartheta=\vartheta(\kappa,B)=B+\min\{1,\kappa^{1+\alpha}\},\qquad \delta_0=C_0\,\varepsilon_0^{1-\alpha},
+\]
+where $C_0\ge1$ depends only on $\alpha$ and is chosen in the proof of Lemma \ref{fr:elem}. A finite number of times
+we shall assume that $\delta_0$ is smaller than a constant depending only on $\alpha$. This fixes
+$\varepsilon_0=\varepsilon_0(\alpha)$ once and for all. \emph{There is no upper restriction on $B\ge0$ unless this is
+stated.}
+
+\subsection{Kernels}
+
+\begin{lemma}\label{fr:kernels}
+Let $\kappa>0$.
+\begin{itemize}
+\item[(i)] $G_\kappa$ is even, continuous and positive, it is decreasing in $|v|$ and in $\kappa$, and
+$G_\kappa(0)=g_\alpha\kappa^{-(1-\alpha)}$ with $g_\alpha=A_\alpha\Gamma(\frac{1-\alpha}2)$.
+\item[(ii)] For fixed $v>0$ the number $-G_\kappa'(v)$ is positive and nonincreasing in $\kappa\in[0,\infty)$, and
+$-G_0'(v)=(1-\alpha)C_\alpha v^{-\alpha}$. Consequently
+\[
+|G_\kappa(v)-G_\kappa(v')|\le C_\alpha|v-v'|^{1-\alpha}\qquad(\kappa\ge0,\ v,v'\in\mathbb R).
+\]
+\item[(iii)] $R_\kappa(v)=G_0(v)-G_\kappa(v)+G_\kappa(0)$ is even and of class $C^1$. For fixed $v>0$ the number
+$-R_\kappa'(v)$ is positive and nondecreasing in $\kappa\in(0,\infty)$, and
+\[
+-R_\kappa'(v)\le\min\{C\kappa^{1+\alpha}v,\,(1-\alpha)C_\alpha v^{-\alpha}\},\qquad
+-R_\kappa'(v)\ge c\,\kappa^{1+\alpha}v\quad\text{if }\kappa\le1\text{ and }v\le3 .
+\]
+\item[(iv)] $\kappa\mapsto G_\kappa$ is a real analytic map from $(0,\infty)$ into the bounded continuous functions on
+$\mathbb R$, $0<-\partial_\kappa G_\kappa(v)\le C\kappa^{-(2-\alpha)}$, and for every $\rho>0$ there is $c_\rho>0$,
+depending only on $\rho$ and $\alpha$, such that $-\partial_\kappa G_\kappa(v)\ge c_\rho\,\kappa^{-(2-\alpha)}$ if
+$\kappa|v|\le\rho$.
+\item[(v)] If $0<\kappa<\kappa'$ and $0\ne F\in L^2(\mathbb R)$ has compact support, then
+\[
+\iint\overline{F(y)}\,G_\kappa(y-y')F(y')\,dy\,dy'>\iint\overline{F(y)}\,G_{\kappa'}(y-y')F(y')\,dy\,dy'>0 .
+\]
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) This is clear from \eqref{fr:G}; $G_\kappa(0)$ is a Gamma integral.
+
+(ii) Differentiating \eqref{fr:G} we get, for $v>0$ and $\kappa\ge0$,
+\[
+-G_\kappa'(v)=A_\alpha\frac v2\int_0^\infty t^{-\frac{3+\alpha}2}e^{-\kappa^2t-\frac{v^2}{4t}}\,dt ,
+\]
+which proves the first sentence. Hence, for $0\le v<v'$, $0\le G_\kappa(v)-G_\kappa(v')\le
+G_0(v)-G_0(v')=C_\alpha(v'^{1-\alpha}-v^{1-\alpha})\le C_\alpha(v'-v)^{1-\alpha}$. The general case follows because
+$G_\kappa$ is even and $||v|-|v'||\le|v-v'|$.
+
+(iii) By \eqref{fr:G}, $R_\kappa(v)=-A_\alpha\int_0^\infty
+t^{-\frac{1+\alpha}2}(1-e^{-\kappa^2t})(1-e^{-v^2/(4t)})\,dt$. Therefore, for $v>0$,
+\[
+-R_\kappa'(v)=A_\alpha\frac v2\int_0^\infty t^{-\frac{3+\alpha}2}(1-e^{-\kappa^2t})\,e^{-\frac{v^2}{4t}}\,dt
+=A_\alpha\frac v2\,\kappa^{1+\alpha}\int_0^\infty r^{-\frac{3+\alpha}2}(1-e^{-r})\,e^{-\frac{\kappa^2v^2}{4r}}\,dr .
+\]
+The first expression is positive, nondecreasing in $\kappa$ and at most $-G_0'(v)$. In the second one we drop the last
+exponential for the upper bound; $\int_0^\infty r^{-(3+\alpha)/2}(1-e^{-r})dr$ is finite. If $\kappa v\le3$ the last
+exponential is at least $e^{-9/(4r)}$, which gives the lower bound. Since $R_\kappa'(v)\to0$ as $v\to0$, $R_\kappa$ is
+of class $C^1$.
+
+(iv) For $\kappa$ in a compact subset of $(0,\infty)$ the derivatives of order $n$ in $\kappa$ of the integrand in
+\eqref{fr:G} are bounded by a constant times $t^{-(1+\alpha)/2}(1+t)^ne^{-ct}$ with some $c>0$, uniformly in $v$. This
+is integrable. In a small complex disc about any fixed $\kappa>0$ we still have
+$\operatorname{Re}(\kappa^2)\ge c>0$, so the same domination gives complex differentiability in the supremum
+norm by differentiation under the integral. Restriction to the positive axis proves real analyticity. The other
+assertions follow from
+\[
+-\partial_\kappa G_\kappa(v)=2\kappa A_\alpha\int_0^\infty t^{\frac{1-\alpha}2}e^{-\kappa^2t-\frac{v^2}{4t}}dt
+=2A_\alpha\,\kappa^{-(2-\alpha)}\int_0^\infty r^{\frac{1-\alpha}2}e^{-r-\frac{\kappa^2v^2}{4r}}\,dr .
+\]
+
+(v) Let $\widehat F(\omega)=\int e^{-i\omega y}F(y)\,dy$. From $e^{-v^2/(4t)}=(t/\pi)^{1/2}\int
+e^{-t\omega^2+iv\omega}d\omega$ we get
+\[
+\iint\overline{F(y)}\,e^{-\frac{(y-y')^2}{4t}}F(y')\,dy\,dy'=(t/\pi)^{1/2}\int e^{-t\omega^2}|\widehat
+F(\omega)|^2d\omega>0 .
+\]
+Strict positivity follows from Plancherel's theorem and $F\ne0$. Multiply by
+$A_\alpha t^{-(1+\alpha)/2}(e^{-\kappa^2t}-e^{-\kappa'^2t})>0$, respectively by $A_\alpha
+t^{-(1+\alpha)/2}e^{-\kappa'^2t}$, and integrate in $t$. All integrals converge absolutely since $F\in L^1(\mathbb
+R)$.
+\end{proof}
+
+\begin{lemma}\label{fr:elem}
+Let $\kappa>0$, $B\ge0$ and $y,y'\in E_+$.
+\begin{itemize}
+\item[(i)] $0<G^-_\kappa(y,y')\le G^-_0(y,y')\le C$, and $G_\kappa^-(y,y')\ge c$ if $\kappa\le1$. Moreover
+$U(y)=\int_{E_+}G_0^-(y,y')p(y')dy'$ and
+\[
+c(1+B)\le U_B(y)\le C(1+B),\qquad |U_B(y)-U_B(1)|\le\delta_0(1+B).
+\]
+\item[(ii)] $|G^\pm_{\kappa}(y,y')-G^\pm_{\kappa}(1,y')|\le\delta_0$, and $\|(1-\Pi)T^\pm_\kappa\|\le\delta_0$.
+\item[(iii)] Put $\gamma_{\kappa,B}(y)=By+\int_{E_+}(G_0^--G_\kappa^-)(y,y')\,p(y')\,dy'$. Then
+$K_{\kappa,B}u=\gamma_{\kappa,B}\,u$ and
+\[
+c\,\vartheta\le\gamma_{\kappa,B}(y)\le C\vartheta,\qquad
+|\gamma_{\kappa,B}(y)-\gamma_{\kappa,B}(1)|\le\delta_0\vartheta .
+\]
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+We have $|y-y'|\le2\varepsilon_0\le\frac12$, $\frac32\le y+y'\le\frac52$ and $\frac34\le y\le\frac54$.
+
+(i) For $\kappa\ge0$ we have $G_\kappa^-(y,y')=\int_{|y-y'|}^{y+y'}(-G_\kappa'(v))\,dv$. By Lemma \ref{fr:kernels}(ii)
+this is positive and nonincreasing in $\kappa$. It is therefore at most $G_0^-(y,y')\le C$, and for $\kappa\le1$ it is
+at least $\int_{1/2}^{3/2}(-G_1'(v))\,dv=c$; the lower bound holds also for $\kappa=0$. Since $p$ is odd,
+$U(y)=\int_{\mathbb R}G_0(y-y')p(y')dy'=\int_{E_+}G_0^-(y,y')p(y')dy'$. As $\int_{E_+}p=1$ we get $c\le U\le C$, and
+the bounds for $U_B$ follow. By Lemma \ref{fr:kernels}(ii),
+\begin{equation}\label{fr:osc}
+|G_\kappa^\pm(y,y')-G_\kappa^\pm(1,y')|\le2C_\alpha|y-1|^{1-\alpha}\le2C_\alpha\varepsilon_0^{1-\alpha}\qquad(\kappa\ge0).
+\end{equation}
+With $\kappa=0$ this gives
+$|U_B(y)-U_B(1)|\le2C_\alpha\varepsilon_0^{1-\alpha}+B\varepsilon_0\le(2C_\alpha+1)\varepsilon_0^{1-\alpha}(1+B)$.
+
+(ii) The first inequality is \eqref{fr:osc}. If $f\perp u$, then $\int_{E_+}\bar f\varphi=0$ and therefore
+\[
+\langle f,T_\kappa^\pm
+g\rangle=\iint_{E_+^2}\overline{f(y)}\varphi(y)\bigl(G^\pm_\kappa(y,y')-G^\pm_\kappa(1,y')\bigr)\varphi(y')g(y')\,dy\,dy' .
+\]
+By \eqref{fr:sup} this is at most $2C_\alpha\varepsilon_0^{1-\alpha}\|f\|\|g\|$ in absolute value.
+
+(iii) $K_{\kappa,B}u=\varphi\,\bigl(U_B-\int_{E_+}G_\kappa^-(\cdot,y')p(y')dy'\bigr)=\gamma_{\kappa,B}u$ by (i). Next
+\[
+(G_0^--G_\kappa^-)(y,y')=R_\kappa(y-y')-R_\kappa(y+y')=\int_{|y-y'|}^{y+y'}(-R_\kappa'(v))\,dv .
+\]
+For $\kappa\le1$ this lies between $c\kappa^{1+\alpha}$ and $C\kappa^{1+\alpha}$ by Lemma \ref{fr:kernels}(iii),
+because $\int_{|y-y'|}^{y+y'}v\,dv=2yy'$. It is nondecreasing in $\kappa$ and at most $G_0^-\le C$. Hence it is
+comparable to $\min\{1,\kappa^{1+\alpha}\}$ for all $\kappa>0$, and $\gamma_{\kappa,B}\asymp\vartheta$. For
+$\kappa\le1$ the derivative in $y$ of $R_\kappa(y-y')-R_\kappa(y+y')$ is at most $C\kappa^{1+\alpha}$ in absolute
+value, so that its oscillation is at most $C\varepsilon_0\kappa^{1+\alpha}$. For $\kappa\ge1$ we use \eqref{fr:osc}
+for $\kappa$ and for $0$. Together with $|By-B|\le B\varepsilon_0$ this gives
+$|\gamma_{\kappa,B}(y)-\gamma_{\kappa,B}(1)|\le C\varepsilon_0^{1-\alpha}\vartheta$. We choose $C_0$ so large that all
+the constants in front of $\varepsilon_0^{1-\alpha}$ in this proof are at most $C_0$.
+\end{proof}
+
+\subsection{The operator \texorpdfstring{$K$}{K}}
+
+\begin{lemma}\label{fr:K}
+Let $\kappa>0$, $B\ge0$, $K=K_{\kappa,B}$ and $\gamma=\gamma_{\kappa,B}$.
+\begin{itemize}
+\item[(i)] For $f=\varphi g\in L^2$,
+\[
+\langle
+f,Kf\rangle=\frac12\iint_{E_+^2}p(y)p(y')\,G_\kappa^-(y,y')\,|g(y)-g(y')|^2\,dy\,dy'+\int_{E_+}\gamma\,|f|^2\,dy .
+\]
+\item[(ii)] $c\bigl[(1+B)(1-\Pi)+B+\min\{1,\kappa^{1+\alpha}\}\bigr]\le K\le C(1+B)$ as quadratic forms.
+\item[(iii)] $c\vartheta\le\langle u,Ku\rangle\le C\vartheta$,\quad $\|(1-\Pi)Ku\|\le\delta_0\vartheta$,\quad
+$\|(1-\Pi)K^{-1}u\|\le C\delta_0/(1+B)$.
+\item[(iv)] If $f\in L^2$ and $f\ge0$, then $K^{-1}f\ge f/U_B\ge0$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) Here $g\in L^2(E_+,p\,dy)$ and the kernel is bounded and symmetric. Expanding the square, the first term on the
+right is
+\[
+\int_{E_+}p|g|^2\Bigl(\int_{E_+}G_\kappa^-(y,y')p(y')\,dy'\Bigr)dy-\iint_{E_+^2}p(y)p(y')G_\kappa^-(y,y')\overline{g(y)}g(y')\,dy\,dy' .
+\]
+The inner integral equals $U_B-\gamma$ by the definition of $\gamma$ and Lemma \ref{fr:elem}(i), and the double
+integral is $\langle f,T_\kappa^-f\rangle$. So the expression is $\langle f,(U_B-\gamma)f\rangle-\langle
+f,T_\kappa^-f\rangle=\langle f,Kf\rangle-\int\gamma|f|^2$.
+
+(ii) The upper bound follows from Lemma \ref{fr:elem}(i) and \eqref{fr:sup}. For the lower bound note that
+\[
+\frac12\iint_{E_+^2}p(y)p(y')|g(y)-g(y')|^2dy\,dy'=\int_{E_+}p|g|^2-\Bigl|\int_{E_+}pg\Bigr|^2=\langle
+f,(1-\Pi)f\rangle .
+\]
+If $\kappa\le1$, then (i) and Lemma \ref{fr:elem}(i),(iii) give $K\ge c(1-\Pi)+c\vartheta$, and $\vartheta\ge B\ge
+B(1-\Pi)$. If $\kappa\ge1$, then $\vartheta=1+B$ and (i) gives $K\ge\gamma\ge c(1+B)$.
+
+(iii) The first two statements follow from $Ku=\gamma u$ and Lemma \ref{fr:elem}(iii), since
+$(1-\Pi)Ku=(1-\Pi)(\gamma-\gamma(1))u$. Let $K^{-1}u=z_0u+z_1$ with $z_1\perp u$. By (ii), $0<z_0=\langle
+u,K^{-1}u\rangle\le C/\vartheta$. The scalar product of $K(z_0u+z_1)=u$ with $z_1$ is $\langle
+z_1,Kz_1\rangle=-z_0\langle z_1,Ku\rangle$. Hence $c(1+B)\|z_1\|^2\le(C/\vartheta)\,\delta_0\vartheta\,\|z_1\|$.
+
+(iv) Write $K=U_B^{1/2}(1-\widetilde T)U_B^{1/2}$ with $\widetilde T=U_B^{-1/2}T_\kappa^-U_B^{-1/2}$. The operator
+$\widetilde T$ is self-adjoint and has a nonnegative kernel, and by (ii) there is $c'\in(0,1)$, depending on
+$\kappa,B$, with $1-\widetilde T\ge c'$. Hence $|\langle f,\widetilde Tf\rangle|\le\langle|f|,\widetilde
+T|f|\rangle\le(1-c')\|f\|^2$ for all $f$, that is $\|\widetilde T\|\le1-c'$. So
+$K^{-1}=U_B^{-1/2}\sum_{n\ge0}\widetilde T^n\,U_B^{-1/2}$. All terms of the series preserve nonnegative functions, and
+the term with $n=0$ is $f\mapsto f/U_B$.
+\end{proof}
+
+\subsection{The operator \texorpdfstring{$D$}{D}}
+
+\begin{lemma}\label{fr:D}
+There is $c_*>0$, depending only on $\alpha$, such that the following holds for $\kappa>0$ and $B\ge0$, if
+$\varepsilon_0$ is small.
+\begin{itemize}
+\item[(i)] $D_{\kappa,B}\le U_B\le C(1+B)$ and $\|D_{\kappa,B}\|\le C(1+B+\kappa^{-(1-\alpha)})$. If
+$\kappa\le\kappa'$, $B\le B'$ and $(\kappa,B)\neq(\kappa',B')$, then $\langle f,D_{\kappa,B}f\rangle<\langle
+f,D_{\kappa',B'}f\rangle$ for all $f\ne0$. The same monotonicity holds for $K$.
+\item[(ii)] $\langle f,D_{\kappa,B}f\rangle\ge3c_*(1+B)\|f\|^2$ for $f\perp u$, and
+$\|(1-\Pi)D_{\kappa,B}u\|\le2\delta_0(1+B)$.
+\item[(iii)] The spectrum of $D_{\kappa,B}$ in $(-\infty,3c_*(1+B))$ is empty or consists of one simple eigenvalue.
+Let $m(\kappa,B)=\inf\operatorname{spec}D_{\kappa,B}$ and $\Omega=\{(\kappa,B):\kappa>0,\ B\ge0,\
+m(\kappa,B)<2c_*(1+B)\}$. For $(\kappa,B)\in\Omega$ the eigenvalue $m(\kappa,B)$ has a unique eigenfunction
+$v_{\kappa,B}$ with $\|v_{\kappa,B}\|=1$ which is positive in the interior of $E_+$. We have $\langle
+f,D_{\kappa,B}f\rangle\ge3c_*(1+B)\|f\|^2$ for $f\perp v_{\kappa,B}$, and
+\[
+\Bigl|\frac{v_{\kappa,B}}{\varphi}-1\Bigr|\le C\delta_0\le\frac12\qquad\text{on }E_+ .
+\]
+On $\Omega$ the function $m$ is $C^\infty$ and $\frac34\le\partial_Bm\le\frac54$. For every $\rho>0$ there is
+$c_\rho>0$, depending on $\rho,\alpha$ only, with
+\[
+c_\rho\,\kappa^{-(2-\alpha)}\le\partial_\kappa m\le C\kappa^{-(2-\alpha)}\qquad\text{on }\Omega\cap\{\kappa\le\rho\}.
+\]
+\item[(iv)] For every $B\ge0$ there is exactly one $\kappa_c(B)>0$ with $0\in\operatorname{spec}D_{\kappa_c(B),B}$. We
+have $m(\kappa,B)<0$ for $\kappa<\kappa_c(B)$ and $m(\kappa,B)>0$ for $\kappa>\kappa_c(B)$. The function $\kappa_c$ is
+$C^\infty$ and strictly decreasing on $[0,\infty)$. With $\kappa_0:=\kappa_c(0)$,
+\[
+c(1+B)\le\kappa_c(B)^{-(1-\alpha)}\le C(1+B),\qquad cB\le\kappa_c(B)^{-(1-\alpha)}-\kappa_0^{-(1-\alpha)}\le CB .
+\]
+In particular $\kappa_0\asymp1$, and $1+B\le C\kappa^{-(1-\alpha)}$ if $\kappa\le\kappa_c(B)$.
+\item[(v)] For all $B\ge0$,
+\[
+\begin{aligned}
+|m(\kappa,B)|&\asymp\kappa^{-(1-\alpha)}-\kappa_c(B)^{-(1-\alpha)}\asymp\kappa^{-(1-\alpha)}\Bigl(1-\frac{\kappa}{\kappa_c(B)}\Bigr)&&(0<\kappa\le\kappa_c(B)),\\
+m(\kappa,B)&\ge c\bigl(\kappa_c(B)^{-(1-\alpha)}-\kappa^{-(1-\alpha)}\bigr)\ge
+c\,(\kappa-\kappa_c(B))&&(\kappa_c(B)\le\kappa\le\kappa_0+1).
+\end{aligned}
+\]
+In particular $m(\kappa,B)\le-c\,\kappa^{-(1-\alpha)}$ for all $B\ge0$ and $\kappa\le\frac23\kappa_c(B)$;
+$c|\kappa-\kappa_0|\le|m(\kappa,0)|\le C|\kappa-\kappa_0|$ for $\frac12\kappa_0\le\kappa\le\kappa_0+1$; and
+$D_{\kappa,B}\ge c\,\delta(1+B)$ for all $B\ge0$, $0<\delta\le1$ and $\kappa\ge\kappa_0+\delta$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) For $f\in L^2$ let $F$ be the even (for $T^+_\kappa$) or odd (for $T_\kappa^-$) extension of $\varphi f$ to
+$\mathbb R$, which vanishes outside $E$. Then $\langle f,T_\kappa^\pm
+f\rangle=\frac12\iint\overline{F(y)}G_\kappa(y-y')F(y')\,dy\,dy'$, and $F\ne0$ if $f\neq0$. By Lemma
+\ref{fr:kernels}(v) the operators $T_\kappa^\pm$ are nonnegative, and their forms are strictly decreasing in $\kappa$.
+This, $y\ge\frac34$ and $\|T_\kappa^+\|\le2G_\kappa(0)$ give (i).
+
+(ii) Choose $c_*$ with $U_B\ge4c_*(1+B)$ on $E_+$, and let $\delta_0\le c_*$. For $f\perp u$ Lemma \ref{fr:elem}(ii)
+gives $\langle f,Df\rangle\ge4c_*(1+B)\|f\|^2-\delta_0\|f\|^2$. Moreover
+$(1-\Pi)Du=(1-\Pi)(U_B-U_B(1))u-(1-\Pi)T_\kappa^+u$ has norm at most $\delta_0(1+B)+\delta_0$.
+
+(iii) If the spectral projection of $D$ for $(-\infty,3c_*(1+B))$ had rank at least two, its range would contain some
+$f\neq0$ with $f\perp u$, and then $\langle f,Df\rangle<3c_*(1+B)\|f\|^2$, which contradicts (ii). This proves the
+first sentence, and by the spectral theorem also the bound for $f\perp v_{\kappa,B}$. Let $(\kappa,B)\in\Omega$, and
+let $v$ be a real normalized eigenfunction for $m=m(\kappa,B)$. Since the kernel of $T_\kappa^+$ is nonnegative,
+$\langle|v|,(D-m)|v|\rangle\le\langle v,(D-m)v\rangle=0$. As $D-m\ge0$, this implies $(D-m)|v|=0$, that is
+\[
+(U_B-m)|v|=\varphi\int_{E_+}G_\kappa^+(\cdot,y')\varphi(y')|v(y')|\,dy' .
+\]
+The integral is continuous by dominated convergence and positive since $\varphi|v|$ is nonzero and nonnegative.
+As $U_B-m\ge2c_*(1+B)>0$, division gives a continuous representative of $|v|/\varphi$ on $E_+$.
+In particular $|v|>0$ in the interior of $E_+$, and by simplicity
+$v=\pm|v|$. We take $v=|v|=v_{\kappa,B}$. Let $v=a_vu+v_1$ with $v_1\perp u$. The scalar product of $(D-m)v=0$ with
+$v_1$ and (ii) give $c_*(1+B)\|v_1\|^2\le\langle v_1,(D-m)v_1\rangle=-a_v\langle
+v_1,Du\rangle\le2\delta_0(1+B)\|v_1\|$. Hence $\|v_1\|\le C\delta_0$, and $1\ge a_v\ge1-C\delta_0$ because
+$a_v=\int\varphi v>0$. Let $X(y)=\int_{E_+}G_\kappa^+(y,y')\varphi(y')v(y')dy'$. Then $v/\varphi=X/(U_B-m)$,
+$|X(y)-X(1)|\le\delta_0$ by Lemma \ref{fr:elem}(ii), and $|U_B(y)-U_B(1)|\le C\delta_0(U_B(1)-m)$. With
+$\Lambda=X(1)/(U_B(1)-m)$ we obtain $|v/\varphi-\Lambda|\le C\delta_0(\Lambda+1)$. Integrating against $\varphi^2$
+gives $|a_v-\Lambda|\le C\delta_0(\Lambda+1)$, so that $|\Lambda-1|\le C\delta_0$ and $|v/\varphi-1|\le C\delta_0$, if
+$\varepsilon_0$ is small.
+
+By Lemma \ref{fr:kernels}(iv) and \eqref{fr:sup}, $D_{\kappa,B}$ and $K_{\kappa,B}$ are real analytic functions of
+$(\kappa,B)$ in the operator norm. They are affine in $B$ and defined also for $B$ slightly negative. In particular
+$m$ is continuous and $\Omega$ is relatively open. To see the local dependence of an isolated simple
+eigenvalue, surround it by a circle $\mathcal C$ in the resolvent set enclosing no other spectrum.
+For nearby parameters the spectral projection
+$(2\pi i)^{-1}\int_{\mathcal C}(z-D)^{-1}\,dz$ is real analytic, by the uniformly convergent Neumann
+expansion of the resolvent on the circle. For the spectral theorem and the dependence of the projection on parameters, see \cite[Ch.~VI, \S5.3 and Ch.~VII, \S1.3, Thm.~1.7]{Kato}. Its rank stays one since the projection changes by less than one in
+norm. Projecting the original real eigenvector and normalizing gives a real analytic unit eigenvector with
+positive overlap with $u$, hence the chosen $v_{\kappa,B}$. The eigenvalue $m=\langle v,Dv\rangle$ is real
+analytic there and differentiation using $\|v\|=1$ gives $\partial m=\langle v,(\partial D)v\rangle$.
+For $\partial=\partial_B$
+this is $\int y\,v^2\in[\frac34,\frac54]$. For $\partial=\partial_\kappa$ it is
+\[
+\partial_\kappa m=\iint_{E_+^2}\varphi(y)v(y)\bigl(-\partial_\kappa G_\kappa^+(y,y')\bigr)\varphi(y')v(y')\,dy\,dy' .
+\]
+Here $v\ge0$, $\frac14\le(\int\varphi v)^2=a_v^2\le1$, and $-\partial_\kappa G^+_\kappa(y,y')$ is bounded above and,
+for $\kappa\le\rho$, below by constants times $\kappa^{-(2-\alpha)}$ according to Lemma \ref{fr:kernels}(iv).
+
+(iv) Fix $B$. Since $|G_\kappa(v)-G_\kappa(0)|\le C$ for $|v|\le\frac52$, we have
+$G_\kappa^+\ge2g_\alpha\kappa^{-(1-\alpha)}-C$ on $E_+^2$, and $G_\kappa^+\le2g_\alpha\kappa^{-(1-\alpha)}$. Therefore
+\begin{equation}\label{fr:mbounds}
+4c_*(1+B)-2g_\alpha\kappa^{-(1-\alpha)}\le m(\kappa,B)\le\langle u,D_{\kappa,B}u\rangle\le
+C(1+B)-2g_\alpha\kappa^{-(1-\alpha)} .
+\end{equation}
+So the continuous nondecreasing function $m(\cdot,B)$ is negative for small $\kappa$ and positive for large $\kappa$.
+At a zero we are in $\Omega$, where $\partial_\kappa m>0$. Hence there is exactly one zero $\kappa_c(B)$. By (iii),
+$0\in\operatorname{spec}D_{\kappa,B}$ implies $m(\kappa,B)=0$ or that $m(\kappa,B)<0$ and $0$ is a second point of the
+spectrum below $3c_*(1+B)$; the latter is impossible. Inserting $\kappa=\kappa_c(B)$ in \eqref{fr:mbounds} gives
+$\kappa_c(B)^{-(1-\alpha)}\asymp1+B$, in particular $\kappa_c(B)\le C$. By the implicit function theorem $\kappa_c$ is
+$C^\infty$ and $\kappa_c'=-\partial_Bm/\partial_\kappa m<0$, and by (iii)
+\[
+\frac{d}{dB}\,\kappa_c(B)^{-(1-\alpha)}=(1-\alpha)\,\kappa_c(B)^{-(2-\alpha)}\,\frac{\partial_Bm}{\partial_\kappa
+m}(\kappa_c(B),B)\in[c,C].
+\]
+Integration in $B$ proves the last bounds.
+
+(v) If $\kappa\le\kappa_c(B)$, then $(\kappa',B)\in\Omega$ for all $\kappa'\in[\kappa,\kappa_c(B)]$, and
+$\kappa_c(B)\le\kappa_0\le C$. So $|m(\kappa,B)|=\int_\kappa^{\kappa_c(B)}\partial_\kappa
+m\,d\kappa'\asymp\int_\kappa^{\kappa_c(B)}\kappa'^{-(2-\alpha)}d\kappa'$, which is the first relation. The second one
+follows from $(1-\alpha)(1-x)\le1-x^{1-\alpha}\le1-x$ for $0\le x\le1$. Let $\kappa_c(B)\le\kappa\le\kappa_0+1$. If
+$(\kappa,B)\in\Omega$, then $(\kappa',B)\in\Omega$ for $\kappa_c(B)\le\kappa'\le\kappa$ by monotonicity, and
+integration of $\partial_\kappa m$ gives the lower bound. If $(\kappa,B)\notin\Omega$, then
+$m(\kappa,B)\ge2c_*(1+B)\ge c\,\kappa_c(B)^{-(1-\alpha)}$. The last inequality in the second line is the mean value
+theorem, since $\kappa_0+1\le C$. Of the particular cases, only two need an explanation. The bound $|m(\kappa,0)|\le
+C|\kappa-\kappa_0|$ for $\kappa\ge\frac12\kappa_0$ follows from
+$|m(\kappa,0)-m(\kappa_0,0)|\le\|D_{\kappa,0}-D_{\kappa_0,0}\|$ and Lemma \ref{fr:kernels}(iv). If
+$\kappa\ge\kappa_0+\delta$, then by (i) $D_{\kappa,B}\ge D_{\kappa_0+\delta,0}+By\ge m(\kappa_0+\delta,0)+\frac34B\ge
+c\,\delta+\frac34B$.
+\end{proof}
+
+\subsection{The unstable region: real eigenvalues}
+
+For all $\kappa>0$, $B\ge0$ set $H=H_{\kappa,B}=K^{1/2}DK^{1/2}$. We first study the unstable region
+$0<\kappa<\kappa_c(B)$, where $m=m(\kappa,B)<0$. We recall that $\vartheta\le1+B$.
+
+\begin{lemma}\label{fr:spec}
+Let $B\ge0$ and $0<\kappa<\kappa_c(B)$.
+\begin{itemize}
+\item[(i)] The spectrum of $H$ in $(-\infty,c(1+B)\vartheta)$ is one simple eigenvalue $-\tau^2$,
+$\tau=\tau(\kappa,B)>0$. Put $\sigma=\sigma(\kappa,B)=\kappa\tau$. Then
+\[
+\operatorname{spec}\mathcal A_{\kappa,B}=\{\sigma,-\sigma\}\cup\{\pm i\kappa\sqrt h:\ h\in\operatorname{spec}H,\
+h>0\},
+\]
+and $\sigma,-\sigma$ are algebraically simple. They are the only real points of the spectrum.
+\item[(ii)] $c\,|m|\,\vartheta\le\tau^2\le C\,|m|\,\vartheta$.
+\item[(iii)] There is exactly one pair of real functions $\xi,\eta\in L^2$ with
+\begin{equation}\label{fr:xieta}
+K\eta=\xi,\qquad D\xi=-\tau^2\eta,\qquad\langle\xi,\eta\rangle=1,\qquad a:=\langle u,\xi\rangle>0 .
+\end{equation}
+Let $\xi=au+\xi_1$ and $\eta=\beta u+\eta_1$ with $\xi_1,\eta_1\perp u$. Then $a\asymp\|\xi\|\asymp\vartheta^{1/2}$,
+$\beta\asymp\|\eta\|\asymp\vartheta^{-1/2}$, and
+\[
+\|\xi_1\|\le C\delta_0\,a,\qquad \|\eta_1\|\le C\delta_0\min\Bigl\{\frac{\vartheta^{1/2}}{1+B},\
+\frac{1+B}{|m|\,\vartheta^{1/2}}\Bigr\}.
+\]
+\item[(iv)] If $\langle\eta,e\rangle=0$ and $\langle\xi,f\rangle=0$, then
+\[
+c(1+B)\|e\|^2\le\langle e,De\rangle\le C(1+B)\|e\|^2,\qquad c(1+B)\|f\|^2\le\langle f,Kf\rangle\le C(1+B)\|f\|^2 .
+\]
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) By Lemma \ref{fr:K}(ii), $K\ge c\vartheta>0$. With $g=K^{-1/2}v_{\kappa,B}$ we have $\langle g,Hg\rangle=m<0$, so
+$\inf\operatorname{spec}H<0$. If $K^{1/2}g\perp u$, then Lemma \ref{fr:D}(ii) gives $\langle
+g,Hg\rangle\ge3c_*(1+B)\langle g,Kg\rangle\ge c(1+B)\vartheta\|g\|^2$. This condition defines a subspace of
+codimension one. As in the proof of Lemma \ref{fr:D}(iii), the spectral projection of $H$ for
+$(-\infty,c(1+B)\vartheta)$ has rank one. This proves the statement on $H$.
+
+In the variables $e=K^{-1/2}P$, $f=K^{1/2}Q$ the operator $\mathcal A$ becomes $\widetilde{\mathcal A}(e,f)=(-i\kappa
+f,-i\kappa He)$. The equation $(\widetilde{\mathcal A}-\zeta)(e,f)=(g_1,g_2)$ is equivalent to
+\[
+f=\frac i\kappa(g_1+\zeta e),\qquad -i\kappa\Bigl(H+\frac{\zeta^2}{\kappa^2}\Bigr)e=g_2+\frac{i\zeta}\kappa g_1 .
+\]
+Hence $\zeta\in\operatorname{spec}\mathcal A$ if and only if $-\zeta^2/\kappa^2\in\operatorname{spec}H$, which is the
+formula for the spectrum. Let $w$ be a unit eigenvector of $H$ for $-\tau^2$. The space $w^\perp\times w^\perp$ is
+invariant under $\widetilde{\mathcal A}$, and there the spectrum is contained in $i\mathbb R$, by the same computation
+with $H|_{w^\perp}\geq c(1+B)\vartheta$. On the complementary space $\mathbb Cw\times\mathbb Cw$ the operator has the
+two distinct eigenvalues $\pm\kappa\tau$. So these are algebraically simple.
+
+(ii) With $f=K^{1/2}g$ we have
+\begin{equation}\label{fr:quot}
+-\tau^2=\inf_{f\ne0}\frac{\langle f,Df\rangle}{\langle f,K^{-1}f\rangle}.
+\end{equation}
+Taking $f=v_{\kappa,B}$ and using $K^{-1}\le C/\vartheta$ we get $-\tau^2\le-c\,|m|\,\vartheta$. For the other bound
+let $r=(1-\Pi)Du$ and let $D_1$ be the operator $(1-\Pi)D$ on $u^\perp$. By Lemma \ref{fr:D}(ii), $D_1\ge3c_*(1+B)$
+and $\|r\|\le2\delta_0(1+B)$. Let $e_*=u-D_1^{-1}r$. For $f=f_0u+f_1$, $f_1\perp u$, completing the square gives
+\[
+\langle f,Df\rangle=\langle f_1+f_0D_1^{-1}r,\,D_1(f_1+f_0D_1^{-1}r)\rangle+|f_0|^2s,\qquad s=\langle
+u,Du\rangle-\langle r,D_1^{-1}r\rangle=\langle e_*,De_*\rangle .
+\]
+Since $\|e_*\|^2=1+\|D_1^{-1}r\|^2\le2$ and $m<0$, we have $s\ge m\|e_*\|^2\ge-2|m|$, and so $\langle
+f,Df\rangle\ge-2|m||f_0|^2$. On the other hand $|f_0|^2=|\langle K^{1/2}u,K^{-1/2}f\rangle|^2\le\langle
+u,Ku\rangle\langle f,K^{-1}f\rangle\le C\vartheta\langle f,K^{-1}f\rangle$. Now \eqref{fr:quot} gives $\tau^2\le
+C|m|\vartheta$.
+
+(iii) Let $w$ be a real unit eigenvector of $H$ for $-\tau^2$, $\xi=K^{1/2}w$ and $\eta=K^{-1/2}w$. Then $K\eta=\xi$,
+$D\xi=K^{-1/2}Hw=-\tau^2\eta$ and
+\begin{equation}\label{fr:norms}
+\langle\xi,\eta\rangle=\langle\xi,K^{-1}\xi\rangle=\langle\eta,K\eta\rangle=1,\qquad\langle\xi,D\xi\rangle=-\tau^2 .
+\end{equation}
+Conversely \eqref{fr:xieta} implies that $w=K^{-1/2}\xi=K^{1/2}\eta$ is a unit eigenvector of $H$ for $-\tau^2$, so
+that the pair is unique up to a common sign, which is fixed by $a>0$ once we know that $a\neq0$. The scalar product of
+$D\xi+\tau^2K^{-1}\xi=0$ with $\xi_1$ is
+\[
+\langle\xi_1,D\xi_1\rangle+\tau^2\langle\xi_1,K^{-1}\xi_1\rangle=-a\langle\xi_1,Du\rangle-a\tau^2\langle\xi_1,K^{-1}u\rangle .
+\]
+By Lemma \ref{fr:D}(ii) and $K\le C(1+B)$ the left side is at least $c\bigl(1+B+\frac{\tau^2}{1+B}\bigr)\|\xi_1\|^2$.
+By Lemmas \ref{fr:D}(ii) and \ref{fr:K}(iii) the right side is at most
+$C\delta_0\bigl(1+B+\frac{\tau^2}{1+B}\bigr)|a|\|\xi_1\|$. Hence $\|\xi_1\|\le C\delta_0|a|$. In particular $a\ne0$,
+and $\|\xi\|\asymp a$. By \eqref{fr:norms} and Lemma \ref{fr:K},
+\[
+a^2=\langle K^{1/2}u,K^{-1/2}\xi\rangle^2\le\langle u,Ku\rangle\le
+C\vartheta,\qquad1=\langle\xi,K^{-1}\xi\rangle\le\frac C\vartheta\|\xi\|^2\le\frac C\vartheta a^2 ,
+\]
+\[
+\|\eta\|^2\le\frac C\vartheta\langle\eta,K\eta\rangle=\frac C\vartheta,\qquad\|\eta\|\ge\|\xi\|^{-1}\ge
+c\,\vartheta^{-1/2}.
+\]
+The scalar product of $K\eta=\xi$ with $\eta_1$ is
+$\langle\eta_1,K\eta_1\rangle=\langle\eta_1,\xi_1\rangle-\beta\langle\eta_1,Ku\rangle$. By Lemma \ref{fr:K}(ii),(iii),
+\[
+c(1+B)\|\eta_1\|\le\|\xi_1\|+|\beta|\,\delta_0\vartheta\le C\delta_0\vartheta^{1/2},
+\]
+which is the first bound for $\eta_1$. Next $\tau^2\eta_1=-(1-\Pi)D\xi=-a(1-\Pi)Du-(1-\Pi)D\xi_1$, and
+$\|(1-\Pi)D(1-\Pi)\|\le\sup U_B+\delta_0\le C(1+B)$ by Lemma \ref{fr:elem}. So $\tau^2\|\eta_1\|\le
+C\delta_0(1+B)\vartheta^{1/2}$, and (ii) gives the second bound. Finally
+$a\beta=\langle\xi,\eta\rangle-\langle\xi_1,\eta_1\rangle=1+O\bigl(\delta_0^2\frac{\vartheta}{1+B}\bigr)=1+O(\delta_0^2)$,
+so that $\beta\asymp a^{-1}$ if $\varepsilon_0$ is small.
+
+(iv) Let $e=e_0u+e_1$ with $e_1\perp u$ and $\langle\eta,e\rangle=0$. Then $\beta e_0=-\langle\eta_1,e_1\rangle$, so
+$|e_0|\le\beta^{-1}\|\eta_1\|\|e_1\|$. With the first bound for $\eta_1$ in (iii), and with the product of the two
+bounds, we get
+\[
+|e_0|\le C\delta_0\frac{\vartheta}{1+B}\|e_1\|\le C\delta_0\|e_1\|,\qquad |m||e_0|^2\le
+C\delta_0^2\,\vartheta\,\|e_1\|^2\le C\delta_0^2(1+B)\|e_1\|^2 .
+\]
+Since $\langle u,Du\rangle\ge-|m|$, Lemma \ref{fr:D}(ii) implies
+\[
+\langle e,De\rangle\ge3c_*(1+B)\|e_1\|^2-4\delta_0(1+B)|e_0|\|e_1\|-|m||e_0|^2\ge2c_*(1+B)\|e_1\|^2\ge c_*(1+B)\|e\|^2 ,
+\]
+if $\varepsilon_0$ is small. The upper bound is $D\le U_B$. Let $f=f_0u+f_1$ with $\langle\xi,f\rangle=0$. Then
+$af_0=-\langle\xi_1,f_1\rangle$, so $|f_0|\le C\delta_0\|f_1\|$ and $\langle f,Kf\rangle\ge c(1+B)\|f_1\|^2\ge\frac
+c2(1+B)\|f\|^2$ by Lemma \ref{fr:K}(ii).
+\end{proof}
+
+\subsection{The eigenfunctions: signs and smoothness}
+
+Let $B\ge0$ and $0<\kappa<\kappa_c(B)$, and let $\xi,\eta,\tau,a,\beta$ be as in Lemma \ref{fr:spec}. Put
+\begin{equation}\label{fr:npm}
+n_\pm=(\xi,\pm i\tau\eta),\qquad\text{so that}\qquad\mathcal A_{\kappa,B}n_\pm=\pm\sigma\,n_\pm ,
+\end{equation}
+because $-i\kappa K(\pm i\tau\eta)=\pm\kappa\tau\xi$ and $-i\kappa D\xi=i\kappa\tau^2\eta=\pm\sigma(\pm i\tau\eta)$.
+By Lemma \ref{fr:spec}(iii),(ii),
+\begin{equation}\label{fr:nnorm}
+\|n_\pm\|^2=\|\xi\|^2+\tau^2\|\eta\|^2\asymp\vartheta+|m| .
+\end{equation}
+
+\begin{lemma}\label{fr:smooth}
+Let $B\ge0$ and $0<\kappa<\kappa_c(B)$.
+\begin{itemize}
+\item[(i)] $|\xi/\varphi-a|\le C\delta_0a\le\frac12a$ on $E_+$. In particular $\xi>0$, and
+$\eta=K^{-1}\xi\ge\xi/U_B>0$ in the interior of $E_+$.
+\item[(ii)] $\|\xi/\varphi\|_{C^n(E_+)}\le C_n\|\xi\|$ and $\|\eta/\varphi\|_{C^n(E_+)}\le C_n\|\eta\|$ for all
+$n\ge0$. Also $\|v_{\kappa,B}/\varphi\|_{C^n(E_+)}\le C_n$ for $(\kappa,B)\in\Omega$.
+\item[(iii)] If $(P,Q)$ is an eigenvector of $\mathcal A_{\kappa,B}$ for the growing rate $+\sigma$ and $P$ is real
+and $\langle u,P\rangle>0$, then $P>0$ in the interior of $E_+$ and
+\[
+Q=i\,\tau K^{-1}P,\qquad\text{that is, } Q=i\times\text{(positive function)}.
+\]
+For the decaying rate $-\sigma$, $Q=-i\tau K^{-1}P$. Extend $\xi,\eta$ to $E$ as even functions. The graph functions
+$f_\pm=(j\xi\pm i\tau\eta)/\varphi$ extend smoothly to the closed set $E$ and satisfy
+\begin{equation}\label{fr:graph}
+\pm\sigma f_\pm=i\kappa\bigl(-U_Bf_\pm+G_\kappa*(pf_\pm)\bigr),\quad\text{i.e.}\quad
+f_\pm=\frac{G_\kappa*(pf_\pm)}{U_B\mp i\tau}\quad\text{on }E,
+\end{equation}
+\[
+\|f_\pm\|_{C^n(E)}\le C_n\|n_\pm\|\le C_n\Bigl(1+\frac{|m|}{\vartheta}\Bigr)^{1/2}\|\xi\|\le
+C_n\,\kappa^{-1}\,\|\xi\|,
+\qquad (G_\kappa*(pf_\pm))(0)=2\int_{E_+}G_\kappa\varphi\,\xi\,dy>0 .
+\]
+\item[(iv)] Let $v_0=v_{\kappa_0,0}$ be the positive normalized null function of $D_{\kappa_0,0}$, let $0\le B\le1$
+and $\frac12\kappa_0\le\kappa<\kappa_c(B)$, and normalize the growing eigenvector by $P=\xi/\|\xi\|$, $Q=i\tau
+K^{-1}P$. Then for all $n\ge0$
+\[
+\Bigl\|\frac{P-v_0}{\varphi}\Bigr\|_{C^n(E_+)}\le C_n(\kappa_0-\kappa+B),\qquad
+\Bigl\|\frac{Q}{\varphi}\Bigr\|_{C^n(E_+)}\le C_n\,\tau\le
+C'_n(\kappa_c(B)-\kappa)^{1/2},\qquad\frac{v_0}\varphi\ge\frac12 .
+\]
+\end{itemize}
+\end{lemma}
+
+So, if the eigenvector is normalized by $\|P\|=1$, all functions $P/\varphi$ and $Q/\varphi$ are bounded in $C^n(E_+)$
+by $C_n$ and $C_n\|Q\|\le C_n\kappa^{-1}$ respectively, uniformly for all $\kappa\in(0,\kappa_c(B))$ and $B\ge0$. For
+$\kappa=\kappa_0$, $B=0$ the corresponding statements hold for $(P,Q)=(v_0,0)$.
+
+\begin{proof}
+Initially in $L^2(E_+,p\,dy)$ put $g=\xi/\varphi$ and $g_1=\eta_1/\varphi=\eta/\varphi-\beta$. By Lemma \ref{fr:elem}(iii)
+and (i), $\int_{E_+}G_\kappa^-(\cdot,y')\varphi(y')u(y')dy'=U_B-\gamma$. Dividing $D\xi=-\tau^2\eta$ and $K\eta=\xi$
+by $\varphi$ almost everywhere we get
+\begin{equation}\label{fr:E}
+U_B\,g+\tau^2g_1=X-\tau^2\beta,\qquad U_B\,g_1-g=-\beta\gamma+Y,
+\end{equation}
+\[
+X(y)=\int_{E_+}G_\kappa^+(y,y')\varphi(y')\xi(y')\,dy',\qquad
+Y(y)=\int_{E_+}G_\kappa^-(y,y')\varphi(y')\eta_1(y')\,dy' .
+\]
+The right sides are continuous on $E_+$ by dominated convergence, since $\varphi\xi,\varphi\eta_1\in L^1(E_+)$
+and the kernels are bounded and continuous for fixed $\kappa>0$. The determinant $U_B^2+\tau^2$ is positive.
+Solving this system therefore defines continuous representatives of $g$ and $g_1$ on the closed interval $E_+$.
+We use these representatives from now on.
+
+(i) Eliminating $g_1$ from \eqref{fr:E} we find
+\begin{equation}\label{fr:g}
+(U_B^2+\tau^2)\,g=U_B(X-\tau^2\beta)+\tau^2(\beta\gamma-Y).
+\end{equation}
+Let $\Lambda_1=X(1)-\tau^2\beta$, $\Lambda=U_B(1)\Lambda_1+\tau^2\beta\gamma(1)$ and $N=U_B(1)^2+\tau^2$. By Lemma
+\ref{fr:elem} and Lemma \ref{fr:spec}(iii) we have on $E_+$
+\begin{gather*}
+|X-X(1)|\le\delta_0\|\xi\|\le C\delta_0a,\qquad |\beta\gamma-\beta\gamma(1)|\le\beta\delta_0\vartheta\le C\delta_0a,\\
+|Y|\le C\|\eta_1\|\le C\delta_0a,\qquad|U_B-U_B(1)|\le C\delta_0U_B(1).
+\end{gather*}
+Moreover $\beta\gamma(1)\le C\vartheta^{1/2}\le Ca$, so that $U_B(1)|\Lambda_1|\le|\Lambda|+C\tau^2a$. Hence the right
+side of \eqref{fr:g} differs from $\Lambda$ by at most
+\[
+C\delta_0U_B(1)|\Lambda_1|+C\delta_0(1+B)a+C\delta_0\tau^2a\le C\delta_0\bigl(|\Lambda|+Na\bigr).
+\]
+Also $|U_B^2+\tau^2-N|\le C\delta_0N$. Therefore $|g-\Lambda/N|\le C\delta_0(|\Lambda|/N+a)$ on $E_+$. We integrate
+against $\varphi^2$. Since $\int\varphi^2g=\langle u,\xi\rangle=a$, this gives $|a-\Lambda/N|\le
+C\delta_0(|\Lambda|/N+a)$. For small $\varepsilon_0$ it follows that $|\Lambda/N-a|\le C\delta_0a$, and then $|g-a|\le
+C\delta_0a$. The assertion on $\eta$ follows almost everywhere from Lemma \ref{fr:K}(iv) and then throughout
+the interior by continuity.
+
+(ii) We need two remarks. First, $U^{(n)}$ is bounded by $C_n$ on $E_+$, since $U'=G_0'*p$ and $|G_0'(v)|\le
+C|v|^{-\alpha}$ is locally integrable. Since $p$ is odd, $\gamma(y)=By+(R_\kappa*p)(y)$ on $E_+$, and for $n\ge1$
+Lemma \ref{fr:kernels}(iii) gives
+\begin{equation}\label{fr:dgamma}
+|\gamma^{(n)}|\le B+\sup_{E_+}|R_\kappa'*p^{(n-1)}|\le C_n\vartheta .
+\end{equation}
+Secondly, let $n\ge1$ and $h\in C^{n-1}(E_+)$. The even and the odd extension $F$ of $\varphi^2h$ to $E$, extended by
+zero to $\mathbb R$, belong to $C_c^{n-1}(\mathbb R)$, because $\varphi$ vanishes to infinite order at the endpoints
+of $E_+$. For $y\in E_+$ we have $\int_{E_+}G_\kappa^\pm(y,y')\varphi(y')^2h(y')dy'=(G_\kappa*F)(y)$, and
+$(G_\kappa*F)^{(n)}=G_\kappa'*F^{(n-1)}$. Since $|G_\kappa'(v)|\le C|v|^{-\alpha}$, it follows that
+\begin{equation}\label{fr:gain}
+\sup_{y\in E_+}\Bigl|\partial_y^n\int_{E_+}G_\kappa^\pm(y,y')\varphi(y')^2h(y')\,dy'\Bigr|\le
+C_n\|h\|_{C^{n-1}(E_+)},\qquad\kappa>0,\ n\ge1 .
+\end{equation}
+We claim that $\|g\|_{C^n(E_+)}\le C_na$ and $\|g_1\|_{C^n(E_+)}\le C_na/(1+B)$. For $n=0$ the first bound is (i), and
+the second one follows from the second equation in \eqref{fr:E}, whose right side is bounded by
+$C\vartheta^{1/2}+C\|\eta_1\|\le Ca$. Let $n\ge1$ and suppose that the claim holds for $n-1$. By \eqref{fr:gain} the
+right sides of \eqref{fr:E} are in $C^n(E_+)$, hence so are $g$ and $g_1$. Differentiating \eqref{fr:E} $n$ times we
+get
+\[
+U_B\,g^{(n)}+\tau^2g_1^{(n)}=\rho_1,\qquad U_B\,g_1^{(n)}-g^{(n)}=\rho_2 ,
+\]
+\[
+\rho_1=X^{(n)}-\sum_{i=1}^n\binom niU_B^{(i)}g^{(n-i)},\qquad\rho_2=-\beta\gamma^{(n)}+Y^{(n)}-\sum_{i=1}^n\binom
+niU_B^{(i)}g_1^{(n-i)} .
+\]
+Here $X$ and $Y$ are the integrals in \eqref{fr:gain} with $h=g$ and $h=g_1$. Since $|U_B^{(i)}|\le C_i(1+B)$, the
+induction hypothesis and \eqref{fr:dgamma} give $|\rho_1|\le C_n(1+B)a$ and $|\rho_2|\le C_na$. Hence
+\[
+|g^{(n)}|=\frac{|U_B\rho_1-\tau^2\rho_2|}{U_B^2+\tau^2}\le
+C_na,\qquad|g_1^{(n)}|=\frac{|\rho_1+U_B\rho_2|}{U_B^2+\tau^2}\le\frac{C_na}{1+B}.
+\]
+This proves the claim. Since $a\le\|\xi\|$ and $\beta+a/(1+B)\le C\vartheta^{-1/2}\le C\|\eta\|$, the first two bounds
+in (ii) follow. For $v=v_{\kappa,B}$ the function $g_v=v/\varphi$ satisfies
+$(U_B-m)g_v=\int_{E_+}G_\kappa^+(\cdot,y')\varphi(y')^2g_v(y')dy'$ with $U_B-m\ge2c_*(1+B)$. The case $n=0$ is Lemma
+\ref{fr:D}(iii), and the induction step is the same.
+
+(iii) Since $\pm\sigma$ are simple, $(P,Q)$ is a multiple of $n_+$, respectively of $n_-$, and $\eta=K^{-1}\xi$. This
+and (i) give the assertions on signs. Let $v_\pm=j\varphi f_\pm=\xi\pm i\tau j\eta$ on $E$, so that $pf_\pm=\varphi
+v_\pm$. On $E_+$ we have $G_\kappa*(pf_\pm)=\int_{E_+}G_\kappa^+(\cdot,y')\varphi\xi\,dy'\pm
+i\tau\int_{E_+}G_\kappa^-(\cdot,y')\varphi\eta\,dy'$, and dividing $D\xi=-\tau^2\eta$, $K\eta=\xi$ by $\varphi$ we see
+that this equals
+\[
+U_B\frac\xi\varphi+\tau^2\frac\eta\varphi\pm i\tau\Bigl(U_B\frac\eta\varphi-\frac\xi\varphi\Bigr)=(U_B\mp
+i\tau)\frac{\xi\pm i\tau\eta}\varphi=(U_B\mp i\tau)f_\pm .
+\]
+This is \eqref{fr:graph} on $E_+$. On $-E_+$ it follows by symmetry: the real part of $f_\pm$ is odd and the imaginary
+part is even, $p$ and $U_B$ are odd. The first bound for $f_\pm$ is (ii), and \eqref{fr:nnorm} and
+$\|\xi\|^2\asymp\vartheta$ give the second one. For the third one use $|m|\le C\kappa^{-(1-\alpha)}$ and $\vartheta\ge
+c\kappa^{1+\alpha}$, which hold by Lemma \ref{fr:D}(v) and because $\kappa\le\kappa_0\le C$. Finally
+$(G_\kappa*(pf_\pm))(0)=\int_EG_\kappa(y)\varphi(y)(\xi\pm i\tau j\eta)(y)\,dy$, and the part with $j$ vanishes.
+
+(iv) In the range considered $\vartheta\asymp1$, $G_\kappa(0)\le C$ and, by Lemma \ref{fr:D}(v) and Lemma
+\ref{fr:spec}(ii), $\tau^2\asymp|m|\asymp\kappa_c(B)-\kappa\le\kappa_0-\kappa$. Put $\epsilon=\kappa_0-\kappa+B$ and
+$\hat\eta=\eta/\|\xi\|=K^{-1}P$. By (ii), $\|\hat\eta/\varphi\|_{C^n}\le C_n$, and this gives the bound for
+$Q=i\tau\hat\eta$. We have $D_{\kappa,B}P=-\tau^2\hat\eta$, and $\|D_{\kappa,B}-D_{\kappa_0,0}\|\le C\epsilon$ by
+Lemma \ref{fr:kernels}(iv) and \eqref{fr:sup}. Hence $\|D_{\kappa_0,0}P\|\le C\epsilon$. Write $P=\cos\theta\,v_0+q$
+with $q\perp v_0$ and $\cos\theta=\langle v_0,P\rangle>0$. By Lemma \ref{fr:D}(iii) the operator $D_{\kappa_0,0}$ is
+bounded below by $3c_*$ on $v_0^\perp$, so $\|q\|\le C\epsilon$. Since $\cos\theta=(1-\|q\|^2)^{1/2}\ge1-\|q\|$, we
+get $\|P-v_0\|\le2\|q\|\le C\epsilon$. Let $\psi=(P-v_0)/\varphi$. Subtracting the equations
+$U_BP-T_\kappa^+P=-\tau^2\hat\eta$ and $Uv_0-T_{\kappa_0}^+v_0=0$ and dividing by $\varphi$ we obtain
+\[
+U\psi=\int_{E_+}G_\kappa^+(\cdot,y')\varphi(y')^2\psi(y')\,dy'+\int_{E_+}(G_\kappa^+-G_{\kappa_0}^+)(\cdot,y')\varphi(y')v_0(y')\,dy'-By\frac
+P\varphi-\tau^2\frac{\hat\eta}\varphi .
+\]
+The last two terms are bounded by $C_n\epsilon$ in $C^n(E_+)$. The same is true for the second one: it is the
+convolution of $G_\kappa-G_{\kappa_0}$ with the even extension of $\varphi v_0=\varphi^2(v_0/\varphi)$, which is
+smooth with compact support, so that all derivatives can be put on this function, and $|G_\kappa-G_{\kappa_0}|\le
+C|\kappa-\kappa_0|$. The first term is at most $C\|P-v_0\|\le C\epsilon$ in absolute value by the Cauchy--Schwarz
+inequality, and by \eqref{fr:gain} its derivative of order $n\ge1$ is at most $C_n\|\psi\|_{C^{n-1}}$. Since $U\ge c$
+on $E_+$, induction on $n$ gives $\|\psi\|_{C^n(E_+)}\le C_n\epsilon$. The last inequality in (iv) is in Lemma
+\ref{fr:D}(iii).
+\end{proof}
+
+\subsection{Size of the growth rate and its dependence on \texorpdfstring{$B$}{B}}
+
+We extend $\tau$ and $\sigma=\kappa\tau$ by $\tau(\kappa,B)=\sigma(\kappa,B)=0$ for $\kappa\ge\kappa_c(B)$.
+
+\begin{lemma}\label{fr:rate}\leavevmode
+\begin{itemize}
+\item[(i)] For all $B\ge0$ and $0<\kappa<\kappa_c(B)$,
+\[
+\tau(\kappa,B)^2\asymp\Bigl(1-\frac\kappa{\kappa_c(B)}\Bigr)\bigl(\kappa^{2\alpha}+B\kappa^{-(1-\alpha)}\bigr),\qquad
+\sigma(\kappa,B)^2\asymp\Bigl(1-\frac\kappa{\kappa_c(B)}\Bigr)\bigl(\kappa^{2+2\alpha}+B\kappa^{1+\alpha}\bigr).
+\]
+In particular, for $B=0$, $\tau(\kappa,0)^2\asymp\kappa^{2\alpha}(\kappa_0-\kappa)$ on $(0,\kappa_0)$. For
+$\kappa\le\frac23\kappa_c(B)$ we have $\tau^2\asymp\kappa^{2\alpha}+B\kappa^{-(1-\alpha)}$, and
+$\sigma\asymp\kappa^{1+\alpha}$ if moreover $B\le\kappa^{1+\alpha}$, but $\sigma\asymp(B\kappa^{1+\alpha})^{1/2}$ if
+$B\ge\kappa^{1+\alpha}$.
+\item[(ii)] In the region $\{B\ge0,\ 0<\kappa<\kappa_c(B)\}$ the quantities $\tau^2,\xi,\eta$ are $C^\infty$ functions
+of $(\kappa,B)$, and for $\partial\in\{\partial_\kappa,\partial_B\}$
+\[
+\partial(\tau^2)=\tau^2\langle\eta,(\partial K)\eta\rangle-\langle\xi,(\partial D)\xi\rangle .
+\]
+In particular $\partial_B(\tau^2)=\tau^2\int y\,\eta^2-\int y\,\xi^2$, and
+\[
+c\,|m|-C\vartheta\le\partial_B(\tau^2)\le C|m|-c\,\vartheta .
+\]
+\item[(iii)] There are $\kappa_1,r,B_1\in(0,1]$, depending only on $\alpha$, such that $\kappa_2:=\kappa_0-r$ satisfies
+$\kappa_1<\kappa_2$ and $\kappa_c(B_1)>\kappa_2\ge\frac34\kappa_0$, and such that for $0\le B\le B_1$
+\[
+\begin{aligned}
+\partial_B(\tau^2)&\ge c\,\kappa^{-(1-\alpha)}&&\text{for }0<\kappa\le\kappa_1,\\
+-C\le\partial_B(\tau^2)&\le-c\quad\text{and}\quad-C\le\partial_\kappa(\tau^2)\le-c&&\text{for
+}\kappa_2\le\kappa<\kappa_c(B).
+\end{aligned}
+\]
+Thus $\sigma(\kappa,B)$ is strictly increasing in $B$ at low frequencies. For $0\le B<B'\le B_1$ and $\kappa\ge\kappa_2$ we have $\sigma(\kappa,B')\le\sigma(\kappa,B)$, strictly if $\kappa<\kappa_c(B)$. Indeed the derivative has the indicated sign while the rate is positive. Once the decreasing threshold reaches $\kappa$, the rate stays zero.
+\item[(iv)] For all $\kappa>0$ and $B\ge0$
+\begin{equation}\label{fr:sigmaB}
+|\sigma(\kappa,B)^2-\sigma(\kappa,0)^2|\le CB\kappa^{1+\alpha}.
+\end{equation}
+Consequently $|\sigma(\kappa,B)-\sigma(\kappa,0)|\le CB\kappa^{1+\alpha}/\sigma(\kappa,0)\le
+CB(\kappa_0-\kappa)^{-1/2}$ for $0<\kappa<\kappa_0$, and
+\[
+\sigma(\kappa,B)\le\sigma(\kappa,0)+C\min\bigl\{B,\,(B\kappa^{1+\alpha})^{1/2}\bigr\}\qquad(\kappa>0,\ B\ge0),
+\]
+while $\sigma(\kappa,B)\le\sigma(\kappa,0)$ if $\kappa\ge\kappa_2$ and $B\le B_1$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) Combine Lemma \ref{fr:spec}(ii) with Lemma \ref{fr:D}(v), and note that $\vartheta\asymp\kappa^{1+\alpha}+B$
+because $\kappa\le\kappa_0\le C$.
+
+(ii) Since $K\ge c\vartheta>0$, the operators $K^{\pm1/2}$ are real analytic locally in $(\kappa,B)$, also
+near each point with $B=0$. Indeed choose $M>\|K\|$ at the given point. In a neighbourhood the norm of
+$1-K/M$ stays strictly below one, so the binomial series for the two powers converge in operator norm.
+Thus $H$ is real analytic. Its eigenvalue $-\tau^2$ is simple and isolated, so the projection argument
+of Lemma \ref{fr:D}(iii) applies, with sign fixed by $\langle u,K^{1/2}w\rangle>0$.
+Hence $\tau^2$, $w$, $\xi=K^{1/2}w$ and $\eta=K^{-1/2}w$ are real analytic on the unstable region.
+We differentiate $\langle\xi,(D+\tau^2K^{-1})\xi\rangle=0$. Since
+$(D+\tau^2K^{-1})\xi=0$, the terms with $\partial\xi$ vanish, and
+\[
+\langle\xi,(\partial D)\xi\rangle+\partial(\tau^2)\langle\xi,K^{-1}\xi\rangle-\tau^2\langle K^{-1}\xi,(\partial
+K)K^{-1}\xi\rangle=0 .
+\]
+Now use $\langle\xi,K^{-1}\xi\rangle=1$ and $K^{-1}\xi=\eta$. For $\partial_B$ we have
+$\partial_BD=\partial_BK=y\in[\frac34,\frac54]$, $\tau^2\|\eta\|^2\asymp|m|$ and $\|\xi\|^2\asymp\vartheta$.
+
+(iii) If $\kappa\le\frac23\kappa_c(B)$ and $B\le1$, then $|m|\ge c\kappa^{-(1-\alpha)}$ and $\vartheta\le2$. So (ii)
+gives the first inequality if $\kappa_1\le\frac23\kappa_c(1)$ is small; here $\kappa_c(1)\ge c$ by Lemma
+\ref{fr:D}(iv). Let $\frac12\kappa_0\le\kappa<\kappa_c(B)$ and
+$B\le1$. Then $\vartheta\asymp1$ and $|m|\le C(\kappa_c(B)-\kappa)\le C(\kappa_0-\kappa)$. Hence
+$C|m|-c\vartheta\le-c'$ if $\kappa_0-\kappa$ is small enough. For the derivative in $\kappa$, $\partial_\kappa D$ is
+the operator $f\mapsto\varphi\int_{E_+}(-\partial_\kappa G_\kappa^+)(\cdot,y')\varphi f\,dy'$. Since $\xi\ge0$ by
+Lemma \ref{fr:smooth}(i), Lemma \ref{fr:kernels}(iv) shows that $\langle\xi,(\partial_\kappa
+D)\xi\rangle\asymp(\int\varphi\xi)^2=a^2\asymp1$, while $\|\partial_\kappa K\|\le C$ and $\tau^2\|\eta\|^2\le C|m|\le
+C(\kappa_0-\kappa)$. Thus both derivatives have the indicated bounds if
+$\kappa_0-r\le\kappa<\kappa_c(B)$ and $B\le1$, with a single sufficiently small $r>0$ depending only on $\alpha$.
+We can take $r\le\min\{1,\kappa_0/4\}$ uniformly because $\kappa_0\ge c$, and put $\kappa_2=\kappa_0-r$.
+Lemma \ref{fr:D}(iv) and the mean value theorem applied to $x\mapsto x^{-(1-\alpha)}$ on
+$[\kappa_c(B),\kappa_0]$ give $\kappa_0-\kappa_c(B)\le C B$. Take $0<B_1\le1$ with $CB_1<r$.
+The width $r$ and $B_1$ are independent of the profile, although the centre $\kappa_0$ can vary with it.
+
+(iv) Let $\kappa<\kappa_c(B)$. Then $\kappa<\kappa_c(B')$ for $0\le B'\le B$. By (ii), Lemma \ref{fr:D}(v) and Lemma
+\ref{fr:D}(iv), at $(\kappa,B')$ we have $|\partial_B(\tau^2)|\le C(|m|+\vartheta)\le C(\kappa^{-(1-\alpha)}+1+B)\le
+C\kappa^{-(1-\alpha)}$. Integrating over $[0,B]$ and multiplying by $\kappa^2$ we get \eqref{fr:sigmaB}. Let
+$\kappa_c(B)\le\kappa<\kappa_0$. Then $\sigma(\kappa,B)=0$, and by Lemma \ref{fr:spec}(ii) and Lemma
+\ref{fr:D}(iv),(v)
+\[
+\sigma(\kappa,0)^2\le C\kappa^2\,|m(\kappa,0)|\,\kappa^{1+\alpha}\le
+C\kappa^{3+\alpha}\bigl(\kappa_c(B)^{-(1-\alpha)}-\kappa_0^{-(1-\alpha)}\bigr)\le CB\kappa^{1+\alpha} .
+\]
+For $\kappa\ge\kappa_0$ both terms vanish. This proves \eqref{fr:sigmaB}. Dividing by
+$\sigma(\kappa,B)+\sigma(\kappa,0)\ge\sigma(\kappa,0)\ge c\kappa^{1+\alpha}(\kappa_0-\kappa)^{1/2}$ gives the first
+consequence. The bound with $(B\kappa^{1+\alpha})^{1/2}$ follows from $|x-y|\le|x^2-y^2|^{1/2}$ for $x,y\ge0$. The
+last assertion follows from (iii) by integration in $B$ if $\kappa_2\le\kappa<\kappa_c(B)$, and it is trivial for
+$\kappa\geq\kappa_c(B)$. It remains to prove $\sigma(\kappa,B)\le\sigma(\kappa,0)+CB$. For $\kappa\ge\kappa_0$ this is
+trivial. For $\kappa<\kappa_0$ and $B\ge B_1$ it follows from the bound with the square root, since
+$(B\kappa^{1+\alpha})^{1/2}\le CB_1^{-1/2}B$. For $B\le B_1$ it follows from the last assertion if $\kappa\ge\kappa_2$
+and from the first consequence if $\kappa\le\kappa_2$.
+\end{proof}
+
+\noindent\emph{Remark (no monotonicity in $B$).} Both $D$ and $K$ increase with $B$. The first effect stabilizes, the
+second one destabilizes, and none of them dominates in general. By Lemma \ref{fr:rate}(i),(iii) one has
+$\sigma(\kappa,B)^2\ge\sigma(\kappa,0)^2+cB\kappa^{1+\alpha}$ for $\kappa\le\kappa_1$, $B\le B_1$, and
+$\sigma(\kappa,B)/\sigma(\kappa,0)\to\infty$ as $\kappa\to0$ for every fixed $B>0$. So
+$\sigma(\kappa,B)\le\sigma(\kappa,0)$ is false at low frequencies.
+
+For completeness consider the limit of two fronts, $\varepsilon_0\to0$ with $\kappa>0$ and $B\ge0$ fixed.
+Put $a_0=C_\alpha2^{1-\alpha}$, $d_\kappa=a_0-G_\kappa(0)-G_\kappa(2)$ and
+$k_\kappa=a_0-G_\kappa(0)+G_\kappa(2)$. On each of the varying spaces $L^2(E_+)$, compare $D,K$ with
+\[
+D^{\rm app}=(a_0+B)(1-\Pi)+(d_\kappa+B)\Pi,\qquad
+K^{\rm app}=(a_0+B)(1-\Pi)+(k_\kappa+B)\Pi .
+\]
+The norm differences are $O((1+B)\varepsilon_0^{1-\alpha})$ by \eqref{fr:sup} and \eqref{fr:osc} applied in
+both arguments, since $G_0^-(1,1)=a_0$ and $\int_{E_+}p=1$. Also $k_\kappa>0$ by Lemma \ref{fr:kernels}(iii)
+integrated from $0$ to $2$. By uniform polynomial approximation of the square root on a common bounded
+spectral interval, $H$ differs in norm by $o(1)$ from $K^{\rm app}D^{\rm app}$. Taking the negative part
+of the spectral infimum gives
+$\tau^2\to\max\{0,-(d_\kappa+B)(k_\kappa+B)\}$.
+The function $d_\kappa$ increases strictly from $-\infty$ to $a_0$, so its unique zero is the limiting
+threshold at $B=0$, by comparison of the signs of $\inf\operatorname{spec}D$ on either side.
+When $d_\kappa<0$, the derivative of the limit with respect to $B$ at $B=0$ is
+$2(G_\kappa(0)-a_0)$. Its sign changes at the unique $\kappa$ with $G_\kappa(0)=a_0$.
+There $d_\kappa=-G_\kappa(2)<0$, placing this point strictly below the limiting threshold and below
+$\kappa_0$ for all sufficiently small $\varepsilon_0$. This limit is not needed in the construction.
+
+\subsection{Projections and the group in the unstable region}
+
+Let $B\ge0$ and $0<\kappa<\kappa_c(B)$. For $X=(P,Q)$ and $X'=(P',Q')$ in $L^2\times L^2$ put
+\[
+\mathcal E(X)=\langle P,DP\rangle+\langle Q,KQ\rangle,\qquad[X,X']=\langle P,Q'\rangle+\langle Q,P'\rangle ,
+\]
+\begin{equation}\label{fr:proj}
+P_\pm X=c_\pm(X)\,n_\pm,\qquad c_\pm(X)=\frac12\Bigl(\langle\eta,P\rangle\mp\frac
+i\tau\langle\xi,Q\rangle\Bigr),\qquad P_0=1-P_+-P_- .
+\end{equation}
+
+\begin{lemma}\label{fr:group}
+Let $B\ge0$ and $0<\kappa<\kappa_c(B)$.
+\begin{itemize}
+\item[(i)] $P_+,P_-,P_0$ are the spectral projections of $\mathcal A_{\kappa,B}$ for $\{\sigma\}$, $\{-\sigma\}$ and
+the rest of the spectrum. We have $P_0X=(P-\langle\eta,P\rangle\xi,\ Q-\langle\xi,Q\rangle\eta)$, the range of $P_0$
+is $\mathcal X_0=\{(e,f):\langle\eta,e\rangle=0,\ \langle\xi,f\rangle=0\}$, $c_+(X)=[n_-,X]/(2i\tau)$ and
+$c_-(X)=-[n_+,X]/(2i\tau)$. The projections are $C^\infty$ functions of $(\kappa,B)$ in the operator norm.
+\item[(ii)] $\mathcal E(S(t)X)=\mathcal E(X)$ and $[S(t)X,S(t)X']=[X,X']$ for all $t\in\mathbb R$. Moreover
+\[
+\mathcal E(X)=\mathcal E(P_0X)-4\tau^2\operatorname{Re}\bigl(\overline{c_+(X)}\,c_-(X)\bigr),\qquad
+c(1+B)\|P_0X\|^2\le\mathcal E(P_0X)\le C(1+B)\|P_0X\|^2 .
+\]
+In particular $\mathcal E(X)\ge c(1+B)\|P_0X\|^2\ge0$ if $P_+X=0$, that is, if $[n_-,X]=0$, and also if $P_-X=0$.
+\item[(iii)] $\|P_++P_-\|\le C$, $\|P_0\|\le C$, and
+\[
+\|P_\pm\|=\frac{\|\xi\|^2+\tau^2\|\eta\|^2}{2\tau}\asymp\Bigl(\frac{|m|}\vartheta\Bigr)^{1/2}+\Bigl(\frac\vartheta{|m|}\Bigr)^{1/2}.
+\]
+\item[(iv)] For all $t\in\mathbb R$, $\|S_{\kappa,B}(t)P_0\|\le C$ and
+\[
+\|S_{\kappa,B}(t)\|\le C\,e^{\sigma|t|}\Bigl(1+\min\Bigl\{\kappa(|m|+\vartheta)|t|,\
+\Bigl(\frac{|m|}\vartheta\Bigr)^{1/2}+\Bigl(\frac\vartheta{|m|}\Bigr)^{1/2}\Bigr\}\Bigr).
+\]
+For $t\ge0$, $\|S_{\kappa,B}(t)(1-P_+)\|\le C+e^{-\sigma t}\|P_-\|$ and $\|S_{\kappa,B}(-t)(1-P_-)\|\le C+e^{-\sigma
+t}\|P_+\|$.
+\item[(v)] Let $F=(\kappa F_1,\kappa F_2)$ with $F_1,F_2\in L^2$. Then $P_\pm F=c_\pm(F)(\xi,\pm i\tau\eta)$ with
+\[
+\|c_\pm(F)\xi\|\le C\kappa\Bigl(\|F_1\|+\Bigl(\frac\vartheta{|m|}\Bigr)^{1/2}\|F_2\|\Bigr),\qquad
+\|c_\pm(F)\tau\eta\|\le C\kappa\Bigl(\Bigl(\frac{|m|}\vartheta\Bigr)^{1/2}\|F_1\|+\|F_2\|\Bigr).
+\]
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) Since $\langle\eta,\xi\rangle=1$, the map $\Pi_1X=(\langle\eta,P\rangle\xi,\langle\xi,Q\rangle\eta)$ is a
+projection with kernel $\mathcal X_0$. Its range is spanned by $n_+$ and $n_-$, and $(x\xi,y\eta)=c_+n_++c_-n_-$ holds
+if and only if $c_++c_-=x$ and $i\tau(c_+-c_-)=y$, that is $c_\pm=\frac12(x\mp\frac i\tau y)$. So $P_++P_-=\Pi_1$, and
+$P_+,P_-,P_0$ are projections with sum $1$ whose mutual products vanish. The space $\mathcal X_0$ is invariant under
+$\mathcal A$: if $(e,f)\in\mathcal X_0$, then $\langle\eta,Kf\rangle=\langle\xi,f\rangle=0$ and
+$\langle\xi,De\rangle=-\tau^2\langle\eta,e\rangle=0$. Hence the three projections commute with $\mathcal A$. In the
+variables of the proof of Lemma \ref{fr:spec}(i), $\mathcal X_0$ is the space $w^\perp\times w^\perp$, on which the
+spectrum does not contain $\pm\sigma$. This proves the first assertion. The formulas for $c_\pm$ follow from
+$[n_-,X]=\langle\xi,Q\rangle+i\tau\langle\eta,P\rangle$ and $[n_+,X]=\langle\xi,Q\rangle-i\tau\langle\eta,P\rangle$.
+The smoothness is Lemma \ref{fr:rate}(ii).
+
+(ii) The scalar product is antilinear in the first argument. For $X(t)=S(t)X$,
+\[
+\frac d{dt}\mathcal E(X)=2\operatorname{Re}\langle DP,-i\kappa KQ\rangle+2\operatorname{Re}\langle KQ,-i\kappa
+DP\rangle=2\operatorname{Re}\bigl(-i\kappa\cdot2\operatorname{Re}\langle DP,KQ\rangle\bigr)=0,
+\]
+\[
+\frac d{dt}[X,X']=i\kappa\langle KQ,Q'\rangle-i\kappa\langle P,DP'\rangle+i\kappa\langle DP,P'\rangle-i\kappa\langle
+Q,KQ'\rangle=0 .
+\]
+Let $\mathcal E(\cdot,\cdot)$ be the sesquilinear form of $\mathcal E$. For $(e,f)\in\mathcal X_0$ we have $\mathcal
+E(n_\pm,(e,f))=\langle D\xi,e\rangle\mp i\tau\langle K\eta,f\rangle=-\tau^2\langle\eta,e\rangle\mp
+i\tau\langle\xi,f\rangle=0$. By \eqref{fr:norms}, $\mathcal E(n_\pm)=-\tau^2+\tau^2=0$ and $\mathcal
+E(n_+,n_-)=-\tau^2+(-i\tau)(-i\tau)=-2\tau^2$. This gives the formula for $\mathcal E(X)$. The bounds for $\mathcal
+E(P_0X)$ are Lemma \ref{fr:spec}(iv).
+
+(iii) $\Pi_1$ acts separately on the two components, by operators of rank one with norm $\|\xi\|\|\eta\|\le C$.
+$P_\pm$ has rank one, and its norm is the product of $\|n_\pm\|=(\|\xi\|^2+\tau^2\|\eta\|^2)^{1/2}$ and of the norm
+$\frac12(\|\eta\|^2+\tau^{-2}\|\xi\|^2)^{1/2}$ of $c_\pm$. By Lemma \ref{fr:spec}(ii),(iii) this is comparable to
+$(\vartheta+|m|)/(|m|\vartheta)^{1/2}$.
+
+(iv) By (ii), $\mathcal E(S(t)P_0X)=\mathcal E(P_0X)$, and $S(t)P_0X\in\mathcal X_0$. So $\|S(t)P_0X\|\le C\|P_0X\|\le
+C\|X\|$. Let $x=\langle\eta,P\rangle$ and $y=\langle\xi,Q\rangle$. Then $S(t)\Pi_1X=(x(t)\xi,y(t)\eta)$ with
+$x'=-i\kappa y$, $y'=i\kappa\tau^2x$, that is
+\[
+x(t)=x\cosh\sigma t-\frac i\tau\,y\sinh\sigma t,\qquad y(t)=y\cosh\sigma t+i\tau\,x\sinh\sigma t .
+\]
+Since $|x|\le\|\eta\|\|X\|$ and $|y|\le\|\xi\|\|X\|$,
+\[
+\|S(t)\Pi_1\|\le2\|\xi\|\|\eta\|\cosh\sigma t+|\sinh\sigma t|\Bigl(\frac{\|\xi\|^2}\tau+\tau\|\eta\|^2\Bigr)\le
+C\cosh\sigma t+C|\sinh\sigma
+t|\Bigl(\Bigl(\frac\vartheta{|m|}\Bigr)^{1/2}+\Bigl(\frac{|m|}\vartheta\Bigr)^{1/2}\Bigr).
+\]
+Now $|\sinh\sigma t|\le\min\{1,\sigma|t|\}e^{\sigma|t|}$, and $\sigma=\kappa\tau\le C\kappa(|m|\vartheta)^{1/2}$ gives
+$\sigma\bigl((\vartheta/|m|)^{1/2}+(|m|/\vartheta)^{1/2}\bigr)\le C\kappa(\vartheta+|m|)$. The remaining assertions
+follow from $S(t)(1-P_+)=e^{-\sigma t}P_-+S(t)P_0$ and $S(-t)(1-P_-)=e^{-\sigma t}P_++S(-t)P_0$.
+
+(v) $|c_\pm(F)|\le\frac\kappa2(\|\eta\|\|F_1\|+\tau^{-1}\|\xi\|\|F_2\|)$. Multiply by $\|\xi\|$ and by $\tau\|\eta\|$,
+respectively, and use Lemma \ref{fr:spec}(ii),(iii).
+\end{proof}
+
+\subsection{The group in the stable region}
+
+\begin{lemma}\label{fr:stable}
+Let $B\ge0$ and $\kappa\ge\kappa_c(B)$. Then $m(\kappa,B)\ge0$ and, for all $t\in\mathbb R$,
+\[
+\|S_{\kappa,B}(t)\|\le C\Bigl(1+\min\Bigl\{\kappa(1+B)|t|,\ \Bigl(\frac{1+B}{m(\kappa,B)}\Bigr)^{1/2}\Bigr\}\Bigr),
+\]
+where the second entry is $+\infty$ if $m(\kappa,B)=0$. If $0<\delta\le1$ and $\kappa\ge\kappa_0+\delta$, then
+$\|S_{\kappa,B}(t)\|\le C\delta^{-1/2}$ for all $B\ge0$ and $t\in\mathbb R$.
+\end{lemma}
+
+\begin{proof}
+We have $\vartheta\asymp1+B$. This is clear for $B\ge1$, and for $B\le1$ it follows from $\kappa\ge\kappa_c(1)\ge c$.
+Hence $c(1+B)\le K\le C(1+B)$ by Lemma \ref{fr:K}(ii), and $0\le D\le C(1+B)$. So $H=K^{1/2}DK^{1/2}\ge0$, $\|H\|\le
+C(1+B)^2$ and $H\ge m(\kappa,B)K\ge c\,m(\kappa,B)(1+B)$. In the variables $e=K^{-1/2}P$, $f=K^{1/2}Q$ the system is
+$e'=-i\kappa f$, $f'=-i\kappa He$, and so
+\[
+\begin{aligned}
+P(t)&=K^{1/2}\cos(\kappa tH^{1/2})K^{-1/2}P(0)-iK^{1/2}\,\frac{\sin(\kappa tH^{1/2})}{H^{1/2}}\,K^{1/2}Q(0),\\
+Q(t)&=K^{-1/2}\cos(\kappa tH^{1/2})K^{1/2}Q(0)-iK^{-1/2}H^{1/2}\sin(\kappa tH^{1/2})K^{-1/2}P(0),
+\end{aligned}
+\]
+where $\sin(\kappa t\sqrt h)/\sqrt h:=\kappa t$ for $h=0$. The operators with the cosine are bounded by
+$\|K^{1/2}\|\|K^{-1/2}\|\le C$, and the last one by $C(1+B)^{-1}\|H\|^{1/2}\le C$. Since $|\sin(\kappa t\sqrt h)/\sqrt
+h|\le\min\{\kappa|t|,h^{-1/2}\}$, the remaining one is bounded by $C(1+B)\min\{\kappa|t|,(m(\kappa,B)(1+B))^{-1/2}\}$.
+This is the first assertion. If $\kappa\ge\kappa_0+\delta$, then $m(\kappa,B)\ge c\delta(1+B)$ by Lemma \ref{fr:D}(v).
+\end{proof}
+
+\subsection{Summary in the form used later}
+
+Let $B_1$ be as in Lemma \ref{fr:rate}(iii), so that $B_1\le1$ and $\kappa_c(B_1)\ge\frac34\kappa_0$. We recall that
+all constants depend only on $\alpha$ and that $S=S_{\kappa,B}$, $P_\pm$, $P_0$, $\sigma=\sigma(\kappa,B)$.
+
+\begin{lemma}\label{fr:small}\leavevmode
+\begin{itemize}
+\item[(I)] \emph{Low frequencies.} Let $B\ge0$ and $0<\kappa\le\frac23\kappa_c(B)$. This includes all $0\le B\le B_1$,
+$0<\kappa\le\frac12\kappa_0$. Then
+\[
+\kappa\|P_\pm\|\asymp(1+B\kappa^{-1-\alpha})^{-1/2}\le1,\qquad\|P_0\|\le C,\qquad\|S(t)P_0\|\le C,
+\]
+\[
+\kappa\|S(t)\|\le C\bigl(\kappa+\min\{1,\kappa^{1+\alpha}|t|\}\bigr)e^{\sigma|t|}\qquad(t\in\mathbb R),
+\]
+where $\sigma^2\asymp\kappa^{2+2\alpha}+B\kappa^{1+\alpha}$. If $F=(\kappa F_1,\kappa F_2)$ then the first component
+of $P_\pm F$ is at most $C\kappa(\|F_1\|+\|F_2\|)$ and the second one at most $C\|F_1\|+C\kappa\|F_2\|$, in the norm
+of $L^2$. In particular
+\[
+\|S(t)P_\pm F\|=e^{\pm\sigma t}\|P_\pm F\|\le C\,e^{\pm\sigma t}\,(\|F_1\|+\kappa\|F_2\|),\qquad\|S(t)F\|\le
+C\,e^{\sigma|t|}(\|F_1\|+\|F_2\|).
+\]
+\item[(II)] \emph{Below the threshold.} Let $0\le B\le B_1$ and $\frac12\kappa_0\le\kappa<\kappa_c(B)$. Then
+$\tau(\kappa,B)^2\asymp\kappa_c(B)-\kappa$, $\|P_0\|\le C$, $\|S(t)P_0\|\le C$ and
+\[
+\|P_\pm\|\asymp(\kappa_c(B)-\kappa)^{-1/2},\qquad\|S(t)\|\le
+C\bigl(1+\min\{|t|,(\kappa_c(B)-\kappa)^{-1/2}\}\bigr)e^{\sigma|t|}\quad(t\in\mathbb R),
+\]
+\[
+\|S(t)(1-P_+)\|\le C(\kappa_c(B)-\kappa)^{-1/2}\quad(t\ge0).
+\]
+\item[(III)] \emph{Above the threshold.} Let $0\le B\le B_1$ and $\kappa_c(B)\le\kappa\le\kappa_0+1$. Then
+\[
+\|S(t)\|\le C\bigl(1+\min\{|t|,(\kappa-\kappa_c(B))^{-1/2}\}\bigr)\qquad(t\in\mathbb R).
+\]
+\item[(IV)] \emph{High frequencies.} Let $B\ge0$, $0<\delta\le1$ and $\kappa\ge\kappa_0+\delta$. Then $\|S(t)\|\le
+C\delta^{-1/2}$ for all $t\in\mathbb R$.
+\end{itemize}
+For $B=0$ one has to put $\kappa_c(B)=\kappa_0$. Furthermore $0\le\kappa_0-\kappa_c(B)\le CB$ for $0\le B\le1$.
+\end{lemma}
+
+\begin{proof}
+(I) If $B\le B_1$ then $\frac23\kappa_c(B)\ge\frac12\kappa_0$. By Lemma \ref{fr:D}(v) and (iv),
+$|m|\asymp\kappa^{-(1-\alpha)}$, and $\vartheta\le1+B\le C\kappa^{-(1-\alpha)}\le C|m|$. Also
+$\vartheta\asymp\kappa^{1+\alpha}+B$. Hence $(\vartheta/|m|)^{1/2}\le C$, and
+$\kappa(|m|/\vartheta)^{1/2}\asymp\kappa\bigl(\kappa^{-(1-\alpha)}/(\kappa^{1+\alpha}+B)\bigr)^{1/2}=(1+B\kappa^{-1-\alpha})^{-1/2}$,
+while $\kappa(|m|+\vartheta)\le C\kappa^\alpha$. Now everything follows from Lemma \ref{fr:group} and Lemma
+\ref{fr:rate}(i), since $\kappa\le C$.
+
+(II) Here $\vartheta\asymp1$, $\kappa\asymp1$ and $|m|\asymp\kappa_c(B)-\kappa\le C$ by Lemma \ref{fr:D}(v). Use Lemma
+\ref{fr:spec}(ii) and Lemma \ref{fr:group}(iii),(iv).
+
+(III) By Lemma \ref{fr:D}(v), $m(\kappa,B)\ge c(\kappa-\kappa_c(B))$. Use Lemma \ref{fr:stable}. (IV) is contained in
+Lemma \ref{fr:stable}. The last assertion follows from Lemma \ref{fr:D}(iv) and $\kappa_0\le C$.
+\end{proof}
+
+For $B>B_1$ the ranges (I)--(IV) do not cover all frequencies between $\frac23\kappa_c(B)$ and $\kappa_0$. There Lemma
+\ref{fr:group} and Lemma \ref{fr:stable} have to be used directly.
+
+\noindent\emph{Remark (very low frequencies).} In (I) no smallness of $B$ compared with $\kappa$ is required. If
+$B\le\kappa^{1+\alpha}$, then $\sigma\asymp\kappa^{1+\alpha}$. If $B\ge\kappa^{1+\alpha}$, then
+$\sigma\asymp(B\kappa^{1+\alpha})^{1/2}$, with $c\kappa^{1+\alpha}\le\sigma\le CB$. The upper bounds for
+$\kappa\|P_\pm\|$, $\|P_0\|$, $\|S(t)P_0\|$ and $\kappa e^{-\sigma|t|}\|S(t)\|$ hold in both cases.
+For bounded $F_1,F_2$ a forcing of the form $(\kappa F_1,\kappa F_2)$ has bounded growing and decaying
+projections at low frequencies because $\|P_\pm\|\le C\kappa^{-1}$. Up to terms
+of size $O(\kappa)$ only $F_1$ matters, and only in the second component.
+
+\subsection{The frequency of the wave}
+
+\begin{lemma}\label{fr:lambda}
+There are $\mu_0\in(0,1]$ and $0<c_\lambda\le C_\lambda$, depending only on $\alpha$, such that for
+$0<\mu\le\mu_0$ there is exactly one
+$\lambda_f=\lambda_f(\mu)\in[\kappa_2,\kappa_0)$ with $\tau(\lambda_f,0)=\mu$. It satisfies
+\[
+c_\lambda\le\tfrac34\kappa_0\le\lambda_f<\kappa_0\le C_\lambda,\qquad
+c\mu^2\le\kappa_0-\lambda_f\le C\mu^2,\qquad\sigma(\lambda_f,0)=\lambda_f\mu .
+\]
+Every other $\kappa\in(0,\kappa_0)$ with $\tau(\kappa,0)=\mu$ satisfies $c\mu^{1/\alpha}\le\kappa\le C\mu^{1/\alpha}$,
+and there is at least one such $\kappa$. Moreover $\lambda_f=\kappa_0-c_\sharp^{-1}\mu^2+O(\mu^4)$ with
+$c_\sharp=\lim_{\kappa\uparrow\kappa_0}(-\partial_\kappa\tau^2)(\kappa,0)\in[c,C]$, where the constant in $O(\mu^4)$
+depends on $\alpha$ and $\varphi$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{fr:rate}(i),(iii) the function $\theta(\kappa)=\tau(\kappa,0)^2$ is continuous on $[\kappa_2,\kappa_0]$
+with $\theta(\kappa_0)=0$, and $-C\le\theta'\le-c$ on $[\kappa_2,\kappa_0)$. As $\kappa_0-\kappa_2=r$ is uniform,
+we may take $\mu_0^2=\min\{1,cr/2\}$, so $2\mu_0^2\le\theta(\kappa_2)$. Then for $0<\mu\le\mu_0$ there is
+exactly one zero of $\theta-\mu^2$ in $[\kappa_2,\kappa_0)$, and the bounds for $\kappa_0-\lambda_f$ follow by
+integrating $\theta'$. Lemma \ref{fr:D}(iv) gives uniform positive lower and upper bounds for $\kappa_0$,
+and $\kappa_2\ge3\kappa_0/4$. This proves the asserted bounds with $c_\lambda,C_\lambda$.
+If $\kappa<\kappa_2$
+and $\tau(\kappa,0)=\mu$, then Lemma \ref{fr:rate}(i) gives $\mu^2\asymp\kappa^{2\alpha}$. There is such a $\kappa$
+because $\theta$ is continuous on $(0,\kappa_2]$, tends to $0$ as $\kappa\to0$ and satisfies $\theta(\kappa_2)>\mu^2$.
+Near $\kappa_0$ the operator $H_{\kappa,0}$ is a $C^\infty$ function of $\kappa$, and its lowest eigenvalue is simple
+and isolated, because $\langle g,H_{\kappa,0}\,g\rangle\ge c\|g\|^2$ if $K^{1/2}g\perp u$, as in the proof of Lemma
+\ref{fr:spec}(i), and the lowest eigenvalue vanishes at $\kappa_0$. This eigenvalue equals $-\theta(\kappa)$ for
+$\kappa\le\kappa_0$. Its negative gives a smooth continuation from the left, distinct on the right from the
+zero extension of the growth rate. Applying Taylor's theorem to this continuation gives
+$\mu^2=c_\sharp(\kappa_0-\lambda_f)+O((\kappa_0-\lambda_f)^2)$ with
+$c_\sharp=-\theta'(\kappa_0-)\in[c,C]$. The bound $\kappa_0-\lambda_f\le C\mu^2$ yields the expansion.
+\end{proof}
+
+\subsection{An additional estimate: the resolvent at real points}
+
+The following estimate is used when the nonlinear wave is constructed.
+
+\begin{lemma}\label{fr:res}
+Let $\zeta\in\mathbb R$.
+\begin{itemize}
+\item[(i)] Let $B\ge0$, $0<\kappa<\kappa_c(B)$ and $\zeta\ne\pm\sigma$. Then $(\zeta-\mathcal
+A)^{-1}P_\pm=(\zeta\mp\sigma)^{-1}P_\pm$ and $\|(\zeta-\mathcal A)^{-1}P_0\|\le
+C\bigl(\zeta^2+\kappa^2(1+B)\vartheta\bigr)^{-1/2}$.
+\item[(ii)] Let $B\ge0$, $0<\delta\le1$ and $\kappa\ge\kappa_0+\delta$. Then $\|(\zeta-\mathcal A)^{-1}\|\le
+C\delta^{-1/2}\bigl(\zeta^2+\delta\kappa^2(1+B)^2\bigr)^{-1/2}$.
+\item[(iii)] Let $0<\mu\le\mu_0$, $\kappa=\lambda_f(\mu)$, $B=0$, $h=\lambda_f\mu$ and let $n\ge2$ be an integer. Then $\|(nh-\mathcal
+A)^{-1}\|\le Cn^{-1}\mu^{-2}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) The first formula is clear. On $\mathcal X_0$ the scalar product $\mathcal E(\cdot,\cdot)$ defines a norm
+equivalent to $(1+B)^{1/2}\|\cdot\|$, with constants depending only on $\alpha$, by Lemma \ref{fr:spec}(iv). By Lemma
+\ref{fr:group}(ii) the group is unitary for this scalar product, so that $\mathcal A|_{\mathcal X_0}$ is skew-adjoint,
+and the norm of its resolvent at $\zeta$ is the inverse of the distance of $\zeta$ to its spectrum. By the proof of
+Lemma \ref{fr:spec}(i) this spectrum is contained in $\{\pm i\kappa\sqrt h:h\ge c(1+B)\vartheta\}$. (ii) Now $\mathcal
+E(\cdot,\cdot)$ is a scalar product on $L^2\times L^2$ with $c\delta(1+B)\|X\|^2\le\mathcal E(X)\le C(1+B)\|X\|^2$, by
+Lemma \ref{fr:D}(v) and Lemma \ref{fr:K}(ii). The spectrum of $\mathcal A$ is $\{\pm i\kappa\sqrt
+h:h\in\operatorname{spec}H\}$, and $H\ge c\,\delta(1+B)K\ge c\,\delta(1+B)^2$, because $\vartheta\asymp1+B$ for
+$\kappa\ge\kappa_0$, see the proof of Lemma \ref{fr:stable}. (iii) Here $\vartheta\asymp1$,
+$\sigma=h$, $\|P_\pm\|\le C\mu^{-1}$ by Lemma \ref{fr:small}(II), and $nh\mp\sigma\ge(n-1)h\ge cn\mu$. So the parts
+with $P_\pm$ contribute at most $Cn^{-1}\mu^{-2}$, and by (i) the part with $P_0$ contributes at most $C(nh)^{-1}\le
+Cn^{-1}\mu^{-1}$.
+\end{proof}
+
+In particular, for $|k|\ge2$ and $\kappa=\lambda_f|k|$ one can use (ii) with
+$\delta=\min\{1,\kappa_0/2\}$, since $\kappa\ge3\kappa_0/2$. Both $\delta$ and $\kappa$ are bounded below
+by positive constants depending only on $\alpha$. With $B=0$ this gives a uniform bound at $\zeta=nh$ for
+$n\ge1$. Together with (iii) and complex conjugation at negative frequencies this gives (H2) and (H3) in
+Section \ref{nl:s:wave} on the weighted space, by the norm identity in Section \ref{fr:setting}.
+For (H1) the growing graph in Lemma \ref{fr:smooth}(iii) is continuous and nonzero, and the embedding
+of $C^0(E)$ into $L^2(E,\varphi^2dy)$ is injective for our profile. Simplicity in Lemma \ref{fr:spec}(i)
+therefore implies one-dimensionality in $C^0(E)$ as well.

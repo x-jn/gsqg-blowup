@@ -1,0 +1,100 @@
+\begin{abstract}
+For every $0<\alpha<1$, we prove the existence of smooth, real-valued initial data of mean zero on the two-dimensional torus for which the inviscid generalized surface quasi-geostrophic equation
+\[
+\partial_t\theta+u\cdot\nabla\theta=0,\qquad
+u=J\nabla(-\Delta)^{-1+\alpha/2}\theta,\qquad J(a,b)=(-b,a)
+\]
+has a unique smooth solution with finite maximal lifetime $T_*$. The time integral of $\|\nabla\theta(t)\|_{L^\infty}$ diverges as $t$ approaches $T_*$. The initial datum can be chosen even, with a unique global maximum at the origin and all positive-order derivatives vanishing there.
+Following Silvestre's construction for the surface quasi-geostrophic equation, we use a sequence of progressively thinner strips. A slowly growing wave on each strip stretches the next one. For $0<\alpha<1$, strict monotonicity of an indefinite quadratic form controls the passage of horizontal frequencies through the instability threshold. We solve the nonlinear equation for the level sets on the whole line in Wiener norms with a decreasing radius of horizontal analyticity.
+\end{abstract}
+
+\section{Introduction}\label{in:sec}
+
+\subsection{The result}
+Let $\mathbb T^2=(\mathbb R/2\pi\mathbb Z)^2$ and $J(a,b)=(-b,a)$. For $0<\alpha<1$ we consider the initial value problem
+\begin{equation}\label{in:eq}
+\theta_t+u\cdot\nabla\theta=0,\qquad u=\mathcal U\theta:=J\nabla(-\Delta)^{-1+\alpha/2}\theta,\qquad\theta(0,\cdot)=\theta_0\qquad\text{on }\mathbb T^2,
+\end{equation}
+where the multiplier of $(-\Delta)^{-1+\alpha/2}$ is set equal to zero at the zero frequency. For $\theta_0\in C^\infty(\mathbb T^2)$ there is a unique smooth solution on a maximal interval $[0,T_*)$, see Lemma \ref{ou:local}.
+
+\begin{theorem}\label{in:main}
+Let $0<\alpha<1$. There is a function $\theta_0\in C^\infty(\mathbb T^2)$ with zero average for which $T_*<\infty$. In particular $\int_0^{T_*}|\nabla\theta(t)|_{L^\infty}dt=\infty$. Moreover $\theta_0$ can be chosen such that
+\[
+\theta_0(-z)=\theta_0(z)<\theta_0(0)\quad\text{for }z\ne0,\qquad\partial^\beta\theta_0(0)=0\quad\text{for all }|\beta|>0 .
+\]
+\end{theorem}
+
+If $\theta$ is a solution, then so is $A\theta(At,z)$ for every $A>0$. So every number in $(0,\infty)$ is the maximal time of existence for some smooth initial datum with the same additional properties. See \eqref{co:scaling} and its proof.
+
+\subsection{Related results}
+Equation \eqref{in:eq} interpolates between the two-dimensional Euler equation in vorticity form at $\alpha=0$ and the surface quasi-geostrophic equation (SQG) at $\alpha=1$. Constantin, Majda and Tabak \cite{CMT} studied front formation for SQG and gave a continuation criterion in terms of the time integral of the gradient supremum. Chae, Constantin and Wu \cite{CCW} treated a broader class of active scalar equations. We use the exponent in \eqref{in:eq} throughout this comparison. The parameter in \cite{HK,HQSW,JZ,KRYZ,Zlatos} equals $\alpha/2$.
+
+Large gradients can occur even for solutions that remain smooth for all time. For the Euler equation, Kiselev and \v{S}ver\'ak \cite{KS} obtained double exponential growth of the vorticity gradient in a disk. On the torus, Zlato\v{s} \cite{ZE} obtained exponential growth of the vorticity Hessian for smooth data. For SQG, Kiselev and Nazarov \cite{KN} showed that an initially small Sobolev norm of sufficiently high order can exceed any prescribed bound. For each $0<\alpha<2$, He and Kiselev \cite{HK} constructed smooth periodic data for which
+$\sup_{0\le t\le T}\|\nabla^2\theta(t)\|_{L^\infty}\ge e^{\gamma T}$
+for some $\gamma>0$ whenever the solution remains smooth through $T$.
+
+The starting point for the present work is Silvestre's construction of a finite-time singularity for smooth periodic SQG data \cite{Silvestre}. We follow his strategy of successively thinner strips. The spectral and nonlinear estimates needed for $0<\alpha<1$ are proved here. At the SQG endpoint, Wang \cite{Wang} and Xu \cite{Xu} also treat smooth, compactly supported data on the plane.
+
+The geometry and regularity of the data play a different role in the patch problem, where the scalar jumps across a moving curve. On the half-plane, Kiselev, Ryzhik, Yao and Zlato\v{s} \cite{KRYZ} proved finite-time singularity formation for patches with $H^3$ boundaries when $0<\alpha<1/12$. Gancedo and Patel \cite{GP} extended the range to $0<\alpha<1/3$ for $H^2$ boundaries. On the plane, Jeon and Zlato\v{s} \cite{JZ} proved blow-up of the $L^2$ norm of curvature for initially touching patches when $0<\alpha\le1/3$. Chen and Sun \cite{ChenSun} proved uniqueness for $H^2$ patches when $0<\alpha<1$ and local well-posedness for a bounded simply connected $H^2$ patch at $\alpha=1$. For $7/4<\alpha<2$, G\'omez-Serrano and Pasquariello \cite{GSP} constructed self-similar fronts whose unbounded graphs develop a corner.
+
+For the half-plane equation with smooth initial data, Zlato\v{s} \cite{Zlatos} obtained finite-time breakdown for $0<\alpha\le1/2$ in spaces allowing growth of the normal derivative near the boundary. On the plane, one-dimensional reductions yield infinite-energy solutions for SQG \cite{CastroCordoba} and self-similar blow-up for $0<\alpha<2$ \cite{HQSW}. In the latter construction the scalar is linear in the transverse variable and hence unbounded. For $1<\alpha<2$, C\'ordoba, Dom\'inguez, Lucas-Manch\'on and Mart\'inez-Zoroa \cite{CDLM} proved loss of Sobolev regularity with time-dependent forcing.
+
+\subsection{The mechanism}
+Let $b$ be an even bump function of one variable which is equal to $1$ near the origin. The strip $\theta=b(y)$ is a steady state, and its velocity near the origin is the shear flow $\beta_0(y,0)+O(|y|^{3})$ with $\beta_0>0$. The strip is unstable for long horizontal waves. A wave
+of small amplitude $r$, whose horizontal frequency is slightly below the end point of the band of unstable frequencies, grows at a small rate $h$. If its phase is chosen such that the strip becomes narrower at the origin, then the velocity gradient at the origin is approximately
+\begin{equation}\label{in:matrix}
+\begin{pmatrix}0&\beta_0\\c\,r&0\end{pmatrix},\qquad c>0 .
+\end{equation}
+So the origin is a hyperbolic stagnation point. A horizontal line element turns into the expanding direction of this matrix, whose slope $\sqrt{cr/\beta_0}$ is small, and from then on it is stretched at the rate $\sqrt{c\beta_0r}$; this is made precise in Lemma \ref{ou:stretch}, see \eqref{ou:z} and \eqref{ou:zz}. The amplitude $r$ is proportional to $e^{hs}$, where $s\leq 0$ is the time, and thus the logarithm of the total stretching up to the time $0$ is comparable to $\sqrt{r_0}/h$, where $r_0$ is the final
+amplitude. It is large if $h\ll\sqrt{r_0}\ll1$. At the time $-S$ the wave has the amplitude $r_0e^{-hS}$, and we take $hS=c_0L$ with a large number $L$. This small factor compensates the large derivatives which the wave has at the initial time, before it is deformed by the preceding strips.
+
+Now a second, much thinner strip of width $w$ and amplitude $a$ is placed in the region where the first function is constant. If line elements at the origin are stretched by the factor $R$, then the width of the second strip near the origin becomes $w/R$, because the flow is incompressible, and the velocity gradient
+of this strip is of size $H=a(R/w)^\alpha$. We take
+\begin{equation}\label{in:scales}
+w=\exp(-\sqrt l),\qquad R\approx e^{cl},\qquad a=H(w/R)^\alpha,
+\end{equation}
+with a large number $l$ and $H\ll e^{\sqrt l}$. Then $a\,w^{-m}\approx He^{(m-\alpha)\sqrt l-c\alpha l}$ is small for every fixed $m$, although $H$ is large. Here $\alpha>0$ is essential. The second strip carries a wave which stretches a third one, and so on. The time during which the strip $j$
+is used is of the order $L_j^{41}/H_j$, where $L_j=L_{j-1}^{5/4}$ and $H_j$ grows faster than every power of $L_j$. So infinitely many strips can be used in a bounded time, and the initial value $\sum_ja_jq_j^0$ is smooth.
+
+A strip is also unstable for perturbations which grow much faster than the wave that we want, and the time during which it is used is long compared with the inverse of the fastest growth rate. Therefore certain components of the solution have to be prescribed at the final time, and the initial values of all strips are found
+simultaneously by a fixed point theorem on a compact convex set $\mathcal X$ of initial data. This is done under the assumption that all these data have smooth solutions on $[0,T]$. At the fixed point the first $j$ strips together have a velocity gradient of size $H_j$ at the origin at the time $T$. But all the partial sums $\sum_{i\le j}a_iq_i$
+are transported by the same flow, they are even, and their initial values are bounded in $C^2$; if the flow is smooth, their velocity gradients at the origin are bounded. This contradiction shows that at least one element of $\mathcal X$ has a solution which is not smooth on $[0,T]$. All this is as in \cite{Silvestre}.
+
+\subsection{What is different for \texorpdfstring{$\alpha<1$}{alpha<1}}\label{in:diff}
+The kernel of $\mathcal U$ is of size $|z|^{-1-\alpha}$, which is locally integrable. This simplifies some parts, but the arguments of \cite{Silvestre} for one strip cannot be repeated with other exponents. The main points are the following.
+
+(1) \emph{Long waves.} The kernel $G_\kappa$ of $(\kappa^2-\partial_y^2)^{-1+\alpha/2}$ is bounded for fixed $\kappa>0$, with $G_\kappa(0)\asymp\kappa^{-(1-\alpha)}$ as $\kappa\to0$. If $\alpha=1$, then it is unbounded near $y=0$, and $G_\kappa(y)$ diverges only logarithmically as $\kappa\to0$ for fixed $y\ne0$. In the presence of an exterior shear $B\ge0$ the growth rate of long waves is of the size
+$\sigma^2\asymp\kappa^{1+\alpha}(B+\kappa^{1+\alpha})$, and it is not monotone in $B$. The linear theory with frozen coefficients is developed from the beginning in Section \ref{fr:sec}.
+
+(2) \emph{Time dependent coefficients.} The preceding strips stretch and shear the strip under consideration, and so the horizontal frequencies decrease with time and pass through the threshold of instability. For each frequency the linear equation with frozen coefficients conserves an indefinite quadratic form
+with at most one negative direction. In our situation this form is strictly decreasing along the solutions, at a rate which is given by the decrease of the exterior shear. This alone allows us to select for each frequency a solution on the given finite time interval, and to estimate it in weighted norms with constants which are powers of $Q=\exp((\log L)^2)$. No analysis of the crossing is
+necessary (Section \ref{ev:sec}).
+
+(3) \emph{The nonlinear equation for one strip.} The strip is much longer than the wave. We consider it on the whole line and solve the equation for its level sets by a contraction in weighted norms of Wiener type in the horizontal frequency. These norms do not see the length of the strip. The loss of one
+horizontal derivative is compensated by a radius of analyticity in the horizontal variable which decreases slowly in time (Sections \ref{sec:nl} and \ref{st:sec}).
+
+(4) \emph{Comparison.} The solution of \eqref{in:eq} is compared with the approximate solutions for single strips in $L^1$ and $L^\infty$. For this we need to know that a strip does not spread in the vertical direction far from the origin. This is proved by a recursion over the scales (Lemma \ref{ou:spread}).
+
+(5) \emph{The first strip.} The first strip closes up around the torus. We admit all frequencies $n/N$, where $N$ is the number of the wavelengths, and treat the first strip in the same way as the others. Its initial value is one of the unknowns of the fixed point argument.
+
+\subsection{Organization and notation}\label{in:org}
+Section \ref{fr:sec} contains the spectral theory of the linearised operator with frozen coefficients. Section \ref{sec:nl} contains the estimates for the nonlinear terms of the equation for the level sets, and the construction of an exact nonlinear wave which grows at the rate $h$. Section \ref{ev:sec} treats the linear equation with
+time dependent coefficients. In Section \ref{st:sec} we solve the nonlinear equation for one strip in the exterior field of the other ones. The results are Proposition \ref{st:S} for the strips $j\ge2$ and Proposition \ref{st:S1} for the first strip. Section \ref{ou:sec} contains the outer argument. It is written
+as a conditional theorem, with the statements of Propositions \ref{st:S} and \ref{st:S1} as hypotheses, and it can be read independently of Sections \ref{fr:sec}--\ref{st:sec}, from which only the bounds $c_\lambda\le\lambda_f\le C_\lambda$ of Lemma \ref{fr:lambda} are used. In Section \ref{co:sec} we check that the hypotheses are what
+has been proved, and conclude.
+
+The following parameters are used throughout. For the strip $j\ge2$ we write $l=L_{j-1}$, $L=L_j$, $Q=Q_j$, $H=H_j$, $H_p=H_{j-1}$ and $w=w_j$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{\quad}p{.4\textwidth}@{}}
+$L_j=L_{j-1}^{5/4}$, \quad$Q_j=\exp((\log L_j)^2)$, \quad$H_1=1$, \quad$H_j=Q_jH_{j-1}$ &sizes, \eqref{ou:seq}\\
+$w_j=\exp(-\sqrt{L_{j-1}})$, \quad$a_j=H_j(w_j/R_{j-1})^\alpha$ &width and amplitude of the strip $j\ge2$ (the formula for $a_j$ holds at the fixed point)\\
+$T=L_1^{40}$ &final time\\
+$\mu=L^{-40}$, \quad$\lambda_f=\lambda_f(\mu)$, \quad$h=\lambda_f\mu$ &frequency and growth rate of the wave, Lemma \ref{fr:lambda}\\
+$r_0=L^{-78}$, \quad$r(s)=r_0e^{hs}$ &amplitude of the wave at the time $s\le0$\\
+$S=c_0L/h$, \quad$s_e=-S$ &the wave is used for $s_e\le s\le0$\\
+$D=\exp(\frac\alpha{100}\sqrt l)$, \quad$R_b=DQ^{1000}$ &regions in which the strips are compared, in units of the width\\
+$M_a=Q^{C_M}$, \quad$d=D/(100M_a)$ &size $e^{-M_a}$ of the error; scale at which the kernel is cut off
+\end{tabular}
+\end{center}
+Every section has its own conventions for constants, which are stated at its beginning. In general $C,c>0$ are constants which do not depend on $j$ and which may change from line to line, and $x\asymp y$ means $cx\le y\le Cx$. If a statement involves a number $m$ of derivatives, then the lower bound for $L_j$ may depend on $m$.

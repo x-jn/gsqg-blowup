@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite-time singularities for generalized SQG between Euler and SQG"
+  description: >-
+    For each real exponent strictly between zero and one, the inviscid,
+    unforced generalized surface quasi-geostrophic equation on the
+    two-dimensional torus admits smooth real initial data of mean zero
+    with a positive finite maximal smooth lifespan. The smooth solution is
+    unique, and the time integral of the spatial supremum of its gradient
+    magnitude diverges at that lifespan. The same initial datum is centrally
+    even and has its unique strict global maximum at the origin, where every
+    positive-order derivative vanishes. A second theorem prescribes any
+    positive lifespan while retaining all these properties.
+  authors:
+    - "Jianuo Xu"
+  responsible_maintainers:
+    - "Jianuo Xu"
+  license: "CC-BY-4.0"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35B44", "35Q35"]
+
+sources:
+  - title: >-
+      Finite time singularities for the generalized surface quasi-geostrophic
+      equations between Euler and SQG
+    type: paper
+    id: "Jianuo Xu, 25 December 2026, paper/gsqg.pdf"
+    location: "Theorem 1.1 and the scaling observation immediately following it"
+    relationship: formalizes
+    note: >-
+      The paper and proof were developed together from a text written by
+      Claude under human research direction. The accompanying paper
+      includes the mathematical changes made during formalization.
+  - title: "Formation of singularities for the surface quasi-geostrophic equation"
+    type: paper
+    id: "https://hexagonmath.org/2612.02082v1"
+    contributors:
+      - name: "Luis Silvestre"
+        role: "Contributor of the Hexagon submission"
+    relationship: background
+    note: >-
+      The strip construction for the SQG endpoint inspired the approach.
+      The equation and the strip estimates depend on the exponent here.
+
+related_formalizations:
+  - id: "https://github.com/luissilvestre/sqg-lean/tree/755e0e178984c1e3c1dbb6cde032683c4e329c8e"
+    relationship: other
+    note: >-
+      Luis Silvestre's Lean development for the SQG endpoint served as a
+      reference for mathematical ideas and proof organization. This project
+      independently implements the generalized equation and its proof.
+
+status:
+  scope: >-
+    The compared statements concern smooth solutions of the unforced,
+    nondissipative equation on the torus of period 2π in both variables
+    for 0 < α < 1. The assertions are existential. They specify neither
+    a particular initial datum nor a singularity location or profile.
+    The endpoints are outside the scope of both statements.
+  main_results:
+    - declaration: "Gsqg.main"
+      file: "Gsqg/Main.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.prescribed"
+      file: "Gsqg/Main.lean"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: other
+      models: ["Claude"]
+      tool_setup: "Mathematical arguments and preparation of the initial text."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex coordinated parallel agents for proof analysis, corrections
+        to the mathematical arguments, Lean 4 implementation and checking.
+  notes: >-
+    Jianuo Xu provided research guidance and other contributions.
+    AI systems wrote the text. At submission, no human has checked and
+    understood any part of the proof.
+
+fidelity:
+  divergences: >-
+    The torus is represented by periodic lifts. The maximal time is the
+    supremum of closed smooth solution intervals and divergence uses a
+    nonnegative extended integral on the half-open lifespan. The prescribed
+    time statement retains the additional initial data properties.
+    Intermediate arguments include a local restriction to the central
+    periodic cell and explicit absolute convergence conditions for
+    multilinear integrals. The two selected conclusions exclude the
+    exploratory numerical observations about wave coefficients.
+
+review:
+  status: "unchecked"
+  notes: >-
+    AI agents examined parts of the development during its production.
+    No completed review of this submission, human peer review or registry
+    acceptance is claimed.

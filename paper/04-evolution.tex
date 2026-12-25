@@ -1,0 +1,407 @@
+\section{The linear equation with time dependent coefficients}\label{ev:sec}
+
+\subsection{Setting}\label{ev:setting}
+We use the operators $D_{\kappa,B},K_{\kappa,B},\mathcal A_{\kappa,B}$ on $\mathsf H=L^2(E_+)\times L^2(E_+)$ of Section \ref{fr:sec}, and
+$\phi=\varphi$. Let $\mu=L^{-40}$, let $\lambda_f=\lambda_f(\mu)$ be the frequency of Lemma \ref{fr:lambda}, let $0<c_0\le1$ and
+\[
+h=\lambda_f\mu,\quad Q=\exp((\log L)^2),\quad S=c_0L/h,\quad s_e=-S,\quad r_0=L^{-78},\quad r(s)=r_0e^{hs},\quad r_e=r(s_e)=r_0e^{-c_0L}.
+\]
+Let $s_0<-2S$ and let $\lambda,B:[s_0,0]\to(0,\infty)$ be Lipschitz functions with the following properties, where $C_\Lambda\ge3$ is a constant.
+\begin{itemize}
+\item[($\Lambda$1)] $|s_0|\le Q^2$. Both functions are nonincreasing, $\lambda(0)=\lambda_f$, $\lambda+B+|\lambda_s|+|B_s|\le Q^{C_\Lambda}$, and $-B_s\ge Q^{-3}$ almost everywhere.
+\item[($\Lambda$2)] $|\lambda-\lambda_f|+B\le Q^{-1/2}$ on $[-2S,0]$.
+\end{itemize}
+Put $I=[s_0,s_e]$, $J=[s_e,0]$. For $k>0$ we consider
+\begin{equation}\label{ev:eq}
+X_s=\mathcal A(s)X+F,\qquad \mathcal A(s)=\mathcal A^{(k)}(s)=\mathcal A_{\lambda(s)k,B(s)},\qquad X=(P,\mathsf Q)\in\mathsf H .
+\end{equation}
+Let $f$ be a function on $E$ with $\phi f\in L^2(E)$. We write $j\phi f=P+j\mathsf Q$ with even functions $P,\mathsf Q$ and identify $f$ with $X=(P,\mathsf Q)|_{E_+}$. So
+\begin{equation}\label{ev:graphf}
+f=(jP+\mathsf Q)/\phi,\qquad |\phi f|_{L^2(E)}=\sqrt2\,\|X\| ,
+\end{equation}
+where the quotient represents an equivalence class in $L^2(E,\phi^2dy)$. We call it the graph function of $X$. We take point values only when a continuous representative has been established, in which case it is unique by positivity of $\phi$ in the interior. In these coordinates $f_s=i\kappa(-U_Bf+G_\kappa*(pf)+N)$, $\kappa=\lambda k$, is equation \eqref{ev:eq} with
+\begin{equation}\label{ev:F}
+F=i\lambda k\,\iota N,\qquad \iota N=(\phi\,N_{\rm odd},\ \phi N_{\rm even})|_{E_+}.
+\end{equation}
+For $k<0$ the equation is the complex conjugate of the one for $|k|$, and all definitions are extended by conjugation. We put $k_1=Q^{-C_1}$, where $C_1=C_1(\alpha,C_\Lambda)$ is chosen in the
+proof of Proposition \ref{ev:E}. In this section $C$ and $c$ depend only on $\alpha$ and the profile. Constants $C_m$ may also depend on the derivative order $m$. The constants $C',C'',C_2,C_*$ and the exponents $C_m$ in $Q^{C_m}$ may additionally depend on $C_\Lambda,C_1$. We take $L$ sufficiently large in terms of these constants
+and of $c_0$. In particular $L^n\le Q^{1/100}$ for every fixed power $n$ which occurs, and $Q^{n}\le e^{c_0L/100}$. The function $\mathcal A(s)$ is Lipschitz continuous with values in the bounded operators (Lemma \ref{fr:kernels}(iv)), so that
+\eqref{ev:eq} has exactly one absolutely continuous solution with a given value at one time for every $F\in L^1([s_0,0];\mathsf H)$. We take Bochner integrals of strongly measurable sources, interpret differential equations with such sources almost everywhere and use essential time suprema for their $L^\infty$ bounds. Let $\Phi(s,u)$ be the propagator of the homogeneous equation.
+
+For $X=(P,\mathsf Q)$ let $X^\flat=(\mathsf Q,P)$. We recall $[X,X']=\langle P,\mathsf Q'\rangle+\langle\mathsf Q,P'\rangle$. So $[X,X^\flat]=\|X\|^2$ and $|[X,X']|\le\|X\|\|X'\|$. Let
+\[
+\mathcal E_s(X)=\langle P,D(s)P\rangle+\langle\mathsf Q,K(s)\mathsf Q\rangle,\qquad D(s)=D_{\lambda(s)k,B(s)},\quad K(s)=K_{\lambda(s)k,B(s)} .
+\]
+
+\begin{lemma}\label{ev:mon}
+Let $X,X'$ be solutions of \eqref{ev:eq} with $F=0$ on an interval. Then $[X,X']$ is constant, and $\mathcal E_s(X(s))$ is Lipschitz continuous with
+$\frac d{ds}\mathcal E_s(X(s))\le-\frac12Q^{-3}\|X(s)\|^2$ almost everywhere.
+\end{lemma}
+\begin{proof}
+With $\kappa=\lambda k$ we have $\langle-i\kappa K\mathsf Q,\mathsf Q'\rangle+\langle P,-i\kappa DP'\rangle+\langle-i\kappa DP,P'\rangle+\langle\mathsf Q,-i\kappa K\mathsf Q'\rangle=0$, because $K,D$ are
+self-adjoint and the inner product is antilinear in the first argument. Next, $2\operatorname{Re}\langle P,D(-i\kappa K\mathsf Q)\rangle+2\operatorname{Re}\langle\mathsf Q,K(-i\kappa DP)\rangle=
+2\kappa\operatorname{Im}(\langle DP,K\mathsf Q\rangle+\langle K\mathsf Q,DP\rangle)=0$. Thus $\frac d{ds}\mathcal E_s(X)=\langle P,D_sP\rangle+\langle\mathsf Q,K_s\mathsf Q\rangle$, where
+$D_s=B_sy+\kappa_s\partial_\kappa D$ and $K_s=B_sy+\kappa_s\partial_\kappa K$. By Lemma \ref{fr:D}(i) $\partial_\kappa D,\partial_\kappa K\ge0$, and $\kappa_s\le0$. Finally $y\ge\frac34$ on $E_+$ and $B_s\le-Q^{-3}$.
+\end{proof}
+
+\noindent\emph{Why a monotonicity assumption matters.}
+With $\kappa$ constant the energy derivative is $B_s\int_{E_+} y(|P|^2+|\mathsf Q|^2)\,dy$. There is even a parametric resonance example if the hypotheses on the time dependence are dropped. We give the details for sufficiently small $\varepsilon_0$ depending on $\alpha$ only. This example is separate from the selection argument.
+
+Freeze $B=1$ and put
+\[
+ V=1-G_0(2),\qquad d=V-G_\kappa(0)-G_\kappa(2),\qquad
+ b_*=V-G_\kappa(0)+G_\kappa(2).
+\]
+Choose $\kappa>0$ with $0<d<b_*$ and $db_*=V^2/4$. Indeed $V>0$, $b_*>d$,
+and the continuous function $\max(d,0)b_*$ vanishes near zero and tends to $V^2$ at infinity
+by \eqref{fr:G}. Keep this $\kappa$ fixed. With $u,\Pi$ as in Section \ref{fr:setting},
+we have in operator norm as $\varepsilon_0\to0$
+\[
+ D=V(I-\Pi)+d\Pi+o(1),\qquad K=V(I-\Pi)+b_*\Pi+o(1),\qquad S=I+o(1),
+\]
+where $S$ denotes multiplication by the vertical variable on $E_+$. Indeed the arguments of the
+kernels in $T_\kappa^\pm$ and $U$ converge uniformly to $0$ or $2$, so continuity and
+\eqref{fr:sup} give these estimates uniformly in the profile. The changes in $D,K$ at another
+value of $B$ are both $(B-1)S$. Thus for sufficiently thin profiles and $B$ sufficiently close
+to $1$, both operators are uniformly positive. Each such frozen flow is bounded by conservation
+of its positive definite energy.
+
+We construct a real mode directly. Set $g=V^2-db_*>0$ and
+$R=KD-V^2(I-\Pi)-db_*\Pi$, so $\|R\|=o(1)$. On the real unit ball of $u^\perp$ the map
+\[
+ z\longmapsto g^{-1}\bigl(\langle u,R(u+z)\rangle z-(I-\Pi)R(u+z)\bigr)
+\]
+has norm and Lipschitz constant at most $4\|R\|/g$. For small $\varepsilon_0$ it has a
+fixed point $z=o(1)$. Taking $x=u+z$ gives $KDx=\rho^2x$ with
+$\rho^2=db_*+\langle u,Rx\rangle$ and $\rho>0$. Then
+\[
+ y=Dx/\rho,\qquad Ky=\rho x,\qquad
+ \rho=V/2+o(1),\qquad y=\sqrt{d/b_*}\,u+o(1).
+\]
+In particular $\ell=\langle y,x\rangle>0$ and $\langle x,Sx\rangle>\langle y,Sy\rangle$.
+
+On the invariant real subspace write $(P,\mathsf Q)=(P,-iQ)$ with $P,Q$ real and put
+\[
+ A=\kappa\begin{pmatrix}0&-K\\D&0\end{pmatrix},\qquad
+ L_1=\kappa\begin{pmatrix}0&-S\\S&0\end{pmatrix},\qquad
+ \omega=\kappa\rho,\qquad T_p=\pi/\omega .
+\]
+For $B(t)=1+\delta\cos(2\omega t)$ the generator is $A+\delta\cos(2\omega t)L_1$.
+Define $J_0=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ and
+\[
+ I_* (a,b)=(ax,by),\qquad
+ C_*(P,Q)=\ell^{-1}(\langle y,P\rangle,\langle x,Q\rangle),\qquad
+ P_*=I_*C_* .
+\]
+Self-adjointness and the mode equations give $C_*I_*=I$, $AI_*=I_*\omega J_0$ and
+$C_*A=\omega J_0 C_*$. Hence $M_0=e^{T_p A}$ satisfies $M_0P_*=P_*M_0=-P_*$.
+
+Moreover $\|(M_0-I)(I-P_*)\|=o(1)$. To see this, $P_*=\operatorname{diag}(\Pi,\Pi)+o(1)$,
+and $A$ on the range of $I-\operatorname{diag}(\Pi,\Pi)$ differs by $o(1)$ from
+$2\omega J_0$, with $J_0$ acting on pairs of functions. For $h=(I-P_*)f$, both $h$ and $J_0 h$ have $\operatorname{diag}(\Pi,\Pi)$ component of norm $o(1)\|f\|$, since this projection commutes with $J_0$. The comparison
+curve $\cos(2\omega t)h+\sin(2\omega t)J_0 h$ therefore solves the unperturbed equation
+up to a forcing of norm $o(1)\|f\|$, uniformly on $[0,T_p]$. Gronwall's inequality
+gives the claim since $T_p$ and $\|A\|$ are bounded and the curve returns to $h$.
+Consequently $Z_{\rm b}=M_0+I+2P_*=2I+(M_0-I)(I-P_*)$ is invertible.
+
+Let $F_\delta(t)$ be the fundamental solution with $F_\delta(0)=I$ and put
+$M_\delta=F_\delta(T_p)$. Differentiating $e^{(t-s)A}F_\delta(s)$ in $s$ gives
+\[
+ F_\delta(t)-e^{tA}
+   =\delta\int_0^t\cos(2\omega s)e^{(t-s)A}L_1F_\delta(s)\,ds .
+\]
+For $|\delta|\le1$, Gronwall's inequality bounds $F_\delta$ uniformly on $[0,T_p]$.
+Thus the left side is $O(|\delta|)$ in operator norm, and substituting this estimate
+back into the integral gives
+\[
+ M_\delta=M_0+\delta M'_0+O(\delta^2),\qquad
+ M'_0=\int_0^{T_p}\cos(2\omega s)e^{(T_p-s)A}L_1e^{sA}\,ds.
+\]
+The compression $C_*L_1I_*$ has off-diagonal entries $-\beta,\gamma$ and zero diagonal,
+where $\beta=\kappa\langle y,Sy\rangle/\ell$ and $\gamma=\kappa\langle x,Sx\rangle/\ell$.
+Writing $H=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, this matrix is
+$(\gamma+\beta)J_0/2+(\gamma-\beta)H/2$. Since
+$e^{-\theta J_0}He^{\theta J_0}=\cos(2\theta)H+\sin(2\theta)\operatorname{diag}(1,-1)$
+and $e^{\pi J_0}=-I$, integration gives $C_*M'_0I_*=-cH$, where
+$c=(\gamma-\beta)T_p/4>0$.
+
+For $\delta>0$ and $0\le r\le2c$ put
+\[
+ X_r=(M_\delta-M_0)/\delta+rI,\qquad Z_r=Z_{\rm b}+\delta X_r .
+\]
+For sufficiently small $\delta$, all these $Z_r$ are invertible by the uniform
+bound on $X_r$. Since $Z_{\rm b}^{-1}I_*=I_*/2$, at each fixed $r$
+\[
+ \det(C_*X_r Z_r^{-1} I_*)\longrightarrow (r^2-c^2)/4 .
+\]
+The determinant is continuous in $r$ and has opposite signs at $0$ and $2c$.
+At a zero $r\in(0,2c)$ choose $0\ne w\in\operatorname{ran}P_*$ with
+$P_*X_r Z_r^{-1}w=0$. Setting $v=Z_r^{-1}w$ gives $w=P_* Z_r v=2P_*v$,
+whence $M_\delta v=-(1+\delta r)v$. Finally periodicity and uniqueness yield
+$F_\delta(t+nT_p)v=(-1-\delta r)^n F_\delta(t)v$. The orbit never vanishes,
+so its norm is bounded above and below by positive multiples of
+$\exp(t\log(1+\delta r)/T_p)$ for $t\ge0$, by compactness of one period.
+
+\subsection{Hyperplanes on which the energy is nonnegative}
+\begin{lemma}\label{ev:hyp}
+There is $C'$ such that the following holds. Let $k_1\le k\le\frac72$, $s'\in[s_0,0]$, and let $0\ne Y'\in\mathsf H$ with $[Y',Y']=0$ be such that $\mathcal E_{s'}(X)\ge0$ for all $X\in\mathsf H$ with $[Y',X]=0$. Let $Y$ be the solution
+of \eqref{ev:eq} with $F=0$ and $Y(s')=Y'$.
+\begin{itemize}
+\item[(a)] If $X$ solves \eqref{ev:eq} with $F=0$ on $[s_1,s']$ and $[Y,X]=0$, then $\mathcal E_s(X(s))\ge0$ for $s_1\le s\le s'$, and $\|X(s_2)\|\le Q^{C'}\|X(s_1)\|$ for $s_1\le s_2\le s'$. This applies to $X=Y$. The hypotheses of the lemma are also
+satisfied by every $s''\in[s_0,s']$ and $Y''=Y(s'')$ in place of $s'$ and $Y'$, with the same function $Y$.
+\item[(b)] Let $F\in L^1([s_0,s'];\mathsf H)$ and $y'\in\mathbb C$. Put $y(s)=y'-\int_s^{s'}[Y,F]\,du$ and let $X$ be the solution of \eqref{ev:eq} on $[s_0,s']$ with
+\begin{equation}\label{ev:rule}
+X(s_0)=y(s_0)\,\|Y(s_0)\|^{-2}\,Y(s_0)^\flat .
+\end{equation}
+Then $[Y,X]=y$ on $[s_0,s']$ and $\|X(s)\|\le Q^{C'}\bigl(\int_{s_0}^{s'}\|F\|\,du+\|Y(s')\|^{-1}|y'|\bigr)$ for $s_0\le s\le s'$.
+\end{itemize}
+If $\mathcal E_{s'}\ge0$ on $\mathsf H$, then the estimate in (a) holds for all solutions with $F=0$, and the solution with $X(s_0)=0$ satisfies the estimate in (b) with $y'=0$.
+\end{lemma}
+\begin{proof}
+For these $k$ we have $cQ^{-C_1}\le\kappa\le CQ^{C_\Lambda}$. By Lemma \ref{fr:K}(ii) and Lemma \ref{fr:D}(i) there is $N=Q^{C''}\ge1$ with $\|\mathcal A(s)\|\le N$ and $|\mathcal E_s(X)|\le N\|X\|^2$.
+
+(a) By Lemma \ref{ev:mon} $[Y',X(s')]=0$, so $\mathcal E_{s'}(X(s'))\ge0$, and $\mathcal E_s(X(s))$ is nonincreasing. Hence it is nonnegative. Put $c_{\rm d}=\frac12 Q^{-3}$. Since $(\|X\|^2)'\le 2N\|X\|^2$ and $\mathcal E_s(X(s))'\le-c_{\rm d}\|X\|^2$ almost everywhere, the absolutely continuous function
+$c_{\rm d}\|X(s)\|^2+2N\mathcal E_s(X(s))$ is nonincreasing. Thus
+\[
+c_{\rm d}\|X(s_2)\|^2\le (c_{\rm d}+2N^2)\|X(s_1)\|^2.
+\]
+As $[Y,Y]$ is constant and vanishes at $s'$, this applies to $Y$. Every $X''$ with $[Y(s''),X'']=0$ is the value at $s''$ of a solution
+on $[s'',s']$ with $[Y,X]=0$, and so $\mathcal E_{s''}(X'')\ge0$.
+
+(b) $\frac d{ds}[Y,X]=[Y,F]$ and $[Y,X](s_0)=y(s_0)$, so $[Y,X]=y$. Let $e=\|Y\|^{-2}Y^\flat$ and $w=X-ye$. Then $[Y,w]=0$ and $w(s_0)=0$. We have $w_s=\mathcal Aw+g$ with $g=F-[Y,F]e+y(\mathcal Ae-e_s)$, and
+$0=\frac d{ds}[Y,w]=[Y,g]$. Since $\|Y_s\|\le N\|Y\|$, we have $\|e\|=\|Y\|^{-1}$ and $\|\mathcal Ae-e_s\|\le CN\|Y\|^{-1}$. By (a) $\|Y(u)\|\le Q^{C'}\|Y(s)\|$ for $s\le u\le s'$, therefore
+\[
+\|Y(s)\|^{-1}|y(s)|\le Q^{C'}\Bigl(\|Y(s')\|^{-1}|y'|+\int_s^{s'}\|F\|\,du\Bigr),\qquad\|g\|\le2\|F\|+CN\|Y\|^{-1}|y| .
+\]
+We have $w(s)=\int_{s_0}^s\Phi(s,u)g(u)\,du$. For fixed $u$ the function $\Phi(\cdot,u)g(u)$ is a solution with $F=0$ on $[u,s']$ to which (a) applies. So $\|w(s)\|\le Q^{C'}\int_{s_0}^s\|g\|\,du$. As $|s_0|\le Q^2$, this proves the claim after an increase of $C'$.
+
+If $\mathcal E_{s'}\ge0$ on $\mathsf H$, then the proof of (a) works for all solutions, and $X(s)=\int_{s_0}^s\Phi(s,u)F(u)\,du$.
+\end{proof}
+
+\subsection{Selection of the solution}\label{ev:select}
+Let $\kappa_f=\lambda_fk$, $B_0=B(0)$ and $\sigma_f(k)=\sigma(\kappa_f,B_0)$, which is zero if $\kappa_f\ge\kappa_c(B_0)$. We put
+\begin{equation}\label{ev:U}
+\mathfrak U=\{k>0:\ \sigma_f(k)>h\},\qquad\mathfrak P=\{k>0:\ \lambda(s_e)k\ge\kappa_c(B(s_e))\} .
+\end{equation}
+By Lemma \ref{fr:rate}(i) $\sigma_f(k)^2\le C(\kappa_f^{2+2\alpha}+B_0\kappa_f^{1+\alpha})$, so that $\mathfrak U\subset(k_1,\frac72)$, and $\mathfrak U\cap\mathfrak P=\emptyset$, because
+$\sigma_f(k)>h$ implies $\kappa_c(B_0)-\kappa_f\ge c\mu^2$, while $|\lambda(s_e)-\lambda_f|+|\kappa_c(B(s_e))-\kappa_c(B_0)|\le CQ^{-1/2}$ by Lemma \ref{fr:D}(iv). For $k\in[k_1,\frac72]\setminus\mathfrak P$ we define
+\[
+\begin{aligned}
+&s'(k)=0,&&Y'=n_-(\kappa_f,B_0)&&\text{if }k\in\mathfrak U,\text{ see \eqref{fr:npm}},\\
+&s'(k)=s_e,&&Y'=(0,\,i\,v_{\lambda(s_e)k,B(s_e)})&&\text{if }k\notin\mathfrak U,\text{ see Lemma \ref{fr:D}(iii)}.
+\end{aligned}
+\]
+In both cases $Y'$ satisfies the hypotheses of Lemma \ref{ev:hyp}. Indeed $[n_-,n_-]=\langle\xi,-i\tau\eta\rangle+\langle-i\tau\eta,\xi\rangle=0$, and $\mathcal E_0\ge0$ on $\{[n_-,X]=0\}$ by Lemma \ref{fr:group}(ii). For $Y'=(0,iv)$ the
+condition $[Y',X]=0$ means that $\langle v,P\rangle=0$, and then $\langle P,D(s_e)P\rangle\ge0$ by Lemma \ref{fr:D}(iii), while $K>0$ always. If $k\in\mathfrak P$, then $D(s_e)\ge0$ and $\mathcal E_{s_e}\ge0$ on $\mathsf H$. Let $Y=Y_k$ be the solution of \eqref{ev:eq}
+on $[s_0,s'(k)]$ with $F=0$ and $Y(s')=Y'$.
+
+\begin{definition}\label{ev:sel}
+Let $k>0$ and $F\in L^1([s_0,0];\mathsf H)$. The \emph{selected solution} $X=\mathcal V_kF$ is the solution of \eqref{ev:eq} on $[s_0,0]$ with $X(s_0)=0$ if $k<k_1$, $k>\frac72$ or $k\in\mathfrak P$, and with
+\[
+X(s_0)=y(s_0)\|Y(s_0)\|^{-2}Y(s_0)^\flat,\qquad y(s)=-\int_s^{s'(k)}[Y,F]\,du
+\]
+in the other cases. So $[Y,X](s')=0$ in these cases.
+\end{definition}
+
+\noindent\emph{Symmetry.} Let $\mathsf H_{\rm r}$ be the real space of all $(P,\mathsf Q)$ with $P$ and $i\mathsf Q$ real. It is invariant under $\mathcal A(s)$, and it contains the vectors $Y'$. If $X,X'\in\mathsf H_{\rm r}$, then $[X,X']\in i\mathbb R$ and $iX^\flat\in\mathsf H_{\rm r}$. Hence
+$\mathcal V_kF$ has values in $\mathsf H_{\rm r}$ if $F$ has. In terms of graph functions, $X\in\mathsf H_{\rm r}$ means $f(-y)=-\overline{f(y)}$.
+
+\subsection{The frozen problem on \texorpdfstring{$J$}{J}}
+For $k\in(0,\frac72]$ and $G=(G^1,G^2)\in\mathsf H$ let
+\begin{equation}\label{ev:star}
+\|G\|_*=(1+\kappa_f^{-1})\|G^1\|+\|G^2\|,\qquad\text{so that}\quad\|G\|\le\|G\|_*.
+\end{equation}
+If $s\in J$ and $F=i\lambda k\,\iota N$, then $\|F\|_*\le C\bigl(|\phi N_{\rm odd}|_{L^2(E)}+\min(1,k)|\phi N_{\rm even}|_{L^2(E)}\bigr)$. With $C_\flat=C_\flat(\alpha)$ we put
+\begin{equation}\label{ev:ck}
+\mathfrak c(k)=C_\flat L^2\mu^{-2}\ \text{ if }\bigl||k|-1\bigr|\le\mu,\qquad\mathfrak c(k)=C_\flat L\mu^{-3/2}\ \text{ for the other $k$ with $|k|\le\frac72$}.
+\end{equation}
+Let $\mathcal A_0=\mathcal A_{\kappa_f,B_0}$, $S_0(t)=e^{t\mathcal A_0}$ and, if $k\in\mathfrak U$, $P_+=P_+(\kappa_f,B_0)$. For $G\in L^\infty(J;\mathsf H)$ let
+\begin{align*}
+\mathcal SG(s)&=\int_{s_e}^sS_0(s-u)(1-P_+)G(u)\,du-\int_s^0S_0(s-u)P_+G(u)\,du&&(k\in\mathfrak U),\\
+\mathcal SG(s)&=\int_{s_e}^sS_0(s-u)G(u)\,du&&(k\notin\mathfrak U).
+\end{align*}
+Then $(\mathcal SG)_s=\mathcal A_0\mathcal SG+G$ almost everywhere. We write $\|G\|_r=\sup_Jr^{-1}\|G\|$ and $\|G\|_{*,r}=\sup_Jr^{-1}\|G\|_*$. In the frozen estimate below we allow $B_0$ to be any number in $[0,Q^{-1/2}]$ in part (i), using $\sigma(\kappa_f,B_0)>h$ for the backward projection and the forward formula at equality. This includes the constant problem for the first strip.
+
+\begin{lemma}\label{ev:frozen}
+Let $0<k\le\frac72$.
+\begin{itemize}
+\item[(i)] $\|\mathcal SG\|_r\le\frac14\mathfrak c(k)\|G\|_{*,r}$.
+\item[(ii)] $\|(\mathcal A(s)-\mathcal A_{\kappa_f,B'})X\|_*\le CQ^{-1/2}\|X\|$ for $-2S\le s\le0$ and $0\le B'\le B_0$.
+\item[(iii)] If $k\in[k_1,\frac72]\setminus\mathfrak U$, then $\|S_0(t)\|\le Q^{C'}e^{ht}$ for $0\le t\le S$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+We use Lemma \ref{fr:small} with $B=B_0\le Q^{-1/2}$ and $\kappa_0-\kappa_c(B_0)\le CQ^{-1/2}$, $c\mu^2\le\kappa_0-\lambda_f\le C\mu^2$. We have $1\le hS=c_0L$, $\int_{s_e}^se^{-a(s-u)}r(u)du\le(h+a)^{-1}r(s)$ for $a\ge0$, and
+$\int_{s_e}^se^{h(s-u)}r(u)du\le Sr(s)$. Let $\|G\|_{*,r}\leq1$.
+
+(i) \emph{Case $\kappa_f\le\frac12\kappa_0$.} With $G=(\kappa_fF_1,\kappa_fF_2)$ we have $\|F_1\|+\kappa_f\|F_2\|\le\|G\|_*$, so by Lemma \ref{fr:small}(I) $\|S_0(t)P_\pm G\|\le Ce^{\pm\sigma_ft}\|G\|_*$ for all $t\in\mathbb R$ and $\|S_0(t)P_0G\|\le C\|G\|_*$. If $k\in\mathfrak U$, the parts
+with $P_0,P_-$ contribute at most $Ch^{-1}r(s)$, and the part with $P_+$ at most $C\int_s^0e^{-\sigma_f(u-s)}r(u)du\le C\int_s^0r(s)du\le CSr(s)$, because $\sigma_f>h$. If $k\notin\mathfrak U$, then $\sigma_f\le h$ and $\|S_0(t)G\|\le Ce^{ht}\|G\|_*$, which gives $CSr(s)$ again. Now
+$S\le CL\mu^{-1}$.
+
+\emph{Case $\frac12\kappa_0<\kappa_f<\kappa_c(B_0)$.} Let $\delta=\kappa_c(B_0)-\kappa_f$, so that $\sigma_f^2\asymp\delta$. If $k\in\mathfrak U$, then $\delta\ge c\mu^2$, and by Lemma \ref{fr:small}(II) we get as before the bound $C\delta^{-1/2}Sr(s)\le CL\mu^{-2}r(s)$. If moreover $|k-1|>\mu$, then
+$k<1-\mu$, because otherwise $\kappa_f\ge\lambda_f+\lambda_f\mu>\kappa_0$. Then $\delta\ge\lambda_f\mu-CQ^{-1/2}\ge c\mu$, and the bound is $CL\mu^{-3/2}r(s)$. If $k\notin\mathfrak U$, then $\sigma_f\le h$, $\delta\le C\mu^2$ and therefore $|k-1|\le C\mu^2\le\mu$. By Lemma \ref{fr:small}(II)
+$\|S_0(t)\|\le C(1+t)e^{ht}$, and the bound is $CS^2r(s)\le CL^2\mu^{-2}r(s)$.
+
+\emph{Case $\kappa_c(B_0)\le\kappa_f\le\kappa_0+1$.} Here $k\notin\mathfrak U$. At $\kappa_f=\kappa_c(B_0)$ the minimum below is $t$, as in Lemma \ref{fr:stable}. By Lemma \ref{fr:small}(III) the bound is
+$C\int_0^\infty\bigl(1+\min\{t,(\kappa_f-\kappa_c(B_0))^{-1/2}\}\bigr)e^{-ht}dt\;r(s)$, which is at most $Ch^{-2}r(s)\le C\mu^{-2}r(s)$. If $|k-1|>\mu$, then $k>1+\mu$, because $\kappa_f\ge\kappa_c(B_0)>\lambda_f(1-\mu)$. So $\kappa_f-\kappa_c(B_0)\ge\lambda_f+\lambda_f\mu-\kappa_0\ge c\mu$, and the bound is
+$C\mu^{-1/2}h^{-1}r(s)\leq C\mu^{-3/2}r(s)$.
+
+\emph{Case $\kappa_f>\kappa_0+1$.} By Lemma \ref{fr:small}(IV) the bound is $Ch^{-1}r(s)$. We choose $C_\flat$ accordingly.
+
+(ii) Let $\kappa=\lambda(s)k$, $B=B(s)$. The components of $(\mathcal A(s)-\mathcal A_{\kappa_f,B'})X$ are $-i(\kappa K_{\kappa,B}-\kappa_fK_{\kappa_f,B'})\mathsf Q$ and $-i(\kappa D_{\kappa,B}-\kappa_fD_{\kappa_f,B'})P$. From \eqref{fr:G} we get
+$\partial_\kappa G_\kappa'(v)=v\kappa G_\kappa(v)$ for $v>0$, so that $|\partial_\kappa G^-_\kappa(y,y')|=\int_{|y-y'|}^{y+y'}v\kappa G_\kappa(v)dv\le C\kappa^\alpha$, including the diagonal by continuity of $\partial_\kappa G_\kappa$. Also $|\partial_\kappa(\kappa G_\kappa^+)|\le C\kappa^{-(1-\alpha)}$. Since $\kappa_f\le\kappa\le2\kappa_f$, it follows that
+\[
+\|\kappa K_{\kappa,B}-\kappa_fK_{\kappa_f,B'}\|\le C|\kappa-\kappa_f|+\kappa_f\bigl(C|B-B'|+C|\kappa-\kappa_f|\kappa_f^\alpha\bigr)\le C\kappa_f\bigl(|\lambda-\lambda_f|+|B-B'|\bigr)
+\]
+and $\|\kappa D_{\kappa,B}-\kappa_fD_{\kappa_f,B'}\|\le C|\kappa-\kappa_f|(1+\kappa_f^{-(1-\alpha)})+C\kappa_f|B-B'|\le C(|\lambda-\lambda_f|+|B-B'|)$. By ($\Lambda$2) this proves (ii).
+
+(iii) Since $\sigma_f\le h$, this follows from Lemma \ref{fr:small}, where $\kappa_f^{-1}\le Q^{C'}$.
+\end{proof}
+
+\subsection{The main estimate}
+\begin{proposition}\label{ev:E}
+There is $C_*$ such that the following holds. Let $0<k\le\frac72$, $F\in L^\infty([s_0,0];\mathsf H)$, $n_I=\sup_I\|F\|$, $n_J=\sup_Jr^{-1}\|F\|_*$. Then $X=\mathcal V_kF$ satisfies
+\begin{align}
+\|X(s)\|&\le Q^{C_*}(n_I+n_Jr_e)&&(s\in I),\label{ev:EI}\\
+\|X(s)\|&\le\mathfrak c(k)\,n_J\,r(s)+Q^{C_*}\bigl(n_Jr_e+n_Ir(s)/r_e\bigr)&&(s\in J).\label{ev:EJ}
+\end{align}
+If $k\ge\frac72$, then $\|\Phi(s,u)\|\le C$ for $s_e\le u\le s\le0$ and $\|\Phi(s,u)\|\le Q^{C_\Lambda}$ for $s_0\le u\le s\le0$.
+\end{proposition}
+\begin{proof}
+\emph{Case $k<k_1$.} By Lemmas \ref{fr:K}(ii) and \ref{fr:D}(i) $\|\mathcal A(s)\|\le C(\kappa(1+B)+\kappa^\alpha)$ with $\kappa\le Q^{C_\Lambda-C_1}$. Fix $C_1> \max\{2C_\Lambda+3,C_\Lambda+3/\alpha\}$. Since $|s_0|\le Q^2$, we have $\int_{s_0}^0\|\mathcal A\|ds\le1$ for large $L$ and $\|\Phi\|\le3$. Hence $\|X(s)\|\le3\int_{s_0}^s\|F\|du$, which is at most
+$3Q^2n_I$ on $I$ and at most $3Q^2n_I+3h^{-1}n_Jr(s)$ on $J$.
+
+\emph{Case $k\in[k_1,\frac72]$: the frozen part.} By Lemma \ref{ev:frozen} the map $X\mapsto\mathcal S(F+(\mathcal A-\mathcal A_0)X)$ is a contraction with constant $\mathfrak c(k)CQ^{-1/2}\le\frac14$ for the norm $\|\cdot\|_r$. Its fixed point $X_J$ solves \eqref{ev:eq} on $J$ and
+\begin{equation}\label{ev:XJ}
+\|X_J(s)\|\le\tfrac12\mathfrak c(k)n_Jr(s)\quad(s\in J).
+\end{equation}
+
+\emph{Case $k\in[k_1,\frac72]\setminus\mathfrak U$.} By Lemma \ref{ev:hyp}, applied with $s'=s_e$ and $y'=0$ if $k\notin\mathfrak P$, and by its last statement if $k\in\mathfrak P$, we have $\|X\|\le Q^{C'+2}n_I$ on $I$. Now $X_J(s_e)=0$. So $X_h=X-X_J$ is a solution on $J$ with $F=0$ and $X_h(s_e)=X(s_e)$, and
+$X_h=S_0(\cdot-s_e)X(s_e)+\mathcal S((\mathcal A-\mathcal A_0)X_h)$. By Lemma \ref{ev:frozen}, $\|X_h\|_r\le2\sup_Jr(s)^{-1}\|S_0(s-s_e)X(s_e)\|\le2Q^{C'}r_e^{-1}\|X(s_e)\|$. This proves \eqref{ev:EI} and \eqref{ev:EJ}.
+
+\emph{Case $k\in\mathfrak U$.} Now $P_+X_J(0)=0$, that is, $[n_-,X_J(0)]=0$ by Lemma \ref{fr:group}(i). Since $y(0)=0$ and $[Y,X]=y$, the solution $X_h=X-X_J$ with $F=0$ on $J$ satisfies $[Y,X_h]=0$. In particular $|y(s_e)|=|[Y(s_e),X_J(s_e)]|\le\|Y(s_e)\|\cdot\frac12\mathfrak c(k)n_Jr_e$. By
+Lemma \ref{ev:hyp}(a) we may apply Lemma \ref{ev:hyp}(b) on $[s_0,s_e]$ with $Y''=Y(s_e)$ and $y'=y(s_e)$. We get $\|X(s)\|\le Q^{C'}(Q^2n_I+\mathfrak c(k)n_Jr_e)$ on $I$, which is \eqref{ev:EI}. Finally Lemma \ref{ev:hyp}(a) on $J$ yields
+$\|X_h(s)\|\le Q^{C'}\|X_h(s_e)\|\le Q^{C'}(\|X(s_e)\|+\|X_J(s_e)\|)$. Together with \eqref{ev:XJ} this proves \eqref{ev:EJ}.
+
+\emph{Case $k\ge\frac72$.} Since $\lambda_f\ge\frac34\kappa_0$ we have $\kappa\ge2\kappa_0$, and Lemma \ref{fr:D}(v) with $\delta=\min(1,\kappa_0)$ and Lemma \ref{fr:K}(ii) give $c(1+B(s))\|X\|^2\le\mathcal E_s(X)\le C(1+B(s))\|X\|^2$. By Lemma \ref{ev:mon} $\|\Phi(s,u)\|^2\le C(1+B(u))/(1+B(s))$.
+\end{proof}
+
+\subsection{The growing wave}
+Let $n_\pm=n_\pm(\lambda_f,0)=(\xi,\pm i\mu\eta)$, let $f_+=(j\xi+i\mu\eta)/\phi$ be the graph function of $n_+$, see Lemma \ref{fr:smooth}(iii), and $e_+=f_+/|f_+|_{C^0(E)}$. Then $|e_+|_{C^0}=1$, $-\overline{e_+(-y)}=e_+(y)$, and $e_+$ is an eigenfunction for the
+eigenvalue $h$ of the operator $f\mapsto i\lambda_f(-Uf+G_{\lambda_f}*(pf))$. Let $X_1=-n_+/|f_+|_{C^0}$ be the element of $\mathsf H$ with the graph function $-e_+$. Since $\|\xi\|\asymp1$, Lemma \ref{fr:smooth}(i),(iii) shows $\|X_1\|\asymp1$.
+
+\begin{proposition}\label{ev:wave}
+Let $k=1$. Then $1\notin\overline{\mathfrak U}\cup\overline{\mathfrak P}$, and there is a unique solution $\ell:[s_0,0]\to\mathsf H_{\rm r}$ of \eqref{ev:eq} with $F=0$ which is a real multiple of $iY(s_0)^\flat$ at $s=s_0$ and has $c_+(\ell(0))=-r_0/|f_+|_{C^0}$, where $c_+$ is taken at $(\lambda_f,0)$. It satisfies
+\begin{equation}\label{ev:ell}
+\|\ell(s)\|\le Q^{C_*}r_e\quad(s\in I),\qquad\|\ell(s)-r(s)X_1\|\le Q^{-1/4}r(s)\quad(s\in J).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the type of $k=1$.} We have $0<B_0\le B(s_e)\le Q^{-1/2}\le B_1$ and $\kappa_c(B(s_e))-\lambda(s_e)\ge\kappa_0-\lambda_f-CQ^{-1/2}\ge c\mu^2$. Thus $\kappa_2\le\lambda_f<\kappa_c(B)$ for $0\le B\le B_0$. By Lemma \ref{fr:rate}(iii) $\sigma(\lambda_f,B)$ is strictly decreasing on this interval. So $\sigma_f(1)<\sigma(\lambda_f,0)=h$. Both $\sigma_f(1)<h$ and $\lambda(s_e)<\kappa_c(B(s_e))$ are strict and
+remain true for $k$ near $1$. Hence $s'(1)=s_e$ and $Y(s_e)=(0,iv)$ with $v=v_{\lambda(s_e),B(s_e)}$.
+
+\emph{Step 2: the size of $Y$.} Let $\mathcal A_{00}=\mathcal A_{\lambda_f,0}$ for $k=1$, with the group $S_{00}$ and the projections $P_\pm,P_0$ of Lemma \ref{fr:group}, where $\tau=\mu$. By Lemma \ref{fr:small}(II), $\|P_\pm\|\le C\mu^{-1}$, $\|S_{00}(t)P_0\|\le C$ and
+$\|S_{00}(-t)\|\le C\mu^{-1}e^{ht}$ for $t\ge0$. Let $0\le t\le S$. By Lemma \ref{ev:frozen}(ii) with $B'=0$ and Duhamel's formula, Gronwall's lemma for $e^{-ht}\|Y(s_e-t)\|$ gives $\|Y(s_e-t)\|\le2C\mu^{-1}e^{ht}$, and then
+$\|Y(s_e-t)-S_{00}(-t)Y(s_e)\|\le CS\mu^{-2}Q^{-1/2}e^{ht}\le Q^{-1/3}e^{ht}$. By \eqref{fr:proj} $P_-Y(s_e)=-(2\mu)^{-1}\langle\xi,v\rangle n_-$, where $\langle\xi,v\rangle\ge c$ because $\xi\ge c\,\phi$ and $v\ge\frac12\phi$ by Lemmas \ref{fr:smooth}(i) and \ref{fr:D}(iii). Therefore
+\[
+\|Y(s_e-t)\|\ge(c\mu^{-1}-Q^{-1/3})e^{ht}-C\mu^{-1}e^{-ht}-C\ge e^{ht}\qquad\text{if }C\le ht\le hS .
+\]
+For $ht\le C$ we use $\|Y(s_e-t)\|\ge Q^{-C'}\|Y(s_e)\|=Q^{-C'}$, which is Lemma \ref{ev:hyp}(a). So $Q^{-C''}e^{ht}\le\|Y(s_e-t)\|\le Q^{C''}e^{ht}$ for $0\le t\le S$.
+
+\emph{Step 3: the size of the solution $\ell_0$ with $F=0$ and $\ell_0(s_0)=iY(s_0)^\flat$.} Let $y_0=[Y,\ell_0]=i\|Y(s_0)\|^2$. For $s\in I$ we have $|y_0|\le\|Y(s)\|\|\ell_0(s)\|$. On the other hand Lemma \ref{ev:hyp}(b) on $[s_0,s]$ with $F=0$ and $y'=y_0$ gives $\|\ell_0(s)\|\le Q^{C'}|y_0|\|Y(s)\|^{-1}$.
+So $\|\ell_0(s)\|$ is comparable to $|y_0|\|Y(s)\|^{-1}$ up to factors $Q^{\pm C'}$. By Step 2
+\begin{equation}\label{ev:ellsize}
+Q^{-C''}|y_0|e^{-ht}\le\|\ell_0(s_e-t)\|\le Q^{C''}|y_0|e^{-ht}\qquad(0\le t\le S),
+\end{equation}
+and $\|\ell_0(s)\|\le Q^{C''}\|\ell_0(s_e)\|$ for all $s\in I$, by Lemma \ref{ev:hyp}(a) for $Y$.
+
+\emph{Step 4: domination of the growing part.} On $[-2S,0]$ write $\ell_0=a\,n_++b$ with $a=c_+(\ell_0)$ and $b=(1-P_+)\ell_0$. By Lemma \ref{fr:group}, $|c_+(X)|\le C\mu^{-1}\|X\|$, and by Lemma \ref{fr:small}(II) $\|S_{00}(t)(1-P_+)\|\le C\mu^{-1}$ for $t\ge0$. With Lemma \ref{ev:frozen}(ii) it follows that for
+$-2S\le s_1\le s\le0$
+\begin{equation}\label{ev:cone}
+|a'-ha|\le C\mu^{-1}Q^{-1/2}\|\ell_0\|,\qquad\|b(s)\|\le C\mu^{-1}\|b(s_1)\|+C\mu^{-1}Q^{-1/2}\int_{s_1}^s\|\ell_0\|\,du .
+\end{equation}
+Let $t_1=C_2h^{-1}\log Q\le\frac12S$. There is $s_1\in[-2S,-2S+t_1]$ with $\|b(s_1)\|\le|a(s_1)|$. Otherwise we would have $\|\ell_0\|\le C\|b\|$ on this interval, and \eqref{ev:cone} and Gronwall's lemma would give $\|\ell_0(-2S+t_1)\|\le C\mu^{-2}\|\ell_0(-2S)\|$. But by \eqref{ev:ellsize} the quotient of these two numbers is at least
+$Q^{-2C''}e^{ht_1}=Q^{C_2-2C''}$, a contradiction if $C_2=2C''+1$. Since $\ell_0\ne0$, we have $a(s_1)\ne0$.
+
+Let $K_1=2C\mu^{-1}+1$ with the constant $C$ of \eqref{ev:cone}, and let $[s_1,s_2]\subset[s_1,0]$ be the largest interval on which $\|b\|\le K_1|a|$. There $\|\ell_0\|\le C\mu^{-1}|a|$ and $|a'-ha|\le Q^{-2/5}|a|$, so that $a\ne0$, $|a(u)|\le|a(s)|e^{-\frac12h(s-u)}$ for $u\le s$, and by \eqref{ev:cone}
+\[
+\|b(s)\|\le C\mu^{-1}|a(s_1)|+Q^{-2/5}\int_{s_1}^s|a(u)|\,du\le\bigl(C\mu^{-1}e^{-\frac12h(s-s_1)}+Q^{-1/3}\bigr)|a(s)|<K_1|a(s)| .
+\]
+By continuity $s_2=0$. If $s\in J$, then $h(s-s_1)\ge h(S-t_1)\ge\frac12c_0L$ and hence $\|b(s)\|\le2Q^{-1/3}|a(s)|$. Moreover $a(s)=a(0)e^{hs}(1+O(Q^{-1/3}))$ on $J$. Let $\ell=\vartheta\ell_0$ with $\vartheta a(0)=-r_0/|f_+|_{C^0}$. This proves the second inequality in \eqref{ev:ell}, and the first one follows from
+$\|\ell(s)\|\le Q^{C''}\|\ell(s_e)\|$, $s\in I$. Finally $\ell_0$ has values in $\mathsf H_{\rm r}$, and on $\mathsf H_{\rm r}$ the functional $c_+(P,\mathsf Q)=\frac12(\langle\eta,P\rangle-\frac i\mu\langle\xi,\mathsf Q\rangle)$ is real. Hence $\vartheta$ is real. Every solution with the prescribed initial direction is a scalar multiple of $\ell_0$, and $a(0)\ne0$ fixes that scalar uniquely by the normalization.
+\end{proof}
+
+\subsection{Graph functions}
+\begin{lemma}\label{ev:graph}
+Let $k>0$, $\kappa=\lambda k$ and $m\ge0$ be the integer order of differentiability. In (i) we may take any compact time interval, with continuous $\lambda>0$ and $B\ge0$, including constant coefficients.
+\begin{itemize}
+\item[(i)] Let $s_1\in[s_0,0]$, $f(s_1)\in C^m(E)$, $N\in L^1([s_0,0];C^m(E))$ and let $f$ solve $f_s=i\kappa(-U_Bf+G_\kappa*(pf)+N)$. Then $f\in C([s_0,0];C^m(E))$, and for $s\ge s_1$
+\begin{align}
+|f(s)|_{C^0}&\le|f(s_1)|_{C^0}+\int_{s_1}^s\bigl(C\kappa^\alpha|\phi f|_{L^2(E)}+\kappa|N|_{C^0}\bigr)du,\label{ev:g0}\\
+|\partial_yf(s)|_{C^0}&\le|\partial_yf(s_1)|_{C^0}+\int_{s_1}^s\kappa\bigl(C(1+B)|f|_{C^0}+|\partial_yN|_{C^0}\bigr)du\qquad(m\ge1),\label{ev:g1}\\
+|f(s)|_{C^m}&\le|f(s_1)|_{C^m}+\int_{s_1}^s\bigl(C\kappa^\alpha|\phi f|_{L^2(E)}+C_m\kappa(1+B)|f|_{C^{m-1}}+\kappa|N|_{C^m}\bigr)du\qquad(m\ge1).\label{ev:gm}
+\end{align}
+For $s\le s_1$ the same is true with $\int_s^{s_1}$.
+\item[(ii)] Let $k\le\frac72$ and $X=\mathcal V_kF$. The graph function $f$ of $X$ satisfies $|f(s_0)|_{C^m}\le Q^{C_m}\|X(s_0)\|$. The same holds for the graph function of $\ell(s_0)$ in Proposition \ref{ev:wave}.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) Multiplication by $p$ followed by extension by zero maps $C^m(E)$ boundedly into $C^m(\mathbb R)$, since all derivatives of $p$ vanish at the endpoints. Passing derivatives to $pf$ shows that $f\mapsto i\kappa(-U_Bf+G_\kappa*(pf))$ is bounded on $C^m(E)$ and continuous in $(\kappa,B)$ in operator norm for $\kappa>0$, by Lemma \ref{fr:kernels}(iv). Solve the integral equation in this Banach space. Its absolutely continuous solution maps under \eqref{ev:graphf} to the prescribed energy solution by uniqueness. The derivative $\partial_y^mf$ satisfies
+\[
+(\partial_y^mf)_s=-i\kappa U_B\,\partial_y^mf-i\kappa\sum_{i<m}\tbinom mi\,\partial_y^{m-i}U_B\,\partial_y^if+i\kappa\,\partial_y^m\bigl(G_\kappa*(pf)\bigr)+i\kappa\,\partial_y^mN ,
+\]
+and the first term on the right does not change $|\partial_y^mf|$. For $m=0$ use $|G_\kappa*(pf)|\le G_\kappa(0)\int\phi|\phi f|\le C\kappa^{-(1-\alpha)}|\phi f|_{L^2(E)}$. This is \eqref{ev:g0}. For $m\ge1$ use
+$\partial_y^m(G_\kappa*(pf))=G_\kappa'*\partial_y^{m-1}(pf)$ and $|G_\kappa'(v)|\le C|v|^{-\alpha}$, see Lemma \ref{fr:kernels}. The singularity is integrable and integration by parts gives no jump at $v=0$ by continuity. Removing the real phase generated by $-\kappa U_B$ with an integrating factor of modulus one gives, for $1\le i\le m$,
+\[
+|\partial_y^if(s)|_{C^0}\le|\partial_y^if(s_1)|_{C^0}+\int_{s_1}^s\kappa\bigl(C_i(1+B)|f|_{C^{i-1}}+|\partial_y^iN|_{C^0}\bigr)du ,
+\]
+which is \eqref{ev:g1} for $i=1$. The sum over $1\le i\le m$ and \eqref{ev:g0} give \eqref{ev:gm}. No differentiability can be inferred from continuity alone at $s=s_1$, as the datum $f(s_1,y)=|y-1|$ shows.
+
+The first term in the integrand of \eqref{ev:gm} is needed even for $m=1$. Take $N=0$, $s_1$ in the interior of $J$ and $f(s_1)=(j+i)/\sqrt2$. Write $\kappa=\lambda(s_1)k$. Then $\int_E pf(s_1)=\sqrt2$ and $G_\kappa(v)=g_\alpha\kappa^{\alpha-1}+O(1)$ for $|v|\le3$. Thus uniformly on $E$,
+\[
+\left.\frac{d}{ds}|f(s,y)|\right|_{s=s_1}
+=\operatorname{Re}\bigl(\overline{f(s_1,y)}\,i\sqrt2 g_\alpha\kappa^\alpha\bigr)+O(\kappa)
+=g_\alpha\kappa^\alpha+O(\kappa).
+\]
+At $s_1$ the full $C^1$ norm is $1=|f(s_1,y)|$, so the lower right derivative of that norm is at least this large. The drift contributes zero to the derivative of the modulus, and $B(s_1)\le1$. A bound by $C\kappa$ would fail as $\kappa\downarrow0$.
+
+(ii) If $X(s_0)\neq 0$, then $X(s_0)=y(s_0)\|Y(s_0)\|^{-2}Y(s_0)^\flat$. If $\varpi$ is the graph function of $Y$, then that of $Y^\flat$ is $j\varpi$. So it suffices to show $|\varpi(s_0)|_{C^m}\le Q^{C_m}\|Y(s_0)\|$. By Lemma \ref{fr:smooth}(ii),(iii) $|\varpi(s')|_{C^m}\le C_m\|Y'\|$. By
+Lemma \ref{ev:hyp}(a) $\|Y(u)\|\le Q^{C'}\|Y(s)\|$ for $s\le u\le s'$. We have $\kappa\le Q^{C'}$ and $|s_0|\le Q^2$. So \eqref{ev:g0} and \eqref{ev:gm}, integrated backwards from $s'$, give
+$|\varpi(s)|_{C^m}\le Q^{C_m}\|Y(s)\|$ for all $s\in[s_0,s']$ by induction on $m$. The function $\ell(s_0)$ is a multiple of $Y(s_0)^\flat$ as well.
+\end{proof}
+
+\subsection{Continuous dependence}\label{ev:contsec}
+We call $k>0$ exceptional if $k\in\{k_1,\frac72\}$, $\sigma_f(k)=h$, or $\lambda(s_e)k=\kappa_c(B(s_e))$.
+
+\begin{lemma}\label{ev:cont}\leavevmode
+\begin{itemize}
+\item[(i)] There are only finitely many exceptional $k$, and none of them is an integer.
+\item[(ii)] Fix an integer $m\ge0$. Let $(s_0^n,\lambda^n,B^n)$, $n\in\mathbb N$, and $(s_0,\lambda,B)$ satisfy the hypotheses of Section \ref{ev:setting} with the same constants and scales. Suppose $s_0^n\to s_0$ and $\lambda^n\to\lambda$, $B^n\to B$ uniformly on $[-Q^2,0]$ after constant extension to the left. Let $k>0$ be nonexceptional for the limit. Assume $N^n,N$ are strongly measurable with values in $C^m(E)$ on their respective intervals, uniformly bounded there in $L^\infty$, and $N^n(s)\to N(s)$ in $C^m(E)$ for almost every $s\in(s_0,0)$. Then the graph functions of $\mathcal V^n_k(i\lambda^nk\,\iota N^n)$ converge to that of $\mathcal V_k(i\lambda k\,\iota N)$ uniformly in $C^m(E)$ on $[-Q^2,0]$ after constant extension to the left. They are Lipschitz in time with constant $C_k$ independent of $n$ at this fixed frequency, order and scale, for the given uniform source bound. Both conclusions hold also for the graph functions of $\ell^n$ and $\ell$ at $k=1$.
+\item[(iii)] For fixed data and integer $m\ge0$, if $k\mapsto N(\cdot,k)$ is strongly measurable with values in $L^1([s_0,0];C^m(E))$, in particular if it is strongly measurable with values in $L^\infty([s_0,0];C^m(E))$, then the graph function of $\mathcal V_k(i\lambda k\,\iota N(\cdot,k))$ is strongly measurable in $k>0$ with values in $C([s_0,0];C^m(E))$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) By \eqref{fr:G} $G_\kappa(v)$ is real analytic in $\kappa>0$, uniformly in $v$. Indeed on a sufficiently small complex disk about each positive $\kappa$ one has $\operatorname{Re}(z^2)\ge\kappa^2/2$, so the defining integral converges there with a common integrable majorant. Thus $K_{\kappa,B_0}D_{\kappa,B_0}$ is real analytic in operator norm. This operator is similar to $H_{\kappa,B_0}$, and hence its simple isolated eigenvalue $-\tau^2$ is real analytic for $0<\kappa<\kappa_c(B_0)$, by the local contour formula for its rank-one spectral projection. The
+function $\sigma^2=\kappa^2\tau^2$ is positive on this interval and tends to zero at both ends. So it takes the value $h^2$ only finitely often. The equation $\lambda(s_e)k=\kappa_c(B(s_e))$ has one solution. The integer $k=1$ is not exceptional by Proposition \ref{ev:wave}. If $k\ge2$ is an integer,
+then $\lambda(s_e)k\ge\lambda_fk\ge\frac32\kappa_0$, so that $\sigma_f(k)=0$ and $k\in\mathfrak P$ is not on the boundary.
+
+(ii) Fix $k$. By continuity of $\sigma$ and $\kappa_c$ and nonexceptionality, the branch of Definition \ref{ev:sel} is eventually constant, including the choice of $s'$ whenever $Y$ is used. In that case the terminal vectors $(Y')^n$ converge to $Y'$ in $\mathsf H$ by Lemma \ref{fr:rate}(ii) or by continuity of the simple spectral projection in Lemma \ref{fr:D}(iii), with sign fixed by positivity. Their graph functions are bounded in $C^{m+1}(E)$ by Lemma \ref{fr:smooth}(ii),(iii). Compactness in $C^m(E)$ and uniqueness of the continuous representative in \eqref{ev:graphf} therefore give convergence in $C^m(E)$.
+
+Write $A_n(s)$ for the homogeneous graph operator of Lemma \ref{ev:graph}(i) at $(\lambda^n(s)k,B^n(s))$, and $A$ for the limit. The parameters stay in a compact subset of $\{\kappa>0,\ B\ge0\}$. Thus $A_n\to A$ uniformly in operator norm after constant extension. Put $\chi_n(s)=1_{[s_0^n,0]}(s)$ and $\chi(s)=1_{[s_0,0]}(s)$. Then $\chi_nA_n\to \chi A$ in time $L^1$, and with $b_n=i\lambda^n k N^n$, $b=i\lambda k N$, we have $\chi_nb_n\to \chi b$ in $L^1([-Q^2,0];C^m(E))$ by dominated convergence. Here and below multiplying by the indicator means extending the product by zero, regardless of any chosen extension of a source.
+
+For the backward homogeneous problem for the graph $\varpi^n$ of $Y^n$ on $[-Q^2,s']$, use the coefficient $\chi_nA_n$. This gives exactly the constant extension of the solution. Gronwall's inequality and terminal convergence give uniform convergence in $C^m(E)$, since the integral of the operator difference times the bounded limit solution tends to zero. In particular $Y^n(s_0^n)\to Y(s_0)\ne0$, by evaluation of the extensions at $-Q^2$ and uniqueness of homogeneous solutions. Moreover
+\[
+y^n(s_0^n)=-\int_{-Q^2}^{s'} [Y^n,\chi_n\iota b_n]\,ds\longrightarrow y(s_0)
+\]
+by the same uniform convergence in $\mathsf H$ and $L^1$ convergence of the sources. The graph of $(Y^n)^\flat$ is $j\varpi^n$, so \eqref{ev:rule} gives convergence of the initial graphs in $C^m(E)$. In the zero initial branch this is immediate.
+
+Now let $f_n$ denote the extended selected graph. It satisfies $f_n'=\chi_n(A_nf_n+b_n)$ almost everywhere, with the initial graph just obtained at $-Q^2$. The same integral comparison gives uniform convergence on the full interval and in particular a common bound on $|f_n|_{C^m}$. Consequently
+\[
+|f_n(t)-f_n(s)|_{C^m}
+\le |t-s|\bigl(\sup_u\|A_n(u)\|\sup_u|f_n(u)|_{C^m}
+               +\|\chi_nb_n\|_{L^\infty(C^m)}\bigr)\le C_k|t-s|.
+\]
+This controls the interval between $s_0^n$ and $s_0$ in either order. For $\ell_0$ of Proposition \ref{ev:wave} apply the same argument at $k=1$ with initial graph $ij\varpi^n(s_0^n)$ and zero source. The terminal coefficients $a^n(0)$ then converge to $a(0)\ne0$, so the normalizing factors converge as well.
+
+(iii) On each open interval between exceptional values the same integral comparison proves joint continuity in $k$ and $N$ with the $L^1$ time norm. The argument uses only $L^1$ convergence of the sources until the Lipschitz estimate. Approximate $N(\cdot,k)$ by simple functions of $k$ in this space. The corresponding graphs are measurable by piecewise continuity for each fixed source, and their limit is strongly measurable since the target space is separable. The finitely many exceptional frequencies are treated individually. For a jointly strongly measurable source whose time slices at almost every $k$ are integrable, the map into time $L^1$ is strongly measurable as well, by Fubini applied to the distances to a countable dense subset.
+\end{proof}

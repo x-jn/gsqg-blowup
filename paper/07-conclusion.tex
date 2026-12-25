@@ -1,0 +1,181 @@
+\section{Proof of Theorem \ref{in:main}}\label{co:sec}
+
+\emph{Common choices.} Fix $0<\alpha<1$. Use a single even cut-off $\varrho$ of Gevrey class $2$ as in Section \ref{ou:s:ker}.
+For existence, put $f(t)=e^{-1/t}$ for $t>0$ and $f(t)=0$ otherwise.
+For $m\ge0$ let $f_m(t)=t^{-m}f(t)$ for $t>0$ and zero otherwise.
+All these functions vanish to infinite order at zero, since every power of $1/t$ times $e^{-1/t}$ tends to zero there.
+We have $f_m'=f_{m+2}-m f_{m+1}$ and $|f_m|\le m!$ by the exponential series. Induction on $n$, simultaneously for every $m$, gives
+$|f_m^{(n)}|\le 2^n(m+2n)!$.
+In particular $|f^{(n)}|\le8^n(n!)^2$ since $\binom{2n}{n}\le4^n$.
+The ratio $\int_{-\infty}^x f(t)f(1-t)\,dt/\int_0^1 f(t)f(1-t)\,dt$ gives a smooth step $F$ from $0$ to $1$ on $[0,1]$
+with the same type of bounds by the product rule. Take $\varrho(t)=F(2-2|t|)$, which is constant near zero.
+Choose $0<\varepsilon_0\le1/10$ small enough for the finitely many restrictions on $C_0\varepsilon_0^{1-\alpha}$ in Section \ref{fr:sec}.
+Take $\varphi$ as in Section \ref{fr:setting}, for instance by rescaling $f(t)f(1-t)$ to $E_+$, normalizing in $L^2(E_+)$ and reflecting.
+Thus $\phi=|p|^{1/2}=\varphi$, $p=j\varphi^2$ and $b(y)=\int_y^\infty p$. These choices depend at most on $\alpha$.
+
+Use the heat kernel normalization of Section \ref{fr:setting} throughout. Substitution of $|z|^2/(4t)$ for the integration variable gives
+\[
+ G(z)=c_\alpha|z|^{-\alpha},\qquad
+ c_\alpha=\frac{2^{\alpha-2}\Gamma(\alpha/2)}{\pi\Gamma(1-\alpha/2)} .
+\]
+For $\kappa\ne0$ the horizontal transform $\int e^{-i\kappa r}G(r,v)\,dr$ in the symmetric limit is $G_{|\kappa|}(v)$ of \eqref{fr:G}.
+For the subtracted kernel, Tonelli's theorem applied to the nonnegative heat kernel difference gives
+\[
+ \int_{\mathbb R}\bigl(G(r,0)-G(r,v)\bigr)\,dr
+ =A_\alpha\int_0^\infty t^{-(1+\alpha)/2}(1-e^{-v^2/(4t)})\,dt=-G_0(v).
+\]
+In particular $g_0=C_\alpha$ in \eqref{nl:Uform}, and the two definitions of $U$ agree.
+In Sections \ref{sec:nl}, \ref{st:sec} and \ref{ou:sec} we take exactly
+$G_d(X,Y)=\varrho(X/d)\varrho(Y/d)G(X,Y)$ and $K_dW=(J\nabla G_d)*W$ in the strip coordinates.
+For finite $d$, $G_d$ and its weak gradient are integrable since $\alpha<1$.
+The exterior field $V_1$ instead uses $G$ without a cut-off.
+On the torus the Green function with zero mean has Fourier coefficients
+$(2\pi)^{-2}|n|^{-2+\alpha}$ at $n\in\mathbb Z^2\setminus\{0\}$, for convolution against $dz$.
+Thus the first strip and \eqref{in:eq} use the same velocity, with symbol
+$iJn\,|n|^{-2+\alpha}$ at $n\ne0$ and zero at $n=0$.
+
+\begin{lemma}\label{co:hyp}
+Hypotheses S and S$_1$ of Section \ref{ou:s:hyp} hold for every $0<\alpha<1$, with
+$\beta_0=U'(0)$, $C_W=2$, $c_0=c_1/16$, $N_1=\lceil L_1^{200/\alpha}\rceil$ and $C_N=1+200/\alpha$.
+\end{lemma}
+\begin{proof}
+\emph{Constants fixed before the exterior data.}
+By \eqref{nl:Uform},
+$\beta_0=2(1-\alpha)C_\alpha\int_{E_+}p(y)y^{-\alpha}\,dy>0$.
+For $\mu=L^{-40}$, with $L\ge L_1$ and $L_1^{-40}\le\mu_0$ of Lemma \ref{fr:lambda}, use the root in $[\kappa_2,\kappa_0)$.
+By Lemmas \ref{fr:D}(iv), \ref{fr:rate}(iii) and \ref{fr:lambda},
+\[
+ 0<c_\lambda\le\tfrac34\kappa_0\le\kappa_2\le\lambda_f<\kappa_0\le C_\lambda,\qquad
+ h=\lambda_f L^{-40}.
+\]
+This is the same branch used to build both waves. In particular $|\lambda_f k|\ge3\kappa_0/2$ for integers $|k|\ge2$,
+so Lemma \ref{fr:res}(ii) applies with $\delta=\min(1,\kappa_0/2)$.
+For $k=\pm1$ use Lemma \ref{fr:res}(iii) for $n\ge2$ and the normalized growing mode of Section \ref{st:s:wave} for $n=1$,
+with conjugation for negative frequencies. The factor $\sqrt2$ in \eqref{ev:graphf} cancels in operator norms.
+The sign in \eqref{nl:Se} is fixed by $e_+=f_+/|f_+|_{C^0}$ with \eqref{fr:xieta}, as used for the positive lower bound in Lemma \ref{st:vel}.
+Take $c_A$ to be the smaller lower constant and $C_A$ the larger upper constant, including the derivative bounds,
+in Proposition \ref{st:S}(S4) and Proposition \ref{st:S1}(iv).
+These and $C_N$ depend only on $\alpha$ after the common choices above.
+
+\emph{Hypothesis S.}
+Given $c_H,C_H,\tau,\gamma,C_V,c_1$ in the stated ranges, take $c_0=c_1/16$ and $C_W=2$.
+Only now fix $C_M\ge1$.
+For $j\ge2$ set $l=L_{j-1}$, $L=L_j$, $H_p=H_{j-1}$, $H=QH_p$ and $w=w_j$.
+By \eqref{ou:H}, $1\le H_p\le H\le Q^{25/9}\le Q^3$ and $T\le l^{40}\le L^{40}$.
+For $i\ge2$ one has $L_i^{40}/L_{i-1}^{40}=L_{i-1}^{10}\le Q_i$ once $L_1$ is large, so $\tau l^{40}/H_p\le T$, including $j=2$.
+The definitions \eqref{ou:par1} and \eqref{ou:par2} reproduce the scales of Section \ref{st:data}.
+In particular $d\ge8$ for large $L_1$, since $\log D=(\alpha/100)\sqrt l$ dominates $C_M\log Q$.
+The frame \eqref{ou:fr} gives the same $g,R,\chi,b_*$ and hence the same $\mathcal A,\nu,s$ by \eqref{ou:strip}.
+Thus (H1) and (H2) of Definition \ref{ou:adm} are exactly the exterior flow hypotheses, with $b_0$ needed only on $I_p$.
+The box, parity, divergence and derivative bounds for $V_0$ in (H3), and the support, parity, size and $L^1$ continuity of $\vartheta$ in (H4), are unchanged.
+The resulting data are in the domain of the map of Proposition \ref{st:S}.
+Its lower threshold for $l$ is uniform in $j,H,H_p,T,w$ and in these data, so $l\ge L_1$ suffices once $L_1$ exceeds that threshold.
+
+Take the triple $(W,q^0,A)$ supplied by this map.
+\begin{itemize}
+\item[(S1)] The symmetries, range and plateaux follow directly, and global $C^1$ regularity suffices at the joining time. Each partial derivative is bounded by $Q$, so the derivative as a linear functional in the maximum norm is bounded by $2Q\le Q^2$ for $Q\ge2$. This explains the choice of $C_W$ before $C_M$.
+In the residual on $|X|\le R_b/2$, a nonzero gradient requires $3/4\le |Y|\le5/4$.
+This lies inside $\mathsf B$ and away from $|Y|\le2\gamma$.
+Both exterior fields therefore agree there with those used in Section \ref{st:data}.
+The products with $\nabla W$ extend by zero wherever their local formulas are undefined.
+\item[(S2)] The velocity, the box of the supremum and the time integral coincide, giving the bound $\gamma/8$.
+\item[(S3)] The support, plateau and comparison hold in the plane with $w=w_j$.
+For the torus identification used in Section \ref{ou:s:X}, the entire support lies inside $(-\pi,\pi)^2$
+because $R_bw=\exp(-(1-\alpha/100)\sqrt l+1000(\log L)^2)\to0$.
+The comparison with $W(0,z/w)$ concerns the plane representative before periodization.
+Take $\mathsf C_i=\max(1,C_i)$ and $L(0)=0$ using $|q^0|\le1$, and $L(m)=(\max_{1\le a\le m}l(a))^{5/4}$ for $m\ge1$.
+Then $L\ge L(m)$ implies $l\ge l(m)$.
+The bounds $\mathsf C_{i,L}=C_{i,L}$ for all orders at fixed scale depend on the strip index only through $L$, and are uniform in the datum.
+\item[(S4)] The continuous trace free matrix is $D(K_dW)(t,0)$, with the same early estimates $C_nQ^{-n}$ and the bounds \eqref{ou:S4} on $[s_e,0]$.
+By Lemma \ref{st:t}(iii) the range of $s$ contains $[-2S,0]$, and
+\[
+ 2\tau L^{40}\le (c_0/C_\lambda)L^{41}\le S\le(c_0/c_\lambda)L^{41}
+\]
+for large $L_1$. Thus the derivative bound on $[s_e,0]$ gives the required Lipschitz bound on $[-2\tau L^{40},0]$.
+\item[(S5)] For each fixed scale the four input topologies agree.
+The output $q^0$ has fixed compact support bound, so convergence with every derivative there gives convergence in $C^\infty(\mathbb R^2)$ and, after periodization, in $C^\infty(\mathbb T^2)$.
+The matrix converges in $C([0,T])$.
+\end{itemize}
+The constants $C_n$ and $l(m)$ may depend on their respective orders and on the fixed parameters, independently of $j$ and of the input functions.
+No single lower bound on $L_1$ for all derivative orders is needed.
+Indeed the bounds for all orders at fixed scale and the order cut-off $m_j$ in Section \ref{ou:s:X} serve different purposes in Lemma \ref{ou:X}.
+
+\emph{Hypothesis S$_1$.}
+Take $L=L_1\ge2$, $N_1=\lceil L_1^{200/\alpha}\rceil$.
+Then $L_1\le N_1\le 2L_1^{200/\alpha}\le L_1^{C_N}$.
+With $\delta_1=\lambda_f/N_1$ and $a_1=\delta_1^\alpha$ the data in this hypothesis meet the assumptions of Proposition \ref{st:S1} exactly, with the same boundary convention at $|z_2|=2\gamma\delta_1$.
+Here the period of $X$ is $2\pi/\delta_1$, and $x=\lambda_f X$ has period $2\pi N_1$, as required for its spectrum $N_1^{-1}\mathbb Z$.
+Choose $W_1$ by the map of that proposition, $q_1^0=W_1(0,\cdot)$ and $A_1=a_1D(\mathcal UW_1)(\cdot,0)$.
+Its part (i) gives (i) including \eqref{ou:W1}.
+Parts (ii) and (iii) give (ii), with the supremum over all horizontal coordinates and with constants independent of $\vartheta$.
+One can increase $\mathsf C_{i,L}$ to cover both constructions at scale $L$.
+For (iii), $s=t-T$ gives $r(s)=r_0e^{h(t-T)}$ and $\partial_s=\partial_t$.
+Part (iv) therefore gives \eqref{ou:S4} even without the errors $L_1^{-400}$, and the derivative bound on all of $[-T,0]$, hence on $[-2\tau T,0]\cap[-T,0]$.
+Part (v) gives exactly the continuity in (iv).
+
+Finally, for the application in Section \ref{ou:s:par}, take $\gamma=1/16$ and $\tau=\min(1/2,1/(4C_\lambda))$.
+Lemma \ref{ou:stretch} fixes $c_H,C_H$ for both kinds of strip using only the earlier constants.
+Then $c_a=\alpha c_H/2$, $C_a=2\alpha C_H$ and $c_1=c_a/2$ are fixed, and Lemma \ref{ou:V0} supplies $C_V$.
+Our choices give $C_M=C_W+6=8$ in that application.
+The integer $n_\alpha$ and the exponent $C_Y$ there depend on $\alpha$ alone, since $(1-\alpha)^n\to0$.
+The bounds depending on orders are now fixed as families, before $L_1$ is chosen.
+In particular $Q_2$ can be made larger than $C_1,C_{500}$ of (S4).
+Increasing $L_1$ to meet both strip thresholds and the remaining finite scale restrictions in Section \ref{ou:sec} completes the choices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{in:main}]
+By Lemma \ref{co:hyp} and Theorem \ref{ou:main} there is $x\in\mathcal X$ for which
+\[
+ F_x=\theta_0(x)=\sum_{j\ge1}a_jq_j^0,\qquad 0<T_*(F_x)\le L_1^{40}.
+\]
+We use this same $x$ throughout. No fixed point property is needed for it.
+By Lemma \ref{ou:X}(ii) the series converges in every $C^m$ on the torus.
+It is real and even. Each $q_j^0$ is constant in a neighbourhood of zero, possibly depending on $j$.
+For every multi-index $\beta$ of positive order, evaluation of $\partial^\beta$ at zero is continuous on $C^{|\beta|}$,
+so $\partial^\beta F_x(0)=\sum_j a_j\partial^\beta q_j^0(0)=0$.
+For $z\ne0$ on the torus choose a representative in $\square$. At least one coordinate has positive absolute value.
+Both $R_{b,j}w_j$ and $5w_j/4$ tend to zero, hence $q_j^0(z)=0$ for all large $j$.
+Since $0\le q_j^0\le1$, $q_j^0(0)=1$ and every amplitude is positive, any such $j$ gives
+\[
+ F_x(0)-F_x(z)=\sum_{i\ge1}a_i(1-q_i^0(z))\ge a_j>0 .
+\]
+
+Set $m_x=(2\pi)^{-2}\int_{\mathbb T^2}F_x(z)\,dz$ and $\theta_0=F_x-m_x$.
+This real smooth function has mean zero and retains the symmetry, strict maximum and vanishing derivatives.
+Because $\mathcal U1=0$, subtraction and addition of $m_x$ are inverse maps between the smooth solutions for these two data on each closed time interval.
+Thus $T_*(\theta_0)=T_*(F_x)$.
+By Lemma \ref{ou:local}(i) the smooth solution $\theta$ on $[0,T_*)$ is unique and maximal, and
+\[
+ \sup_{0<b<T_*}\int_0^b|\nabla\theta(t)|_{L^\infty}\,dt=\infty .
+\]
+This is the asserted divergence by monotone convergence.
+\end{proof}
+
+\paragraph{Prescribed positive lifetime.}
+For any $A>0$, put $\theta_A(t,z)=A\theta(At,z)$.
+Linearity of $\mathcal U$ and the chain rule multiply both terms of \eqref{in:eq} by $A^2$ at $(At,z)$.
+On closed intervals this is a bijection from solutions on $[0,b]$ with datum $\theta_0$ to solutions on $[0,b/A]$ with datum $A\theta_0$, with inverse given by $1/A$.
+Taking suprema of the admissible lengths and changing variables in the integral gives, for $0<b<T_*(\theta_0)$,
+\begin{equation}\label{co:scaling}
+ T_*(A\theta_0)=T_*(\theta_0)/A,\qquad
+ \int_0^{b/A}|\nabla\theta_A(t)|_{L^\infty}\,dt
+ =\int_0^b|\nabla\theta(t)|_{L^\infty}\,dt .
+\end{equation}
+For a prescribed $P>0$, take $A=T_*(\theta_0)/P$. The new datum retains all the additional properties of Theorem \ref{in:main} and its lifetime is $P$.
+
+\begin{remark}\label{co:scope}
+(i) The construction and the upper bound $T_*\le L_1^{40}$ before rescaling depend on $\alpha$. No uniformity at either endpoint is claimed.
+(ii) As in \cite{Silvestre}, the proof gives no location or form of a singularity and singles out no particular initial value.
+The fixed point in Section \ref{ou:s:fix} was obtained under the contrary assumption \eqref{ou:abs}.
+Negating that assumption gives the existence of a witness $x\in\mathcal X$.
+(iii) The proof uses $\alpha>0$ in \eqref{in:scales} and the local integrability of the velocity kernel for $\alpha<1$ in Sections \ref{sec:nl}--\ref{ou:sec}.
+\end{remark}
+
+\section*{Formalization}
+The accompanying Lean~4 development \cite{Lean4} proves Theorem~\ref{in:main} as
+\texttt{Gsqg.main} and the prescribed lifetime statement as \texttt{Gsqg.prescribed}.
+It represents torus functions by periodic lifts, so the strict maximum condition
+excludes precisely the lattice $(2\pi\mathbb Z)^2$.
+The development uses Mathlib \cite{Mathlib} and the Schauder fixed point
+theorem from Tau Ceti \cite{TauCeti}. Silvestre's formalization of the SQG
+endpoint \cite{SqgLean} served as a reference.
