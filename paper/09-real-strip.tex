@@ -1,0 +1,286 @@
+\section{An ordinary strip without a symmetry assumption}\label{rs:sec}
+
+In the construction by successive strips, introduced for SQG in \cite{Silvestre}, symmetry fixes the center of each strip. For the planar problem, compare also the SQG constructions in \cite{Wang,Xu}. Here we need to follow a point which can move relative to the wave. We first bound the velocity at the reference center. The error $L^{-75}r$ in \eqref{st:Zbd} is too large for this purpose. We will compare two solutions with the same time-dependent linear equation, including the same choice of endpoint conditions.
+
+\begin{proposition}\label{rs:strip}
+Use the scales and assumptions of Proposition \ref{st:S}, allowing real data $V_0,\vartheta$ without the parity conditions in (H3),(H4). There is an assignment satisfying (S1)--(S5) of that proposition with the evenness requirements in (S1),(S3) omitted. At fixed $M,b_0$ the change
+\[
+ (V_0(t,z),\vartheta(t,z))\longmapsto(-V_0(t,-z),\vartheta(t,-z))
+\]
+replaces $W(t,z),q^0(z)$ by $W(t,-z),q^0(-z)$ and leaves $A$ unchanged. In particular the original conclusions hold for the original symmetric data. Moreover,
+\begin{equation}\label{rs:center}
+ W=1\ \text{for }|Y|\le .85,\qquad W=0\ \text{for }|Y|\ge1.15,\qquad
+ \sup_{0\le t\le T}|K_dW(t,0)|\le\varepsilon_*^{5/4}.
+\end{equation}
+At fixed scales $W,K_dW$ depend continuously on the data of (S5) for locally uniform convergence on $[0,T]\times\mathbb R^2$. On $|Y|\le1/2$ the same holds for all spatial derivatives of $K_dW$, which there satisfy uniform bounds $|\partial^\beta K_dW|\le C_\beta$ independent of the scales.
+
+Let $\mathbf a:[0,T]\to\mathbb R^2$ satisfy $\|\mathbf a\|_\infty\le\varepsilon_*$ and $\operatorname{Lip}_t(\mathbf a)\le\sqrt{\varepsilon_*}$. Put
+\begin{equation}\label{rs:sample}
+ A^\sharp(t)=D(K_dW)(t,\mathbf a(t)),\qquad
+ q^0_{\mathbf a}(z)=q^0(z+w\mathbf a(0)).
+\end{equation}
+Then $A^\sharp$ is trace free and satisfies the pointwise size estimates of (S4), with the same $\beta_0$ and the same additive $L^{-400}$. It is Lipschitz in $s$ on $J=[s_e,0]$ with $|\partial_sA^\sharp|\le CL^{-78}$ almost everywhere. The constants have the dependencies of Proposition \ref{st:S}. Also
+\begin{equation}\label{rs:remainder}
+ |K_dW(t,\mathbf a(t))-A^\sharp(t)\mathbf a(t)|
+       \le\varepsilon_*^{5/4}+C|\mathbf a(t)|^2 .
+\end{equation}
+The function $q^0_{\mathbf a}$ satisfies the support, plateau, range and derivative conditions of (S3), and
+\[
+ |q^0_{\mathbf a}(z)-W(0,z/w+\mathbf a(0))|\le e^{-2M_a}
+ \qquad (|z_1|\le R_bw/2).
+\]
+Both outputs in \eqref{rs:sample} are continuous in the topologies of (S5) with uniform convergence of the additional input $\mathbf a$.
+\end{proposition}
+
+\begin{proof}
+\emph{Real graphs and reflection.}
+Write $\mathcal R f(x,y)=f(-x,-y)$, $\Sigma f=-\mathcal R f$. Keep the original profile, in particular $p=j\phi^2$ odd and $b'=-p$. In the definition of admissibility preceding \eqref{st:W} require only reality and $|Z|_{(1,1),0}\le1/32$. On each band $y\mapsto y+Z(x,y)$ has derivative at least $31/32$, and the bands stay strictly ordered. The inverse formula, range, plateau and regularity in Lemma \ref{st:level} follow exactly as there. Indeed the integration in \eqref{st:W} uses $\int_E p=0$ and the gluing of derivatives uses flatness of $p$ at the edges. Changing $y'$ to $-y'$ in \eqref{st:W} reverses the indicator inequality. Its equality set has zero length. Taking the complement using $\int_Ep=0$ gives $W_{\Sigma Z}(X,Y)=W_Z(-X,-Y)$.
+
+For finite $d$, replacing $(r,y')$ by $(-r,-y')$ in \eqref{nl:D} gives
+$\mathcal D_d(\Sigma Z)=\mathcal R\mathcal D_d(Z)$, since $\Gamma_d$ is even in $r$ and odd in its second argument. In the form of degree $i$ in \eqref{nl:Dnx} the signs from the input differences, $p$ and the kernel derivative multiply to $(-1)^i(-1)(-1)^{i-1}=1$, also for $d=\infty$. The linear symbol \eqref{nl:symbol} has the corresponding property at each nonzero frequency. The shear potential and the composition with the reflected exterior potential obey the same flux identity. Since $\partial_x\mathcal R=\Sigma\partial_x$, the equation for the graph is equivariant.
+
+\emph{The selected linear solutions.}
+Reality requires $\hat f(-k,y)=\overline{\hat f(k,y)}$. Joint oddness imposes the further condition $f_k(y)=-\overline{f_k(-y)}$ on a positive-frequency coefficient $f_k=\hat f(k,\cdot)$. We check that the selection used in \eqref{st:fix} works without this further condition.
+
+Lemma \ref{st:t} uses only (H1),(H2). For $\lambda=\lambda_f(R/g)^2$, $\nu=H(g/R)^\alpha$, $ds/dt=\nu$ it gives $-Q^2\le s_0<-2S$, $\lambda(0)=\lambda_f$ in the $s$ variable, and $\eta=-\lambda_s/\lambda=2\chi/\nu>0$ on $[s_0,0]$. Use $B=b_0/\nu$ in the generator. In fact
+\[
+ B_s/B=b_0'/(b_0\nu)-\alpha\eta/2\le-\alpha\eta/4,\qquad -B_s\ge Q^{-3}
+ \quad\text{a.e.}
+\]
+Here $b_0\ge c_H H_p/2$ and $|b_0'/(b_0\nu)|\le C_Hc_H^{-2}l^{-39}\eta$. The other bounds of ($\Lambda$1),($\Lambda$2) in Section \ref{ev:setting} hold with $C_\Lambda=2A_1+3$, in particular $|\lambda-\lambda_f|+B\le Q^{-1/2}$ on $[-2S,0]$. The discrepancy with $\hat B=b_*/\nu$ stays in the source.
+
+In \eqref{ev:graphf} both the odd and the even part in $y$ are kept. The identification $\iota f=(\phi f_{\rm odd},\phi f_{\rm even})|_{E_+}$ maps the full complex weighted space onto $\mathsf H$, with $|\phi f|_2=\sqrt2\|\iota f\|$. For $k>0$ write $\kappa=\lambda k$, $X=(P,\mathsf Q)$ and use $D=D_{\kappa,B}$, $K=K_{\kappa,B}$ in this paragraph. The generator is $(-i\kappa K\mathsf Q,-i\kappa DP)$. The bracket and energy are
+\[
+ [X,X']=\langle P,\mathsf Q'\rangle+\langle\mathsf Q,P'\rangle,\qquad
+ \mathcal E_s(X)=\langle P,DP\rangle+\langle\mathsf Q,K\mathsf Q\rangle.
+\]
+Self-adjointness gives bracket conservation for two homogeneous solutions and cancels the cross terms in the energy derivative. Since $D_s=B_sy+\kappa_s\partial_\kappa D$, and likewise for $K$, Lemma \ref{fr:D}(i), $\kappa_s\le0$ and $y\ge3/4$ on $E_+$ give $\frac d{ds}\mathcal E_s(X)\le-\frac12 Q^{-3}\|X\|^2$. These are the identities of Lemma \ref{ev:mon} on the complex space.
+
+Take $\mathfrak U,\mathfrak P$ from \eqref{ev:U} with $\kappa_f=\lambda_fk$ and $B_0=B(0)$. As in Section \ref{ev:select}, $\mathfrak U\subset(k_1,7/2)$ and $\mathfrak U\cap\mathfrak P=\emptyset$. Indeed Lemma \ref{fr:rate}(i) bounds the rate at the lowest frequencies, and a rate above $h$ leaves a gap at least $c\mu^2$ below $\kappa_c(B_0)$, while the changes of $\lambda$ and $\kappa_c(B)$ on $J$ are $O(Q^{-1/2})$. By Definition \ref{ev:sel}, for $k<k_1$, $k>7/2$ or $k\in\mathfrak P$ we take zero initial value. Among the remaining frequencies take
+\[
+ (s',Y')=
+ \begin{cases}
+ (0,n_-(\kappa_f,B_0)),&\sigma(\kappa_f,B_0)>h,\\
+ (s_e,(0,i v_{\lambda(s_e)k,B(s_e)})),&\sigma(\kappa_f,B_0)\le h .
+ \end{cases}
+\]
+In both cases $[Y',Y']=0$ and $\mathcal E_{s'}\ge0$ on $[Y',X]=0$. In the first case this condition sets the growing projection to zero by Lemma \ref{fr:group}. In the second it says $P\perp v$, so use Lemmas \ref{fr:D}(iii) and \ref{fr:K}(ii). In $\mathfrak P$ the energy at $s_e$ is nonnegative on the whole space. With $Y$ homogeneous and $Y(s')=Y'$, the initial value in the two displayed branches is
+\[
+ X(s_0)=-\frac{Y(s_0)^\flat}{\|Y(s_0)\|^2}
+             \int_{s_0}^{s'}[Y(u),F(u)]\,du,\qquad F=i\lambda k\,\iota\hat N(k).
+\]
+This is complex linear in $F$, since the bracket is antilinear in the first slot. It imposes $[Y,X](s')=0$ by $[Y,Y^\flat]=\|Y\|^2$ and $[Y,X]_s=[Y,F]$. Thus Lemma \ref{ev:hyp} and Proposition \ref{ev:E} apply to general complex sources. The scalar $N^0$ of Lemma \ref{st:lin} is independent of $y$, hence $\iota N^0=(0,\phi N^0)|_{E_+}$. This preserves the factor $\min(1,|k|)$ in the low-frequency source bound from \eqref{ev:star}.
+
+Negative frequencies are selected by conjugation. Thus paired source coefficients give real graphs. For equivariance, $\Sigma$ on a real graph acts at $k>0$ by the antilinear involution
+$\mathcal I(P,\mathsf Q)=(\overline P,-\overline{\mathsf Q})$.
+It commutes with the generator, fixes both choices of $Y'$, anticommutes with $\flat$, and satisfies $[\mathcal I X,\mathcal I X']=-\overline{[X,X']}$. The two minus signs cancel in the formula for the initial value, so $\mathcal V_k$ commutes with $\mathcal I$. The flux $\mathcal R N$ gives the source $\mathcal I F$. This proves the required transformation rule.
+
+\emph{The background and wave.}
+The straight-line primitive in Section \ref{st:s:ext} uses only $\operatorname{div}V_0=0$. Retain its affine part when $V_0(t,0)\ne0$. For the reflected $V_0$ the primitive is $\Psi_0(t,-X,-Y)$. The horizontal cutoff and Fourier multiplier are real and even, so the coefficient $g_q(X)$ of $Y^q$ in \eqref{st:Psisharp} changes to $(-1)^q g_q(-X)$. Thus the projected stream function transforms by central reflection, as does $G*\vartheta$ for the reflected $\vartheta$. The bounds of Lemma \ref{st:ext} hold with the evenness conclusions dropped. Indeed \eqref{st:gev}, the Taylor remainder and integration by parts use only absolute derivative bounds. For $\Psi_1$ the Gaussian integral uses the separation of the vertical bands from $|Y'|\le2\gamma$ and the bound on $\|\vartheta\|_1$. Reality follows from the real kernels.
+
+Use the slow map $\mathcal K_b$ in the proof of Lemma \ref{st:slow} on real graphs with zero initial value. All its terms have Lebesgue densities. In particular the separate term with $\partial_X\Psi_0^\sharp$ has a density by \eqref{st:resc}, and a convolution with one density is absolutely continuous by Lemma \ref{nl:push}. The weight $w_b$ is even in frequency, and the map preserves the conjugate pairing. The continuous splitting at $|\kappa|=D^{-1/2}$, \eqref{st:duh} and Lemma \ref{nl:tame} give the same contraction factor $1/2$ on $\|f\|_{b,m}\le\varepsilon_*^3$. At the zero input $f=0$ only the separate forcing remains, of size $C_m Q^C D^{-\alpha/2}\le\varepsilon_*^3/4$ by Lemma \ref{st:ext}(b). This proves Lemma \ref{st:slow} with the new admissibility condition and with the joint oddness requirement removed. Uniqueness gives equivariance and gives $f_b=0$ when $V_0=0$.
+
+Lemma \ref{st:wave} holds without change. The special homogeneous solution at $k=1$ has the separate normalization of Proposition \ref{ev:wave}. Here $\kappa_c(B(s_e))-\lambda(s_e)\ge c\mu^2$ and $\sigma(\lambda_f,B_0)<\sigma(\lambda_f,0)=h$ by Lemmas \ref{fr:lambda}, \ref{fr:D}(iv), \ref{fr:rate}(iii) and $B_0>0$. Thus $s'(1)=s_e$. The homogeneous solution starting at $iY(s_0)^\flat$ lies in $\mathsf H_{\rm r}$, the fixed space of $\mathcal I$. Its growing coefficient at time zero for $(\lambda_f,0)$ is real and nonzero by Proposition \ref{ev:wave}. The real multiple prescribing $c_+(\ell(0))=-r_0/|f_+|_{C^0}$ therefore gives a real, jointly odd wave after the negative mode is added.
+
+For the frozen wave the hypotheses of Section \ref{nl:s:wave} still follow from Lemmas \ref{fr:spec}, \ref{fr:smooth} and \ref{fr:res}, since $\lambda_f |k|\ge3\kappa_0/2$ for $|k|\ge2$. The chosen $e_+$ satisfies \eqref{nl:Se}. At each degree $n\ge2$ the source of \eqref{nl:rec} uses only lower degrees. Conjugation in physical space and $\Sigma$ give the same recursion, by the flux identity above. Uniqueness at every $k\ne0$ and $\widehat Z_n(0)=0$ give reality and $\Sigma Z_n=Z_n$ at every degree. By \eqref{nl:N6c} with $2e^{\rho_0}r_0\le c_*\mu$, the whole series $\zeta_2=\sum_{n\ge2}r(s)^n Z_n$ has the bound of Lemma \ref{st:wave}(ii), using $r(s)^{n-2}\le r_0^{n-2}$ before summing. Thus $\ell,\zeta_2$ have the original symmetry and are independent of both exterior fields at fixed $M,b_0$.
+
+\emph{The remainder.}
+In $\mathcal Z$ of Section \ref{st:s:rem} keep reality, the zero atom at $k=0$ and constant extension for $s\le s_0$. Drop the joint oddness condition. This is still a closed real subspace in the same weighted norm. As in \eqref{nl:star}, Lebesgue densities are represented by zero at every integer. In \eqref{st:N} restrict the output to nonzero frequencies only after all products and compositions have been formed. No condition at low noninteger frequencies is added. We verify the estimates for \eqref{st:fix} on the enlarged ball $\mathfrak B$ of radius $Q^{-1/7}$.
+
+Lemma \ref{st:lin} and \eqref{st:linn} hold by the full-space estimates above and Lemma \ref{ev:graph}. In particular the graph of $Y^\flat$ is $j$ times that of $Y$, and the bound at $s_0$ holds for complex multiples of that graph. The estimates \eqref{st:masses} and \eqref{st:zmass} use only the norms. The integrated time suprema of $e^{\rho|k|}\ell_1(z)$ for $z\in\mathfrak B$ are bounded by
+$C(L^{130}+Q^C\omega_e)Q^{-1/7}=o(1)$ by \eqref{st:w1}. Including the background $Z_0=f_b+\ell+\zeta_2$ still gives total mass below $1/32$ for the three arguments in the nonlinear estimates of Section \ref{sec:nl}. The full-kernel linear symbol applied to $z$ is used separately at each $k\ne0$.
+For the sum over frequencies we use the last, differentiated estimate
+of Proposition~\ref{nl:N0}. We do not require absolute integrability of
+the undifferentiated full-kernel linear flux at low frequency.
+
+In the proof of Lemma \ref{st:src}(ii) the term of $T_1$ singled out in the energy estimate is $2\mathcal D_2(\ell,z_1-z_2)$. The two translates arise from the frequencies $1,-1$ of $\ell$ independently of the phases of the other factor. All remaining terms of $T_1$ use the convolution bounds of Proposition \ref{nl:N1}. In $T_2$ the sole possibly nonintegrable scalar is
+\[
+ N^0=(\gamma_d-\gamma)(\lambda k)\langle p,\widehat{z_1-z_2}(k)\rangle\qquad(k\ne0).
+\]
+The multiplier is $O(d^{-\alpha})$ after multiplication by $\min(1,|k|)$ on $J$ or by $\lambda|k|$ on $I$, by \eqref{nl:gdiff}. The remainder in \eqref{nl:N5lin} is $O(d^{-1-\alpha})$. For $T_3$ the two distinguished factors of Proposition \ref{nl:N2}(c) use $(1+\lambda)\mathsf w\Lambda_1$ each. Its square is bounded by $CL^{400}\mathsf w_2$ on $J$ and $Q^C\omega_e^2$ on $I$, so the small ball bound suffices. The product estimates for $T_4,T_5$ use $|B-\hat B|\le\varepsilon_*^2$, the bounds on $\hat B$ and \eqref{st:w1}. For $T_6$ the Taylor coefficients of the vertical derivative of the exterior potential are estimated in absolute value by \eqref{nl:cau}. Thus all six estimates apply without restricting the phases.
+
+In part (i) of that lemma, $r_1,r_3,r_5$ use only the unchanged wave and coefficients. In particular the pure wave comparison in $r_5$ uses the entire frozen wave in Lemma \ref{nl:lam}(c), and its nonzero outputs have $|k|\ge1$. The product $r_2$ uses only the sizes in \eqref{st:masses}, and each term of $r_4$ has an $f_b$ factor and a wave factor. The terms $r_6,r_7$ use the same composition estimates as $T_6$, with the undifferentiated $\Psi_1$ in $r_7$. This proves both parts of Lemma \ref{st:src} with the original bounds. Its time-uniform majorants and Remark \ref{nl:param} give continuous coefficient paths at almost every nonzero frequency, including every nonzero atom. The singular scalar is continuous at each such frequency. Strong measurability of the selected graphs follows from Lemma \ref{ev:cont}(iii).
+
+The map $\mathcal K$ preserves reality and is equivariant by the selection and flux identities. Since $k\in\mathfrak T$ implies $k\pm1\notin\mathfrak T$ and integer shifts preserve $\mathfrak m$, \eqref{st:linn} gives as in Proposition \ref{st:z}
+\[
+ \begin{aligned}
+ \|\mathcal K(0)\|&\le C(Q^{-1/6}+Q^{C_8}\varepsilon_*^{2/3})\le\tfrac14 Q^{-1/7},\\
+ \operatorname{Lip}_{\mathfrak B}\mathcal K
+ &\le C\big(L^{-1}+L^{-17}L^5+L^{-71}+L^{-37}+Q^{C_8}\varepsilon_*^{1/2}\big)
+ \le\tfrac14 .
+ \end{aligned}
+\]
+This yields the unique fixed point in the enlarged ball. In differentiating the inverse transform, $\lambda|k|$ controls the singular scalar and the zero atom of the derivative vanishes. The proof of Proposition \ref{st:z} now gives \eqref{st:Zbd}, \eqref{st:Zs0} and \eqref{st:Wlate}. Equivariance of the solution follows by uniqueness.
+
+\emph{Comparison with zero exterior fields.}
+Denote by a superscript $\circ$ the solution and maps with $V_0=\vartheta=0$ at the same $M,b_0$. Thus $f_b^\circ=0$. We have the same $t_0,s_0,\lambda,\nu,B,\hat B$, the same $\ell,\zeta_2$, and the same linear selection at all frequencies. Put
+\[
+ F_*=\ell+\zeta_2+z^\circ,\qquad
+ v_I=\omega_e,\quad v_J=\mathsf w,\qquad I=[s_0,s_e].
+\]
+For $\mathcal J=I,J$ and $v>0$ on $\mathcal J$ write
+\[
+ [f]_{\mathcal J,v}
+ =\int\sup_{s\in\mathcal J}
+       \frac{(1+\lambda(s)|k|)e^{\rho(s)|k|}}{v(s)}
+       |\hat f(s,k)|_{C^1(E)}\,d\mathfrak m(k).
+\]
+This uses one polynomial weight, sufficient for $1+|k|$ in \eqref{st:linn} because $\lambda\ge\lambda_f\ge c$. At $s_e$ the two estimates with the respective interval weights apply up to an absolute factor. By \eqref{nl:weight}, Remark \ref{nl:param} and Lemma \ref{nl:tame}(a),
+\[
+ [fg]_{\mathcal J,uv}\le [f]_{\mathcal J,u}[g]_{\mathcal J,v},\qquad
+ [\mathcal D_n(f_1,\ldots,f_n)]_{\mathcal J,\prod_i v_i}
+ \le Cn^2 8^n\prod_i[f_i]_{\mathcal J,v_i}.
+\]
+Indeed the weights are distributed at a common time before taking suprema on each input. By \eqref{st:masses}, \eqref{st:zmass} and \eqref{st:w1},
+\begin{equation}\label{rs:masses}
+ [f_b]_{\mathcal J,1}\le C\varepsilon_*^3,\qquad
+ [F_*]_{\mathcal J,v_{\mathcal J}}\le Q^C,\qquad
+ [f_b]_{\mathcal J,1}+[F_*]_{\mathcal J,1}=o(1).
+\end{equation}
+For the second bound use $\Lambda_1\le Q^C$ on $J$. For the last one use the smaller bound $\mathsf w\Lambda_1\le L^{130}$ there, giving $CL^{130}Q^{-1/7}$ for the $z^\circ$ contribution. On $I$ that contribution is at most $Q^C\omega_e$.
+
+Evaluate the difference of the two sources at the same remainder $z^\circ$. Suppressing the arguments $t,x/\lambda$ in the potentials, we obtain from \eqref{st:N}, at nonzero output frequencies,
+\begin{equation}\label{rs:diff}
+\begin{aligned}
+ \Delta N&=N(z^\circ)-N^\circ(z^\circ)\\
+ &=\mathcal Q_d(f_b+F_*)-\mathcal Q_d(f_b)-\mathcal Q_d(F_*)-\hat B f_b F_*\\
+ &\quad +F_*\int_0^1\nu^{-1}\partial_Y\Psi_0^\sharp(y+f_b+\theta F_*)\,d\theta
+             +\nu^{-1}\Psi_1(y+f_b+F_*).
+\end{aligned}
+\end{equation}
+Set $\widehat{\Delta N}(0)=0$ at the atom. In deriving \eqref{rs:diff} the constant and linear terms cancel in
+$\mathcal D_d(f_b+F_*)-\mathcal D_d(f_b)-\mathcal D_d(F_*)+\mathcal D_d(0)$.
+The shear gives $-\hat B f_b F_*$ and the full-kernel linear term is the same in both sources. In particular the possibly singular scalar cancels before taking norms. We may use $(\Delta N)^0=0$ in Lemma \ref{st:lin}.
+
+Every surviving internal term in \eqref{rs:diff} contains both $f_b$ and $F_*$. Choosing one position for each costs at most $n(n-1)$ at degree $n$. Thus in $[\cdot]_{\mathcal J,v_{\mathcal J}}$ the mixed series is bounded by
+\[
+ C[f_b]_{\mathcal J,1}[F_*]_{\mathcal J,v_{\mathcal J}}
+ \sum_{n\ge2}n^4 8^n
+  \big([f_b]_{\mathcal J,1}+[F_*]_{\mathcal J,1}\big)^{n-2}
+ \le Q^C\varepsilon_*^3 .
+\]
+The product with $\hat B$ satisfies the same bound since $|\hat B|\le Q^C$.
+
+For a field $\Phi$ in the $x$ variable, holomorphic in $Y$ on the discs of Section \ref{nl:s:N4}, use
+\[
+ P(\Phi)=\int\sup_{s_0\le s\le0}(1+\lambda|k|)e^{\rho_0|k|}
+                  \sup_{Y\in D_+\cup D_-}|\hat\Phi(s,k,Y)|\,dk .
+\]
+Let $\Phi_0=\nu^{-1}(\partial_Y\Psi_0^\sharp)(t,x/\lambda,Y)$ and
+$\Phi_1=\nu^{-1}\Psi_1(t,x/\lambda,Y)$. Lemma \ref{st:ext}(b),(c) and \eqref{st:resc} give
+\[
+ P(\Phi_0)\le C\nu(t_0)^{-1}\int\psi_0(k)\,dk\le\varepsilon_*^2,\qquad
+ P(\Phi_1)\le e^{-c_1L/2}.
+\]
+For the first estimate use $\lambda|k|\le2\Xi\le1$ on its support, $\lambda\ge16\rho_0$, and $\nu^{-1}\le Q^{A_1}$. Both fields are represented by densities vanishing at the integers. With $G_*=f_b+\theta F_*$, $0\le\theta\le1$, \eqref{nl:cau} gives the $C^1(E)$ bound
+$C(q+1)(20/3)^q\sup_{D_+\cup D_-}|\hat\Phi|$ for the Taylor coefficient $\partial_Y^q\hat\Phi/q!$ at $y\in E$. Consequently
+\[
+ [\Phi(\cdot,y+G_*)]_{\mathcal J,1}
+ \le CP(\Phi)\sum_{q\ge0}(q+1)(20/3)^q[G_*]_{\mathcal J,1}^q\le C'P(\Phi)
+\]
+uniformly in $\theta$, by \eqref{rs:masses}. The first exterior term in \eqref{rs:diff} therefore costs $Q^C\varepsilon_*^2$ after placing $v_{\mathcal J}$ on $F_*$. The second costs at most $Ce^{-c_1L/2}/\omega_e$, since $v_{\mathcal J}\ge\omega_e=Q^{C_6}L^{-78}e^{-c_0L}$. Using $c_0\le c_1/16$ we get
+\[
+ [\Delta N]_{I,\omega_e}+[\Delta N]_{J,\mathsf w}\le Q^C\varepsilon_*^2.
+\]
+
+To pass to the four controls of Lemma \ref{st:lin}, on $I$ we already have the required denominator. On $J$ use
+$\mathsf w_2=\mathsf w^2+\varepsilon_*^{1/2}\mathsf w\ge\varepsilon_*^{1/2}\mathsf w$,
+$\Lambda_i\ge1$ and $|\phi f|_2\le\sqrt2|f|_{C^0}$. The controls, extended by zero at the zero atom, can therefore be taken with
+\[
+ \int(1+|k|)a_I\,d\mathfrak m\le Q^C\varepsilon_*^2,\qquad
+ \int(1+|k|)(a+a^0+a^1)\,d\mathfrak m\le Q^C\varepsilon_*^{3/2}.
+\]
+By the common linear selection, \eqref{st:linn} and the contraction factor $1/4$,
+\[
+ \|z-z^\circ\|\le\tfrac43\|\mathcal K(z^\circ)-\mathcal K^\circ(z^\circ)\|
+       \le Q^C\varepsilon_*^{3/2}.
+\]
+The norm on the left bounds the uniform norm up to $Q^C$ by \eqref{st:zmass}. Since $Z-Z^\circ=f_b+z-z^\circ$, the same estimate follows for $|Z-Z^\circ|_{C^0}$. Both graphs have the same horizontal argument $\lambda(t)X$. If their difference there is at most $\delta$ in supremum norm, the indicators in \eqref{st:W} differ on a set of labels of length at most $4(32/31)\delta$ by monotonicity on the two bands. Hence
+\begin{equation}\label{rs:late}
+ \sup_{t_0\le t\le T}\|W(t)-W^\circ(t)\|_\infty\le Q^C\varepsilon_*^{3/2}.
+\end{equation}
+
+\emph{Early times and the join.}
+Use \eqref{st:Wearly} with the same even cutoff $\chi_1(Y)$. We detail why Lemma \ref{st:early} applies. At the join, \eqref{st:Zs0} and $\lambda(t_0)=Q^{A_1}$ give the comparison of the terminal graphs in $C_b^m$ with error $Q^{C_m}\omega_e$. The proof of \eqref{st:ut0} compares inverse labels separately on each closed band, using one extra derivative of the slow graph and flatness at the edges. The Picard iteration after the linear change of variables in Lemma \ref{st:early} is on real functions and gradients with the specified bounds and Lipschitz constants. Its contraction uses only the $L^1$ kernel bound at fixed $d$ and the spatial derivative bounds of the cutoff exterior field. The propagation of higher derivatives there uses approximation of the same kernels in $L^1$. Central reflection takes the transport equation to that for the reflected data since $J\nabla G_d$ is odd. Uniqueness gives equivariance.
+
+The vertical displacement is at most $CQ^{-1000}+T\varepsilon_*<1/100$ by Lemma \ref{st:t}(ii) and the uniform band integral of $|\nabla G_d|$. As in Lemma \ref{st:early}, this improves the provisional support bound $|Y|\le5/4$ to $|Y|\le1.15$ and retains the plateau on $|Y|\le .85$. For $u=W-W_b$, \eqref{st:ueq} has the same source $-(\nu K_du+\chi_1V_1)\cdot\nabla W_b$. The commutators in \eqref{st:comm} use the weight bounds $1\le p_1\pi\le l^2$ and the uniform band integral with derivatives on the scalar. The source uses $m+1$ derivatives of $W_b$ and the bounds of Lemma \ref{st:ext}(c) away from the inner band. Thus the same continuation estimate gives
+$\|W-W_b\|_{C_b^m}\le e^{-c_0L/2}$ in space throughout $[0,t_0]$, first for $m=2$ and then for every fixed $m$ at sufficiently large scales. Since $W_b^\circ=b$, Lemma \ref{st:slow}(ii) yields
+\[
+ \sup_{0\le t\le t_0}\|W(t)-W^\circ(t)\|_\infty
+ \le 2e^{-c_0L/2}+\varepsilon_*^2 .
+\]
+The spatial derivatives agree at $t_0$ by equality of the traces, and the time derivatives agree by \eqref{st:Wearly} and \eqref{st:Wlate} because $\chi_1=1$ on the transition bands.
+
+\emph{Velocity and initial profile.}
+The joined profile has $|\nabla W|\le C\le Q$. The residual in (S1) is $(V_0-V_0^\sharp)\cdot\nabla W$ on the transition and zero elsewhere, giving the same bound by Lemma \ref{st:ext}(a). The proof of Lemma \ref{st:vel}(i) uses only the margins in \eqref{rs:center}. In particular
+\[
+ |\partial^\beta (J\nabla G_d)(z)|\le C_\beta|z|^{-1-\alpha-|\beta|}.
+\]
+The undifferentiated velocity kernel is uniformly integrable over vertical bands of bounded width since $\alpha<1$ locally and $\alpha>0$ at horizontal infinity. Also $K_db=(U_d(Y),0)$ on $|Y|\le1/2$. By \eqref{st:Zbd}, Lemma \ref{st:vel}(i) and $ds=\nu\,dt$, the integral in (S2) is bounded by
+$C(Q^{-1000}+Q^2\varepsilon_*^2+r_0/h)\le L^{-37}$.
+
+Both $W-b$ and $W-W^\circ$ vanish off $.85\le|Y|\le1.15$. On $|Y|\le1/2$ all kernel derivatives in the convolutions with these differences are evaluated at vertical distance at least $.35$. Their band integrals are bounded by $C_\beta$. The derivatives of $K_db$ there are also uniformly bounded, by transferring derivatives to $b$. This proves the asserted spatial bounds. The profile $W^\circ$ is centrally even on both time intervals by equivariance. Thus $K_dW^\circ(t,0)=0$, and \eqref{rs:late} with the early estimate gives
+\[
+ \sup_t |K_dW(t,0)|\le C\|W-W^\circ\|_\infty
+       \le Q^C\varepsilon_*^{3/2}\le\varepsilon_*^{5/4}
+\]
+by \eqref{st:eps}. This proves \eqref{rs:center}.
+
+Take $q^0$ from \eqref{st:q0}. Its horizontal cutoff is one up to $.6R_b$ and vanishes past $.9R_b$ in strip coordinates, and the averaging radius is $e^{-4M_a}$. As $\varepsilon_*+e^{-4M_a}<.1$, these margins and \eqref{rs:center} give the stated support and plateau also after the translation in \eqref{rs:sample}. In the comparison region the cutoff is one throughout the averaging disk, so the error is at most $e^{-4M_a}\|\nabla W\|_\infty\le e^{-2M_a}$. For the derivative bounds before averaging use $W_b(0)=b$ and the early estimates. At fixed scales all orders are bounded by differentiating the mollifier instead. This is the same assignment for all orders as in (S3) of Proposition \ref{st:S}. The cutoff and mollifier are even, hence $q^0$ has the claimed equivariance.
+
+\emph{The matrix at the moving point.}
+The gap just proved gives continuity of $A=D(K_dW)(t,0)$ and $A^\sharp$ in time. They are trace free because $K_dW$ is divergence free. By the bound on $D^2(K_dW)$, $|A^\sharp-A|\le C\varepsilon_*$. Integration of $D(K_dW)$ on the segment from zero to $\mathbf a(t)$ gives \eqref{rs:remainder}.
+
+For $s\le s_e$ the difference of $A$ from the reference shear matrix in (S4) is $O(\varepsilon_*^2+d^{-1-\alpha})$ by the estimates on $W-b$ and Lemma \ref{nl:U}(b). For $s\in J$, the expansion in Lemma \ref{st:vel}(ii) follows for any admissible graph by integrating in its vertical displacement and Taylor expanding the separated kernel. The positive coefficient $\beta_1(\lambda,d)$ in the $21$ entry uses only the symmetry of $e_+$ and the sign of $\xi$ from Lemma \ref{fr:smooth}. Indeed the linear contribution of $rZ_1$ is
+\[
+ 2\lambda^2 r\operatorname{Re}\int_E p\,G_{\lambda,d} e_+\,dy
+  =\frac{4\lambda^2r}{|f_+|_{C^0}}\int_{E_+}G_{\lambda,d}\phi\xi\,dy
+  =\beta_1(\lambda,d)r,\qquad c\le\beta_1(\lambda,d)\le C .
+\]
+The remaining graph enters in uniform norm. Thus \eqref{st:Zbd} gives
+\[
+ \left|A-\begin{pmatrix}0&\beta_0\\0&0\end{pmatrix}\right|
+       \le C(r+\varepsilon_*^2+d^{-1-\alpha}),\qquad
+ |A_{21}-\beta_1(\lambda,d)r|\le C(L^{-75}r+\varepsilon_*^2+r^2).
+\]
+Since $\varepsilon_*+d^{-1-\alpha}=o(L^{-400})$ and is $O_n(Q^{-n})$ for every fixed $n$, these estimates give the claimed bounds also for $A^\sharp$, with the original additive $L^{-400}$ in \eqref{ou:S4}.
+
+For fixed $z=(X,Y)$ with $|X|,|Y|\le1/2$ and $s\in J$, we have
+\[
+ \partial_s D(K_dW)(s,z)=
+     \int_{\mathbb R^2}D(J\nabla G_d)(z-z')\,\partial_sW(s,z')\,dz'.
+\]
+Indeed \eqref{st:Wlate} gives, on $.85\le|Y'|\le1.15$,
+\[
+ |\partial_sW(s,X',Y')|
+ \le C\big((1+|X'|)\|\lambda\partial_x Z\|_\infty
+                        +\|Z\|_\infty+\varepsilon_*\big).
+\]
+Here $\nu^{-1}\le2$, $|2\chi/\nu|+|\hat B|\le C$, $|\partial_XW|\le C\|\lambda\partial_xZ\|_\infty$, and $|(K_dW)_2|\le C\|Z\|_\infty$ by Lemma \ref{st:vel}. Off this band $\partial_sW=0$. The gap and integrability of $(1+|X'|)|z-z'|^{-2-\alpha}$ on the band justify differentiation and give the bound $CL^{-78}$ by \eqref{st:Zbd}. This proves the derivative bound for $A$. The spatial derivative of the matrix field is uniformly bounded. Consequently $A^\sharp$ is Lipschitz in $s$ on $J$ with
+\[
+ |\partial_s A^\sharp|\le C L^{-78}+C\nu^{-1}\operatorname{Lip}_t(\mathbf a)
+                        \le C' L^{-78}\quad\text{a.e.}
+\]
+The constants in the late estimates depend only on $\alpha$ and the fixed profile and cutoff.
+
+\emph{Continuous dependence.}
+We give the details of the passage to the enlarged real spaces in Section \ref{st:s:cont}. Take a convergent sequence of data at fixed scales. By Step 1 there, $t_0^n,s_0^n$ converge, as do the coefficient paths and the inverse times after constant left extension. The truncated polynomial coefficients have common bounded frequency support. The estimate for differences of $\hat\Psi_1$ uses the $L^1$ difference of the inputs, and gives, after rescaling, a common integrable majorant of the form $C_L|k|^{\alpha-1}e^{-c|k|}$ on the late interval. These are estimates of Lebesgue densities.
+
+In Step 2 use the real subspace of $\mathcal B$ with conjugate-paired coefficients and zero initial value. All coordinates $U_nf=w_b^n\hat f$ identify the slow spaces with this same subspace since the weights are even in $k$. At each fixed frequency the integration operators converge on continuous paths and \eqref{st:duh} bounds their norms uniformly. For a fixed degree the product of the input weights dominates the output weight. For the internal term one retains the polynomial factors and uses $1+\lambda^n|k|\le l^2(1+\bar\lambda^n|k|)$ in Lemma \ref{nl:tame}(a). Thus dominated convergence on frequency tuples and Lemma \ref{nl:push} give convergence at each degree. The tails are uniform on the half ball by $8l^2\varepsilon_*^3\le1/8$, so \eqref{st:gconv} and the common contraction give convergence of $f_b^n$ in the integral of the time supremum of the $C^1(E)$ coefficient norm.
+
+For the remainders use the primed norm of Step 3, namely $\int\sup_s|\hat z|_{C^1(E)}\,d\mathfrak m$ with constant extension to $[-Q^2,0]$. The varying spaces differ only in the interval of constancy and have uniform embedding bounds at fixed scales. The special mode converges by Lemma \ref{ev:cont}(ii) at $k=1$, and the tail by the summable majorant in Lemma \ref{st:wave}(ii). For inputs converging in the primed norm in the respective balls, Step 3(b) gives, at every fixed $K>0$,
+\[
+ \begin{gathered}
+ \int_{|k|\le K} R_n(k)\,d\mathfrak m\longrightarrow0,\qquad R_n(0)=0,\\
+ R_n(k)=\sup_s\big(|N^{\prime,n}-N'|_{C^1}
+                  +\min(1,|k|)|N^{0,n}-N^0|\big)\qquad(k\ne0).
+ \end{gathered}
+\]
+In detail, replace the moving graphs first using Proposition \ref{nl:N2}(b) at zero background with the difference in a free slot. Each input has integrated $\ell_1$ mass at most $1/128$ for sufficiently large $l$. The limiting graph at the moving scale costs at most $2/128$ since $\lambda^n/\lambda\to1$ uniformly. Thus the combined mass is below $1/32$. With fixed graphs, dominated convergence applies to the multilinear terms and the Taylor series by the preceding majorants. For the linear discrepancy use \eqref{nl:N5lin} with the factor $\min(1,|k|)$ on the scalar part.
+
+Every subsequence has a further subsequence with $R_n(k)\to0$ almost everywhere. The exceptional frequencies in Lemma \ref{ev:cont}(i) and their negatives form a finite set containing no integer, hence a null set for $\mathfrak m$. At each remaining nonzero frequency with convergence of the sources the endpoint branch is eventually fixed. Lemma \ref{ev:cont}(ii) and conjugation give convergence of the selected coefficients uniformly in time in $C^1(E)$. On $|k|\le K$ the difference is bounded by $C(L,K)(2\mathsf M+R_n)$ by Lemma \ref{st:lin}, where $\mathsf M$ is the integrable limit source size of Step 3(c). Taking the positive part after subtracting $C(L,K)R_n$ allows dominated convergence. The tail is bounded by $C(L)e^{-\rho_0K/2}$ from the ball bound. This proves convergence of the images in the primed norm, hence of the fixed points by Lemma \ref{st:abstract}.
+
+The graphs now converge uniformly at a common horizontal argument. Replacing $\lambda^n(t)X$ by $\lambda(t)X$ costs $o(1)$ on bounded $X$-sets, so the indicator estimate used in \eqref{rs:late} gives locally uniform convergence of the late profiles. At the respective joins the arguments agree for every $X$ since $\lambda^n(t_0^n)=Q^{A_1}=\lambda(t_0)$. This gives global uniform convergence of the joining values. On the common early interval the weighted comparison in Step 5 of Section \ref{st:s:cont} applies directly. Indeed for $P(z)=1+X^2+Y^2$, $z=(X,Y)$ and $|y|_\infty\le d$ one has $P(z-y)\le(2+4d^2)P(z)$, and the exterior fields converge in the weighted supremum norm by the cutoff and the vertical separation. Backward Gronwall along characteristics gives convergence on compact sets. Between joins the time derivatives are uniformly bounded on each compact set and $|t_0^n-t_0|\to0$. This proves locally uniform convergence of $W$ on the full time interval.
+
+Finally $J\nabla G_d$ is integrable and compactly supported at fixed scales. The same local convergence follows for $K_dW$, and for all its spatial derivatives on $|Y|\le1/2$ by the gap for differences of profiles. This gives continuity of $A$ and, by the spatial Lipschitz bound, of $A^\sharp$ jointly with the offset. In \eqref{st:q0} the cutoff has fixed compact support and every derivative can be placed on the fixed mollifier. This gives (S5) for $q^0$ and also for the translated $q^0_{\mathbf a}$ by uniform convergence of the offsets.
+\end{proof}

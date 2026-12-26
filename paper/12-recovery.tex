@@ -1,0 +1,479 @@
+\section{Comparison at a moving center}\label{rc:sec}
+
+We return to the successive strips of \cite{Silvestre}, using the moving
+rectangles of \eqref{ou:Bstar}. For weighted comparisons on the plane at
+the SQG endpoint see \cite{Wang,Xu}. Here the velocity error enters both
+along each trajectory and at the material center. We estimate these two
+evaluations in one weighted supremum, using integrability across a
+horizontal strip for $0<\alpha<1$.
+
+\begin{proposition}\label{rc:step}
+At the fixed point in the proof of Theorem~\ref{pl:core}, suppose that
+\eqref{pl:claim} holds through $j-1$, where $j\ge2$.
+Then $V_0=V_0^o$ for strip $j$, and
+\[
+ q_j(t,z)=1\quad (|z|\le3r_j(t)),\qquad M_j(t)=M_j^o(t)
+ \quad(0\le t\le T).
+\]
+In particular \eqref{pl:claim} holds through $j$. The choice of $C_V$
+depends only on the kernel bounds, $\gamma$ and the constant $C_\alpha$
+of \eqref{pl:bounds}. With the constants chosen in order, the threshold
+for $L_1$ is independent of $j$, $R_0$, $0<\sigma\le1$ and $0\le\eta\le1$.
+\end{proposition}
+
+\begin{proof}
+\emph{Velocity relative to the material point.}
+Keep the scales \eqref{ou:seq}--\eqref{ou:par2} for index $j$.
+Write $M=M_{j-1}$ and use its frame \eqref{ou:fr}, with
+$\zeta=(X,Y)=\delta^{-1}O^tz$, $\delta=\sigma w_j/g$, $Z=\zeta+\mathbf a(t)$.
+At the fixed point we have
+\begin{equation}\label{rc:sizes}
+ \nu=a_j\delta^{-\alpha}=H(g/R)^\alpha\le2H,\qquad
+ \varepsilon=\bar a_j/a_j\le e^{-c_a L/2},\qquad
+ \theta_*=\delta/r_{j-1}\le e^{-9\sqrt l/10}.
+\end{equation}
+In fact (M1) gives $1/2\le g\le2R$. The amplitude bounds give
+$\bar a_j/a_j\le 2e^{-c_a L+C_a l}$ since $\sigma^\alpha$ cancels.
+For $j=2$ use $\delta_2/r_1\le2e^{-\sqrt l}/\gamma$, and for $j\ge3$ use
+$\delta_j/\delta_{j-1}\le2w_j/w_{j-1}=2\exp(-\sqrt l+l^{2/5})$
+by Lemma~\ref{ou:stretch}(a).
+
+Let $U_i=V+\mathcal C P_i$ for $i<j$. By the plateaus and \eqref{pl:obs},
+$U_i(t,0)=0$ and $DU_i(t,0)=M_i^o(t)=M_i(t)$. On $|z|\le r_i$ we have
+\begin{equation}\label{rc:old}
+ |D^n U_i(t,z)|\le C_\sharp^{n+1}n!\,H_i r_i^{1-n}\qquad(n\ge1).
+\end{equation}
+Here and below $C_\sharp$ may increase by fixed factors and depends only on
+the kernel bounds, $\gamma$ and $C_\alpha$, independently of $C_V,C_W,C_M$.
+Indeed $q_m-1$ vanishes on $|y|\le2r_m$ for $m\le i$. By
+Lemma~\ref{pl:kernel}, differentiation under the integral costs at most
+\[
+ C_\sharp^{n+1}n!\,a_m\int_{|y|\ge2r_m}|y|^{-1-\alpha-n}\,dy
+ \le C_\sharp^{n+1}n!\,H_m r_i^{1-n}
+\]
+since $r_m\ge r_i$ and $a_m r_m^{-\alpha}\le 2\gamma^{-\alpha}H_m$,
+including $m=1$. Sum using $\sum_{m\le i} H_m\le2H_i$ and apply
+\eqref{pl:bounds} to $V$, since $r_i\le1$.
+
+Since $1\le B_*\le Q^4$ by Lemma~\ref{ou:Blem} and
+$Q^5D_*\theta_*<1$, $\delta O\Omega_{D_*}$ lies in $|z|\le r_{j-1}$.
+Thus the cutoff on $P_{j-1}$ in \eqref{pl:ext} removes only zeros.
+Taylor's formula and \eqref{rc:old} give
+\begin{equation}\label{rc:tay}
+ \delta^{-1}|U_{j-1}(t,\delta O\zeta)-M\delta O\zeta|
+ \le C H_p\theta_*|\zeta|^2\le e^{-\sqrt l/2}\qquad(|\zeta|\le Q^5D_*).
+\end{equation}
+By Lemma~\ref{ou:frame}, on a true trajectory,
+\[
+ \dot\zeta=A_0\zeta+\mathsf V,\qquad
+ A_0\zeta=(2\chi X+b_*Y,0),\qquad
+ \mathsf V=\delta^{-1}O^t\big(v(t,\delta O\zeta)-M\delta O\zeta\big).
+\]
+We have $\|\sum_{m\ge j} a_m q_m\|_\infty\le 2a_j$ and $\mathcal C1=0$.
+Thus the increment estimate of Lemma~\ref{pl:kernel} yields
+\begin{equation}\label{rc:vel}
+ |\mathsf V(t,\zeta)|\le 1+C\nu|\zeta|^{1-\alpha}
+ \qquad (|\zeta|\le Q^5D_*).
+\end{equation}
+
+\emph{Backward trajectories.}
+Put $m=X/B_*$ and $\mathfrak r(t,\zeta)=\max(|m|,|Y|)$, so
+$\Omega_\xi=\{\mathfrak r\le\xi\}$. Along trajectories,
+\begin{equation}\label{rc:radius}
+ \dot m=B_*^{-1}(b_*Y+\mathsf V_1+Q^3m),\qquad
+ \frac{d}{dt}\mathfrak r(t,\zeta(t))\ge-|\mathsf V|
+ \quad\text{a.e.}
+\end{equation}
+Indeed \eqref{ou:Bstar} gives the first formula, and at a horizontal
+maximum use $Q^3>2C_HH_p\ge|b_*|$, $|m|\ge|Y|$ and $B_*\ge1$. At a vertical maximum
+use $\dot Y=\mathsf V_2$. The absolute values and maximum are absolutely
+continuous, with equal derivatives of the two branches almost everywhere
+on their coincidence set.
+
+For $Q^{10/\alpha}\le\xi\le D_*$, \eqref{rc:vel} on $\Omega_{2\xi}$ gives
+\[
+ T|\mathsf V|\le T\big(1+CH(4Q^4\xi)^{1-\alpha}\big)
+ \le\kappa(\xi)=Q^8\xi^{1-\alpha}\le Q^{-2}\xi
+\]
+by \eqref{ou:H} and $T\le Q^{1/10}$. Integrate \eqref{rc:radius} backwards
+from $\Omega_\xi(t)$ up to a possible first exit from $\Omega_{2\xi}$.
+Since $\xi+\kappa(\xi)<2\xi$, there is no exit. This recovers the inclusions
+of Lemma~\ref{ou:traj},
+\begin{equation}\label{rc:traj}
+ \zeta(t)\in\Omega_\xi(t)\ \Longrightarrow\
+ \zeta(u)\in\Omega_{\xi+\kappa(\xi)}(u)\qquad(0\le u\le t).
+\end{equation}
+
+\emph{Vertical spread.}
+Let $\mathcal Y(\rho)$ be the supremum of $|Y|$ over all $t\in[0,T]$
+and $\zeta\in\operatorname{supp}\hat q(t)$ with $|\zeta|_\infty\le\rho$,
+taking zero for an empty set. For $Q^{10/\alpha}\le\rho\le\rho_{\max}$ set
+$\rho_+=2Q^4\rho$. We verify the recursion \eqref{ou:rec} in these coordinates,
+\begin{equation}\label{rc:rec}
+ \mathcal Y(\rho)\le Q^3\left(1+\mathcal Y(4\rho_+)^{1-\alpha}
+    +\rho_+\sum_{\rho'}(\rho')^{-1-\alpha}\mathcal Y(2\rho')
+    +\rho_+\rho_{\max}^{-\alpha}\right).
+\end{equation}
+Here $\rho'=2^i\rho_+$, $i\ge2$, $2\rho'\le\rho_{\max}$, and the two
+terms involving $\mathcal Y$ are omitted if $4\rho_+>\rho_{\max}$.
+
+For such a support point, \eqref{rc:traj} keeps its backward path within
+$|\zeta(u)|_\infty\le\rho_+$. Transport carries the initial support onto
+the support at time $t$. Since $\delta(0)=\sigma w_j$ and $O(0)=\mathrm{Id}$,
+we have $|Y(0)|\le5/4$ by (S3) and Proposition~\ref{rs:strip}.
+By \eqref{rc:tay} and the increment estimate
+the older and later fields together contribute at most
+$e^{-\sqrt l/2}+C\nu\varepsilon\rho_+^{1-\alpha}\le1$ to $|\dot Y|$.
+The contribution of the current strip to $\dot Y$ is the second component of
+\[
+ \nu\int_{\mathbb R^2}
+ \big(k(\zeta(u)-\zeta')-k(-\zeta')\big)\hat q(u,\zeta')\,d\zeta'
+\]
+by homogeneity and rotation equivariance of the velocity law.
+When $4\rho_+\le\rho_{\max}$, the two kernels on $|\zeta'|_\infty\le4\rho_+$
+each cost $C\mathcal Y(4\rho_+)^{1-\alpha}$ before multiplication by $\nu$,
+by Lemma~\ref{ou:ker}(e). On the shell
+$\rho'<|\zeta'|_\infty\le2\rho'$ their difference is bounded by
+$C\rho_+(\rho')^{-2-\alpha}$ and the support has area at most
+$8\rho'\mathcal Y(2\rho')$. The remainder beyond the shells is at radii
+larger than $\rho_{\max}/2$ and costs $C\rho_+\rho_{\max}^{-\alpha}$
+by the same difference bound. If $4\rho_+>\rho_{\max}$, the increment
+estimate gives $C\rho_+^{1-\alpha}\le C'\rho_+\rho_{\max}^{-\alpha}$
+for the entire integral. Integrating in time proves \eqref{rc:rec},
+since $HT\le Q^{25/9+1/10}$.
+
+For a direct bound on the recursion put
+\[
+ B_Y=\max\left(1,\sup_{1\le\rho\le\rho_{\max}}
+       \frac{\mathcal Y(\rho)}{1+\rho\rho_{\max}^{-\alpha}}\right)<\infty .
+\]
+In \eqref{rc:rec} the near term is bounded by
+$B_Y^{1-\alpha}(1+4\rho_+\rho_{\max}^{-\alpha})$. Summing the two geometric
+series with exponents $-1-\alpha$ and $-\alpha$ gives
+\[
+ \rho_+\sum_{\rho'}(\rho')^{-1-\alpha}\mathcal Y(2\rho')
+ \le C B_Y \rho_+^{-\alpha}(1+\rho_+\rho_{\max}^{-\alpha}).
+\]
+Since $\rho_+^{-\alpha}\le Q^{-10}$ here and $\mathcal Y(\rho)\le\rho$
+at smaller radii, division by $1+\rho\rho_{\max}^{-\alpha}$ gives
+\[
+ B_Y\le Q^{10/\alpha}+C Q^7(1+B_Y^{1-\alpha})+C Q^{-3} B_Y .
+\]
+If $B_Y>Q^{11/\alpha}$, division by $B_Y$ gives a contradiction for large
+$L_1$. Thus
+\begin{equation}\label{rc:spread}
+ \mathcal Y(\rho)\le Q^{11/\alpha}(1+\rho\rho_{\max}^{-\alpha})
+ \qquad(1\le\rho\le\rho_{\max}).
+\end{equation}
+
+\emph{The projection on the smooth field.}
+The formulas for the three fields in \eqref{pl:ext} make sense on
+$|\zeta|_\infty\le3R_b$, which contains the translated domain
+$|Z|_\infty\le2R_b$. In this larger box we estimate the fields in
+the variable $\zeta$, with
+$V_{\rm self}=\nu[k-k_d]\hat q$ and
+$V_{\rm late}=\nu\varepsilon[k-k_d](\hat p\,1_{N_{\mathbf a}^c})$.
+For $n=|\beta|\ge2$, \eqref{rc:old} bounds
+$|\partial^\beta V_{\rm old}|$ by
+$C_\sharp^{n+1}n!\,H_p\theta_*^{n-1}$. At orders zero and one, Taylor's
+formula gives $C_\sharp H_p\theta_* R_b^2$ and $C_\sharp H_p\theta_* R_b$,
+respectively. Since $d\theta_*\le1$ and $d\le R_b$, at all orders we obtain
+\[
+ |\partial^\beta V_{\rm old}|\le C_\sharp^{n+1}n!\,d^{-n}
+       H_p\theta_* R_b^2,\qquad H_p\theta_* R_b^2=o(D^{-\alpha/2}).
+\]
+All small quantities here are uniform as $L_1$ increases, by
+\eqref{ou:par2}, \eqref{ou:scales} and \eqref{rc:sizes}.
+
+The product rule as in Lemma~\ref{ou:ker}(b) gives
+\begin{equation}\label{rc:far}
+ |\partial^\beta(k-k_d)(\zeta)|
+ \le C_\sharp^{n+1}(n!)^2(d+|\zeta|)^{-1-\alpha-n}.
+\end{equation}
+Indeed the difference vanishes for $|\zeta|_\infty\le d/2$ and
+derivatives of the cutoff are supported at $|\zeta|$ comparable to $d$.
+At $n\ge1$ the subtracted constant in the centered convolution drops out.
+For $V_{\rm self}$, on $|\zeta'|_\infty\le8R_b$ integrate in $X'$ first,
+using $\int_{\mathbb R}(d+|x|)^{-1-\alpha-n}dx\le C d^{-\alpha-n}$.
+On shells starting at $\rho'=2^i\,8R_b$, $i\ge0$, $2\rho'\le\rho_{\max}$,
+use $|\zeta'-\zeta|\ge\rho'/2$ and the previous area bound.
+Integrating the remaining tail at $|\zeta'|_\infty>\rho_{\max}/2$ gives
+\[
+ \begin{aligned}
+ |\partial^\beta V_{\rm self}|
+ &\le C_\sharp^{n+1}(n!)^2\nu\left[
+ d^{-\alpha-n}\mathcal Y(8R_b)+
+ \sum_{\rho'}(\rho')^{-\alpha-n}\mathcal Y(2\rho')
+ +\rho_{\max}^{1-\alpha-n}\right]\\
+ &\le C_\sharp^{n+1}(n!)^2d^{-n} Q^C D^{-\alpha}.
+ \end{aligned}
+\]
+Indeed $8R_b<\rho_{\max}$. By \eqref{rc:spread} the sum is bounded by
+$C Q^{11/\alpha}R_b^{-\alpha-n}(1+R_b\rho_{\max}^{-\alpha})$
+since $1-\alpha-n\le-\alpha$. Also
+$\rho_{\max}^{1-\alpha-n}\le R_b^{1-n}\rho_{\max}^{-\alpha}$,
+$R_b\rho_{\max}^{-\alpha}=Q^{1000}D^{-13/2}$ and
+$d^{-\alpha}=(100M_a)^\alpha D^{-\alpha}$. The fixed exponent in $Q^C$
+may depend on $C_M$.
+
+For the later strips, integration of \eqref{rc:far} on the whole plane gives
+\[
+ |\partial^\beta V_{\rm late}|
+ \le C_\sharp^{n+1}(n!)^2d^{-n}\nu\varepsilon d^{1-\alpha}\qquad(n\ge1).
+\]
+Both $V_{\rm self}$ and $V_{\rm late}$ vanish at $\zeta=0$ by centering.
+Their zeroth order estimates thus follow by multiplying the first order
+ones by $C R_b$. The loss $R_b/d=100Q^{1000+C_M}$ is absorbed by
+$D^{-\alpha/2}$ in the self contribution and by the exponential in
+\eqref{rc:sizes} in the later one. Consequently each term is bounded at
+every order by
+$\tfrac13 C_\sharp^{n+1}(n!)^2d^{-n}D^{-\alpha/2}$
+for large $L_1$, with one threshold for all orders. Translation to $Z$
+preserves these bounds. The field is divergence free, since $V$ and
+the kernels are divergence free, the linear part is trace free and
+the coordinate changes are similarities. This proves (H3) without the
+parity condition for $V_0^o$ once $C_V\ge C_\sharp$. In the even family
+$\mathbf a=0$ and the field is also odd, as all the scalar inputs are
+even and $V$ is odd. Hence the projection fixes $V_0^o$.
+
+\emph{Difference along the true flow.}
+Use the reference field and the errors
+\begin{equation}\label{rc:err}
+ \begin{aligned}
+ \mathcal B(t,Z)&=A_0Z+\nu K_dW(t,Z)+V_0(t,Z)+V_1(t,Z),\\
+ e(t,\zeta)&=\hat q(t,\zeta)-W(t,\zeta+\mathbf a(t)),\qquad
+ G=\nu K_d\big(e+\varepsilon\hat p\,1_{N_{\mathbf a}^c}\big).
+ \end{aligned}
+\end{equation}
+In $|Z|_\infty\le2R_b$, split $k=(k-k_d)+k_d$ on the current strip and
+on the part of the later strips outside $N_{\mathbf a}$. The other part
+gives $V_1(t,Z)=\nu\varepsilon K(\hat p\,1_{N_{\mathbf a}})(t,\zeta)$
+before centering. Using \eqref{pl:ext}, translation invariance of $K_d$
+and subtracting values at $\zeta=0$ now gives
+\[
+ \dot\zeta=\mathcal B(t,Z)-\mathcal B(t,\mathbf a(t))+G(t,\zeta)-G(t,0).
+\]
+Since $\dot{\mathbf a}=\mathcal B(t,\mathbf a)$ by \eqref{pl:ode},
+\begin{equation}\label{rc:Z}
+ \dot Z=\mathcal B(t,Z)+G(t,\zeta)-G(t,0).
+\end{equation}
+Put $\mathcal G(t,\zeta)=|G(t,\zeta)|+|G(t,0)|$. The field $G$ is
+continuous by dominated convergence in the convolution variable, since
+$k_d$ is integrable and the moving boundary of $N_{\mathbf a}$ has measure zero.
+By transport and (S1), on trajectories with $|Z_1|\le R_b/2$ in this box,
+\begin{equation}\label{rc:de}
+ \left|\frac{d}{dt}e(t,\zeta(t))\right|
+ \le e^{-2M_a}+Q^{C_W}1_{\{|Z_2|\le5/4\}}\mathcal G(t,\zeta(t))
+\end{equation}
+on each side of the joining time. Since $(A_0 Z)_2=0$, (S2), (H3), (H4)
+and Lemma~\ref{ou:ker}(b),(e) give
+\begin{equation}\label{rc:drift}
+ \begin{gathered}
+ f(t)=\sup_{|Z_1|\le R_b/2,\ |Z_2|\le1/2}|\mathcal B_2(t,Z)|,\\
+ \int_0^T f(t)\,dt\le\gamma/8+T(C_V D^{-\alpha/2}+Ce^{-c_1L})\le\gamma/4 .
+ \end{gathered}
+\end{equation}
+
+\emph{Weighted supremum.}
+Let $\ell:\mathbb R\to[0,1]$ be continuous, zero on $|y|\le3\gamma/2$
+and one on $|y|\ge2\gamma$. Set
+\[
+ \Psi(t,\zeta)=\exp\big(-4M_a(\mathfrak r(t,\zeta)-D)_+/D\big),
+ \qquad w_v(Y)=1+|Y|.
+\]
+Define the continuous function
+\begin{equation}\label{rc:E}
+ \mathcal E(t)=\sup_{\zeta\in\Omega_{2D}(t)}
+ \Psi(t,\zeta)w_v(Y)
+ \big(|e(t,\zeta)|+\varepsilon\hat p(t,\zeta)\ell(Z_2)\big).
+\end{equation}
+Continuity follows by parametrizing the rectangle by a fixed square.
+On $\Omega_{3D}$ the expression under the supremum is at most
+$\mathcal E(t)+b$, where $b=2(1+3D)e^{-4M_a}$, since $|e|,\hat p\le1$
+and $\Psi\le e^{-4M_a}$ on the added part.
+
+By \eqref{ou:scales}, $Q^{10/\alpha}\le D/4<2D\le D_*$. Thus
+\eqref{rc:traj} keeps all backward paths from $\Omega_{2D}(t)$ in
+$\Omega_{2D+\kappa}(u)$ for $\kappa=\kappa(2D)$. Their closed
+$d$-neighborhoods in the maximum norm lie in $\Omega_{3D}(u)$, since
+$\kappa+d<D$ and $B_*\ge1$. Throughout $\Omega_{3D}$ we have
+$|Z|_\infty\le3DQ^4+1<R_b/2$ and $1_{N_{\mathbf a}^c}\le\ell(Z_2)$.
+Along these paths \eqref{rc:radius} and \eqref{rc:vel} imply
+\begin{equation}\label{rc:psi}
+ \frac{d}{du}\log\Psi(u,\zeta(u))
+ \le 4M_a|\mathsf V|/D
+ \le C M_a D^{-1}\big(1+H(Q^4 D)^{1-\alpha}\big)=o(T^{-1})
+ \quad\text{a.e.}
+\end{equation}
+Thus $\Psi(t,\zeta(t))\le2\Psi(u,\zeta(u))$ for $u\le t$.
+At fixed time $\mathfrak r$ is $1$-Lipschitz in the maximum norm, whence
+\[
+ \Psi(t,\zeta)\le e^{4M_a d/D}\Psi(t,\zeta')=e^{1/25}\Psi(t,\zeta')
+ \qquad (|\zeta-\zeta'|_\infty\le d).
+\]
+
+The reciprocal vertical weight satisfies
+\begin{equation}\label{rc:vertical}
+ \sup_{d\ge8,\ \zeta\in\mathbb R^2}
+ \int_{\mathbb R^2}\frac{|k_d(\zeta-\zeta')|}{1+|Y'|}\,d\zeta'\le C .
+\end{equation}
+Indeed Lemma~\ref{ou:ker}(b),(e) gives a constant on $|Y'|\le1$ and
+$C2^{-m}2^{(m+1)(1-\alpha)}$ on $2^m\le|Y'|\le2^{m+1}$ for $m\ge0$.
+The series converges. The same strip estimate gives $|K_dW(t,Z)|\le C$
+for every $Z$, since $W$ is supported on $|Z_2|\le5/4$.
+For $\zeta\in\Omega_{2D+\kappa}$ the convolution in \eqref{rc:err}
+uses only $\zeta'\in\Omega_{3D}$. The fixed-time weight comparison gives
+\[
+ \Psi(t,\zeta)|G(t,\zeta)|
+ \le e^{1/25}\nu(t)(\mathcal E(t)+b)
+       \int_{\mathbb R^2} \frac{|k_d(\zeta-\zeta')|}{1+|Y'|}\,d\zeta'
+ \le C\nu(t)(\mathcal E(t)+b)
+\]
+by \eqref{rc:vertical}. This includes $\zeta=0$, where $\Psi=1$.
+Since $\Psi\le1$,
+\begin{equation}\label{rc:G}
+ \Psi(t,\zeta)\mathcal G(t,\zeta)\le C\nu(t)(\mathcal E(t)+b)
+ \qquad(\zeta\in\Omega_{2D+\kappa}(t)).
+\end{equation}
+This controls the subtracted error $G(t,0)$ before any plateau of
+$\hat q$ at the current step has been established.
+
+\emph{Integration along paths.}
+For an endpoint in $\Omega_{2D}(t)$, the formula for $\dot\zeta$, the
+uniform bound on $K_dW$ and (H3),(H4) show that
+$|\dot Y|\le CH+\mathcal G$. Differentiate $\Psi w_v(Y)|e|$ along the
+path. The term from $\Psi$ is at most $o(T^{-1})(\mathcal E+b)$ by
+\eqref{rc:psi}. For the vertical weight we use $|e|\le1$ and
+\eqref{rc:G} to get
+\[
+ \Psi|e|\,|\dot Y|\le CH(\mathcal E+b)+\Psi\mathcal G
+ \le C'H(\mathcal E+b).
+\]
+In \eqref{rc:de} the factor $w_v(Y)$ is at most $3$ on $|Z_2|\le5/4$
+since $|\mathbf a|_\infty\le\varepsilon_*\le\gamma/16$. It is at most $1+3D$
+on the whole path. Thus almost everywhere
+\[
+ \frac{d}{du}[\Psi w_v(Y)|e|](u,\zeta(u))
+ \le(1+3D)e^{-2M_a}+CH Q^{C_W}(\mathcal E(u)+b).
+\]
+All factors are absolutely continuous along the path, including across
+the join in (S1). At time zero \eqref{pl:shiftinit} and
+Proposition~\ref{rs:strip} give $|e(0,\cdot)|\le e^{-2M_a}$ on
+$\Omega_{3D}(0)$, as $3DQ^4+1<R_b/2$. Therefore
+\begin{equation}\label{rc:epath}
+ [\Psi w_v(Y)|e|](t,\zeta(t))
+ \le(1+T)(1+3D)e^{-2M_a}
+       +CH Q^{C_W}\int_0^t(\mathcal E(u)+b)\,du .
+\end{equation}
+
+If the second summand in \eqref{rc:E} is positive at this endpoint,
+then $|Z_2(t)|>3\gamma/2$. Since $\hat p$ is transported and the later
+profiles start in $|z_2|\le(5/4)\sigma w_{j+1}$, we have
+$|Z_2(0)|\le2w_{j+1}/w_j+\varepsilon_*\le\gamma/2$.
+Up to the first time $|Z_2|$ reaches $3\gamma/2$, the reference field
+in \eqref{rc:Z} contributes at most $\gamma/4$ to this change by
+\eqref{rc:drift}. Thus $\int_0^t\mathcal G(u,\zeta(u))\,du\ge3\gamma/4$.
+Multiply by $\Psi(t,\zeta(t))$ and apply \eqref{rc:psi} to move the
+weight inside the integral. Since $\varepsilon(1+2D)\le1$,
+\eqref{rc:G} gives
+\[
+ [\Psi w_v(Y)\varepsilon\hat p\,\ell(Z_2)](t,\zeta(t))
+ \le C_\gamma H\int_0^t(\mathcal E(u)+b)\,du.
+\]
+This also holds if the summand vanishes. Adding to \eqref{rc:epath},
+taking suprema and using Gronwall's inequality gives
+\begin{equation}\label{rc:small}
+ \mathcal E(t)+b\le
+ \big((1+T)(1+3D)e^{-2M_a}+b\big)\exp(Q^{C_W+3}T)
+ \le e^{-3M_a/2}.
+\end{equation}
+Here $H\le Q^{25/9}$, $T\le Q^{1/10}$, $M_a=Q^{C_W+6}$ and
+$\log(1+D)=o(M_a)$. Since $\Psi=1$ on $\Omega_D$, \eqref{rc:G} and
+\eqref{rc:small} imply
+\begin{equation}\label{rc:inside}
+ |e|\le e^{-3M_a/2},\qquad \mathcal G\le e^{-M_a}
+ \qquad(\zeta\in\Omega_D(t)).
+\end{equation}
+
+\emph{The exact plateau.}
+If $|\zeta(t)|\le3\gamma$, then \eqref{rc:traj} with $\xi=D/4$
+keeps the backward path inside $\Omega_D$. While $|Z_2|\le1/2$,
+\eqref{rc:Z}, \eqref{rc:drift} and \eqref{rc:inside} give
+\[
+ |Z_2(u)|\le3\gamma+\varepsilon_*+\gamma/4+T e^{-M_a}<1/2.
+\]
+By continuity this holds back to time zero. Hence $|Y(0)|\le2/3$
+and $|X(0)|\le DQ^4<R_b/2$. The plateau in (S3) for the translated
+initial datum gives $\hat q(0,\zeta(0))=1$. Transport proves
+$q_j(t,z)=1$ for $|z|\le3r_j(t)$.
+
+\emph{Recovery of the matrix.}
+By the plateaus, the cutoff in \eqref{pl:obs} is now immaterial at
+both levels. Subtracting $M_{j-1}^o=M_{j-1}$ leaves exactly the
+derivative of $a_j\mathcal C q_j$ at zero. Scaling, splitting its kernel
+and using \eqref{rs:sample} yield
+\begin{equation}\label{rc:mat}
+ O^t(M_j^o-\widehat M_j)O
+   =D_\zeta V_{\rm self}(t,0)+\nu D(K_de)(t,0).
+\end{equation}
+In fact $D_\zeta(K_d(W(t,\cdot+\mathbf a)))(0)=A^\sharp(t)$, so
+the translation introduces no error in \eqref{rc:mat}.
+The error $e$ vanishes for $|\zeta|\le2\gamma$
+by the two plateaus. The support of $k_d$ is contained in $\Omega_D$,
+so Lemma~\ref{ou:ker}(b) and \eqref{rc:inside} imply
+\[
+ |D(K_de)(t,0)|\le C e^{-3M_a/2}
+       \int_{|\zeta|\ge2\gamma}|\zeta|^{-2-\alpha}\,d\zeta
+ \le C_\gamma e^{-3M_a/2}.
+\]
+The bound for $D_\zeta V_{\rm self}$ and \eqref{rc:mat} give
+\[
+ |M_j^o-\widehat M_j|
+ \le C d^{-1}Q^C D^{-\alpha}+C_\gamma H e^{-3M_a/2}
+ \le \rho_j=\tfrac12 e^{-L^{1/10}}
+\]
+by \eqref{ou:par2} and \eqref{ou:scales}.
+
+It remains to check the Lipschitz bound for the matrix projection.
+For each $i\le j$, the individual plateau and the argument of
+\eqref{rc:old} give $a_i|\mathcal C q_i(t,z)|\le CH_i|z|$ on
+$|z|\le r_i$. The increment estimate gives the same bound on the
+complement. Consequently
+\[
+ |v(t,z)|\le C H_i |z|\qquad (|z|\ge r_i(t)).
+\]
+Indeed, sum the individual estimates through $i$ and apply
+\eqref{pl:bounds} to $V$. The tail contributes at most
+$C\bar a_i |z|^{1-\alpha}\le C a_i r_i^{-\alpha}|z|$ since
+$\bar a_i\le a_i$ by \eqref{rc:sizes} for $i\ge2$ and
+$\bar a_1\le 2\sigma^\alpha e^{-c_aL_1}\le1$.
+
+For fixed $i$ the minimum of $r_i$ in time is positive.
+Differentiate the $i$th contribution to $M_j^o$ with the observation
+cutoff removed. Transport and integration by parts using
+$\operatorname{div}v=0$ give
+\[
+ \left|\frac{d}{dt}a_i\int_{\mathbb R^2}
+        Dk(-z)(q_i(t,z)-1)\,dz\right|
+ \le C a_i H_i\int_{|z|\ge2r_i}|z|^{-2-\alpha}\,dz
+ \le C H_i^2 .
+\]
+To justify this calculation insert a fixed inner cutoff inside the plateau
+for all times and a cutoff at radius $R'$ at infinity. The inner derivative
+contributes zero and
+the outer derivative costs $O(a_i H_i (R')^{-\alpha})$, which tends to
+zero. Thus $\operatorname{Lip}_t M_j^o\le C H^2$ by summation and the
+bound on $DV(t,0)$ in \eqref{pl:bounds}.
+
+Finally $I_j\subset I_{j-1}$ and $s(I_j)\subset[-2\tau L^{40},0]$
+since $\nu\le2H$. Use (M2) for $M_{j-1}$, \eqref{ou:fr2},
+$\dot\nu=\alpha\chi\nu$ and (S4) for $A^\sharp$ from
+Proposition~\ref{rs:strip}. They give
+\[
+ \operatorname{Lip}_{I_j}\widehat M_j
+ \le C(H_p^2 l+H H_p+H^2 L^{-78})\le C' H^2.
+\]
+Each entry of $M_j^o-\widehat M_j$ therefore has Lipschitz constant
+at most $\Lambda_j=H^2 L$ on $I_j$. By \eqref{ou:Pi} the matrix
+projection also acts as the identity, giving $M_j=M_j^o$.
+\end{proof}

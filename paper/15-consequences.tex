@@ -1,0 +1,407 @@
+\section{Lifetimes and approximation}\label{pl:finish}
+
+\subsection{The singular set at a finite time}
+
+For a Schwartz datum $g$ on the plane with $P=T_*(g)<\infty$, let
+$\Sigma(g)$ be the set of points $x$ for which there are
+$t_j\uparrow P$ and $y_j\to x$ with $|\nabla\theta(t_j,y_j)|\to\infty$.
+Here and throughout this section we use the maximal solution.
+
+\begin{proposition}[Concentration on the plane]\label{pl:singular}
+For every such $g$ the set $\Sigma(g)$ is nonempty and compact.
+There exists $z\in\Sigma(g)$ such that
+\begin{equation}\label{pl:point}
+ \int_0^P \|\nabla\theta(t)\|_{L^\infty(U)}^q\,dt=\infty
+ \qquad\text{for every open }U\ni z\text{ and every real }q\ge\alpha .
+\end{equation}
+In addition, $\nabla\theta(t,x)\to0$ as $|x|\to\infty$ uniformly for
+$0\le t<P$.
+\end{proposition}
+
+\begin{proof}
+Choose $M>0$ bounding both $\|\theta(t)\|_\infty$ and $\|u(t)\|_\infty$
+on $[0,P)$ by area preservation and \eqref{pl:vel}. We need a pointwise
+form of \eqref{pl:inc}. If at a given $(t,x)$ we have
+$|\theta(t,y)-\theta(t,x)|\le b|y-x|$ for all $y$, then
+\[
+ \|Du(t,x)\|\le C\int_0^\infty \rho^{-1-\alpha}\min(2M,b\rho)\,d\rho
+              \le C_\alpha M^{1-\alpha}b^\alpha .
+\]
+Indeed the derivative formula in Lemma~\ref{pl:kernel} only uses
+increments based at $x$. For $b>0$ split the integral at $2M/b$.
+
+Write $p(h)=\sup_y |y|^2|\nabla h(y)|$ and put
+\[
+ H=C_\alpha M^{1-\alpha},\qquad L=4M+2,\qquad a=H+1,\qquad
+ R_\infty=p(g)+M+HL+1 .
+\]
+We claim that
+\[
+ w(t,x)|\nabla\theta(t,x)|<1,\qquad
+ w(t,x)=e^{-at}|x|-R_\infty .
+\]
+A product at least one forces $R_\infty<|x|\le p(\theta(t))$.
+This excludes contact at time zero and confines all possible contacts
+on each shorter closed interval to a compact disk, by continuity in
+$\mathcal S$. If the claim fails, continuity therefore gives a first
+contact $(t,x)$ with $t>0$, equality there and product at most one
+everywhere through time $t$.
+
+Write $w_0=w(t,x)>0$. Since $w(t,\cdot)$ is $1$-Lipschitz, the gradient at
+time $t$ is bounded by $2/w_0$ in $B_{w_0/2}(x)$. Outside this ball the
+increment from $x$ is bounded by $2M$. Thus we may take $b=L/w_0$
+in the pointwise estimate. Using $s^\alpha\le1+s$ for $s\ge0$ gives
+\[
+ w_0\|Du(t,x)\|\le H w_0 (L/w_0)^\alpha\le H(w_0+L).
+\]
+Let $\Phi_s$ be the flow from time zero, $Y_s=\Phi_s\circ\Phi_t^{-1}$,
+$X_s=Y_s(x)$ and $Q_s=DY_s(x)$. We have $Q_t=I$ and
+$\partial_s Q_s|_{s=t}=Du(t,x)$. Differentiating
+$\theta(t,\cdot)=\theta(s,Y_s(\cdot))$ in space gives
+\[
+ 1/w_0\le |\nabla\theta(s,X_s)|\,\|Q_s\|,\qquad
+ w(s,X_s)\le w_0\|Q_s\|\quad(0\le s\le t).
+\]
+The second inequality follows from the contact bound when its left
+side is positive and holds trivially otherwise. Since
+$|X_s-x|\le M(t-s)$, for $s<t$ we obtain
+\[
+ (e^{-as}-e^{-at})|x|
+ \le w(s,X_s)-w_0+M(t-s)
+ \le w_0\|Q_s-I\|+M(t-s).
+\]
+Divide by $t-s$ and let $s\uparrow t$ to find
+$a(w_0+R_\infty)\le M+w_0\|Du(t,x)\|\le M+H(w_0+L)$, contradicting the
+choices of $a,R_\infty$. This proves the claim. In particular,
+\[
+ |x|\ge (R_\infty+\epsilon^{-1})e^{aP}
+ \quad\Longrightarrow\quad |\nabla\theta(t,x)|<\epsilon
+ \qquad(0\le t<P,\ \epsilon>0).
+\]
+
+Take the closed disk given by this estimate at $\epsilon=1$.
+It contains $\Sigma(g)$. If $x_j\in\Sigma(g)$ and $x_j\to x$, choose
+$t_j\uparrow P$ and $y_j\in B_{1/j}(x_j)$ with
+$|\nabla\theta(t_j,y_j)|>j$. Then $y_j\to x$, so $\Sigma(g)$ is closed.
+On any nonempty open set the essential supremum of the gradient equals
+the pointwise supremum by continuity. Taking the supremum over a
+countable dense subset gives measurability in time.
+If every point of the disk had an open neighborhood with finite
+integral in \eqref{pl:point} at $q=\alpha$, a finite subcover and
+the exterior bound would give a finite global integral, contradicting
+\eqref{pl:rate}. At the resulting point $z$ every neighborhood has
+infinite integral at $\alpha$, hence at each $q\ge\alpha$ by
+$s^\alpha\le1+s^q$. Since the gradient is bounded on each shorter
+closed interval, we can choose arbitrarily late times with arbitrarily
+large gradients in every ball about $z$. Thus $z\in\Sigma(g)$.
+\end{proof}
+
+\subsection{Limits outside the terminal core}
+
+\begin{corollary}\label{pl:terminal}
+For each datum selected in Lemma~\ref{ex:insert}, put
+$P=T_*(f+b)\le T/N$ and $r=\lambda R/2$. Let $X$ solve
+$X'(t)=u(t,X(t))$, $X(0)=x_0$, in physical coordinates. Then
+$X_*=\lim_{t\uparrow P}X(t)$ exists and
+\[
+ |X_*-x_0|\le C_fT/N+C T\lambda,\qquad
+ \varnothing\ne\Sigma(f+b)\subset\overline B_r(X_*).
+\]
+There are smooth functions $\theta_*,u_*$ on
+$\mathbb R^2\setminus\overline B_r(X_*)$ such that, for each $h>0$
+and integer $m\ge0$,
+\begin{equation}\label{pl:trace}
+ \sup_{|y-X_*|\ge r+h}
+ \left( |D^m\theta(t,y)-D^m\theta_*(y)|
+       +|D^mu(t,y)-D^mu_*(y)|\right)
+ \le C_{m,h}(P-t)\qquad(0\le t<P).
+\end{equation}
+Here $D$ acts in space and the constants in \eqref{pl:trace} may
+depend on the selected datum and scales. For every open $U$ containing
+$\overline B_r(X_*)$ the gradient is uniformly bounded on
+$[0,P)\times U^c$, and for all $t$ sufficiently close to $P$,
+\[
+ \|\nabla\theta(t)\|_{L^\infty(U)}=\|\nabla\theta(t)\|_\infty .
+\]
+In particular \eqref{pl:point} holds at some point of the closed disk.
+\end{corollary}
+
+\begin{proof}
+By \eqref{ex:drift} the physical path $X(t)=x_0+\lambda c(Nt)$
+has speed at most $V_0=C_f+C N\lambda$. Thus $|X(t)-X_*|\le V_0(P-t)$
+and $|X_*-x_0|\le V_0 T/N$. In the notation of \eqref{ex:datum}, write
+$\theta=\widetilde F+\sum_i\widetilde G_i$, where for $H=F,G_i$ we set
+\[
+ \widetilde H(t,y)=N\lambda^\alpha H(Nt,(y-X(t))/\lambda).
+\]
+These functions are transported by the same physical velocity $u$.
+By \eqref{ex:sep}, $\widetilde F(t)$ is supported in $B_r(X(t))$,
+while $\widetilde G_i(t)$ is constant in $B_{4\lambda R}(X(t))$ and
+its gradient is bounded by $2N\lambda^{\alpha-1}\ell_i(0)$.
+If $|\nabla\theta(t_j,y_j)|\to\infty$ then $y_j\in B_r(X(t_j))$ for
+all large $j$. Letting $t_j\uparrow P$ and using
+Proposition~\ref{pl:singular} gives the assertions about $\Sigma(f+b)$
+and \eqref{pl:point}.
+
+We use the bounds for the exterior scalars in the proof of
+Corollary~\ref{ex:locality}. For every $m\ge0$ they give
+\[
+ \sup_{0\le t<P}\big(\|\partial_t D^m\widetilde G_i(t)\|_\infty
+      +\|\partial_t D^m K\widetilde G_i(t)\|_\infty\big)<\infty .
+\]
+These are global estimates. The derivatives of $\widetilde G_i$ of
+positive spatial order stay separated from the moving core, and the
+far part of the velocity estimate uses the conserved amplitude, bounded
+speed and integrability of the kernel derivatives of positive order
+at infinity.
+
+It remains to treat the core on $E_h=\{y:|y-X_*|\ge r+h\}$.
+Choose $0<t_0<P$ so that $|X(t)-X_*|<h/2$
+for $t_0\le t<P$. There $\widetilde F$ vanishes on a neighborhood
+of $E_h$. For the core velocity, area preservation of the physical
+flow $\Phi_t$ gives
+\[
+ D^m K\widetilde F(t,y)
+ =\int_{\operatorname{supp}\widetilde F(0)}
+   D^mk(y-\Phi_t(z))\widetilde F(0,z)\,dz
+ \qquad(y\in E_h,\ t_0\le t<P).
+\]
+For each label in this integral, $|y-\Phi_t(z)|\ge h/2$ throughout
+the indicated time interval. By \eqref{pl:kder} the time derivative
+of the integrand is bounded by $C_{m,h}V_0|\widetilde F(0,z)|$.
+Hence all displayed spatial derivatives of the two fields are uniformly
+Lipschitz in time on $E_h$ for $t_0\le t<P$.
+
+The time Lipschitz bounds give uniform limits on $E_h$ with errors at
+most $C_{m,h}(P-t)$. They agree for different $h$ on the overlaps.
+On any closed ball in the open exterior choose $h>0$ small enough
+that the ball lies in $E_h$. Passing to the limit in the fundamental
+theorem of calculus along segments in the ball identifies the successive
+derivatives of the limiting fields. The estimate extends to $[0,t_0]$
+after increasing the constant. Indeed each derivative is bounded on
+this shorter interval by Schwartz continuity and \eqref{pl:vel}.
+The limit is bounded by the estimate at $t_0$, and $P-t\ge P-t_0>0$.
+Finally, for the given $U$ choose $h>0$ with
+$\overline B_{r+2h}(X_*)\subset U$. The region $E_h$ contains an open
+neighborhood of $U^c$, so \eqref{pl:trace} gives the uniform exterior
+gradient bound there. The global gradient tends to infinity by
+\eqref{pl:rate}, which proves the eventual equality.
+\end{proof}
+
+The argument does not determine whether $X_*$ itself belongs to
+$\Sigma(f+b)$ or whether \eqref{pl:point} holds at every singular point.
+
+\subsection{Choice of the initial datum}
+
+\begin{proof}[Proof of Theorem~\ref{pl:A}]
+Take the even family of Theorem~\ref{pl:core}. If all its data gave
+closed smooth solutions through $T$, Lemma~\ref{pl:local} would produce the
+forbidden family with $V=0$. Since $k$ is odd, the pair
+$(\theta(t,-z),-u(t,-z))$ solves the same problem. Uniqueness under this
+central inversion makes $\theta$ even and $u$ odd. Hence zero is fixed, and $K\theta=\mathcal C\theta$ for these
+solutions. Incompressibility and the stated continuous dependence give
+all the flow requirements in \eqref{pl:flow}. It follows that for some
+$x\in\mathcal X$ we have $0<T_*(F^0_x)\le T$. This conclusion uses no
+fixed point property of $x$.
+
+Set $a=T_*(F^0_x)/P$ and $g=aF^0_x$. The map
+$\theta(t,z)\mapsto a\theta(at,z)$ is a bijection between the closed
+solutions on the correspondingly scaled intervals by linearity of $K$.
+Thus $T_*(g)=P$. Theorem~\ref{pl:core} gives the sign condition and
+the properties at the maximum. The gradient integral diverges by
+\eqref{pl:rate}, and Proposition~\ref{pl:singular} applies to the same
+datum.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{pl:B}--\ref{pl:D}]
+For the compact construction in Lemma~\ref{ex:insert}(i), include all
+$x^\gamma$, $|\gamma|\le m$, in the finite list along with any prescribed
+analytic tests near $x_0$. The alternative compact construction in
+part (iii) uses Lemma~\ref{ic:lines} to impose the moments together
+with vanishing on the specified complete Fourier lines through zero.
+For the frequency ball use part (ii). Each choice gives
+\eqref{pl:family} with $d=d_{N,\lambda}$, and $d$ may be taken even
+when $f$ is even about $x_0$. In particular $b(x_0)=N\lambda^\alpha d(0)>0$.
+
+Write $s_+=\max(s,0)$. By the angular Fourier convention,
+for $0<\lambda\le1$,
+\[
+ \begin{aligned}
+ \widehat b(\xi)&=N\lambda^{2+\alpha}e^{-ix_0\cdot\xi}\widehat d(\lambda\xi),\\
+ \|b\|_{H^s}^2&=\frac{N^2\lambda^{2+2\alpha}}{(2\pi)^2}
+     \int(1+|\zeta|^2/\lambda^2)^s|\widehat d(\zeta)|^2\,d\zeta\\
+ &\le N^2\lambda^{2(1+\alpha-s_+)}\|d\|_{H^{s_+}}^2 .
+ \end{aligned}
+\]
+The last norm is bounded uniformly by finitely many Schwartz seminorms.
+In particular the negative orders use only the $L^2$ bound.
+For any fixed $0<\beta<\alpha$, the uniform bounds on $d$ and its
+first derivatives give $\|b\|_\infty\le C N\lambda^\alpha$ and
+\[
+ |b(x)-b(y)|\le C N\lambda^\alpha\min(1,|x-y|/\lambda)
+ \le C N\lambda^{\alpha-\beta}|x-y|^\beta .
+\]
+
+For an open neighborhood $U$ of $x_0$, first use the thresholds of
+Corollary~\ref{ex:locality} so that $\overline B_{\lambda R/2}(X_*)$
+lies inside $U$ with positive margin. Choose $N\ge N_0$ with
+$T/N<\min\{\tau_0,T_*(f)\}$, possible by Lemma~\ref{pl:local}.
+Then choose $0<\lambda\le\lambda_0$ so small that
+\[
+ \|b\|_{H^s}+\|b\|_{C^\beta}
+ \le C N\big(\lambda^{1+\alpha-s_+}+\lambda^\alpha+
+                      \lambda^{\alpha-\beta}\big)<\epsilon .
+\]
+In the compact cases also require $B_{S\lambda}(x_0)$ to lie inside the
+prescribed support neighborhood and, in (i), the common domain of the
+tests. Here $S$ is the fixed support radius of Lemma~\ref{ex:insert}.
+In (ii) require $\lambda K_0\le\kappa$. The norm and constraint bounds
+hold for the entire family before a trial is selected. For the selected
+datum we obtain \eqref{pl:short} with $b\ne0$ and
+$0<T_*(f+b)<\min\{\tau_0,T_*(f)\}$. Corollary~\ref{pl:terminal}
+gives \eqref{pl:place} and \eqref{pl:trace} for this same solution.
+
+For $f\ge0$, part (i) with the empty list gives $f+b\ge0$ with the
+same bounds. If $f(x_0)>0$ as well, we can retain nonnegativity with
+the tests in (i) by decreasing $\lambda$ further for this fixed $N$,
+as shown after Lemma~\ref{ex:insert}.
+
+In the periodic construction of Section~\ref{pt:sec} we may likewise
+take $T/N<\min\{\tau_0,T_*(f)\}$ by Lemma~\ref{ou:local}. This strict
+inequality forces $b\ne0$. The same H\"older estimates use the shortest
+distance and the uniform norms on the rescaled period cell. Together
+with the periodic $H^s$ estimate they allow the same strict sum bound.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{pl:density}]
+Given $F$ in the specified real space and an error $\epsilon>0$, first
+choose a real $C_c^\infty$ function $f$ with error less than $\epsilon/2$
+in $H^s$. Indeed one can approximate by Schwartz functions by definition,
+then cut them off on expanding disks, with convergence in $\mathcal S$.
+Central averaging preserves the bound for an even target. Apply the
+compact version with tolerance $\epsilon/2$ and the prescribed upper bound
+on the lifetime. The sum $f+b$ gives the required approximation.
+
+For the affine assertion take $F$ in that subspace. The function
+$\widehat F-\widehat f_0$ vanishes almost everywhere on the closed ball.
+In $L^2((1+|\xi|^2)^s\,d\xi)$ it can be approximated by smooth functions
+supported in compact subsets of $|\xi|>K_0$. First restrict to
+$K_0+1/j<|\xi|<j$ and then mollify, using equivalence with unweighted
+$L^2$ on each fixed compact neighborhood of this annulus.
+Replace each approximant $a$ by
+$(a(\xi)+\overline{a(-\xi)})/2$ and also average with reflection in
+the even case. These operations preserve the support requirement and
+do not increase the error. Adding the inverse transform to $f_0$ gives
+a real Schwartz background $f$ within $\epsilon/2$ of $F$, agreeing with
+$f_0$ pointwise in frequency on the closed ball. Now apply the gap version
+with this $f$, the same $K_0$ and tolerance $\epsilon/2$. This order
+does not require a general $H^s$ target to have smooth low frequencies.
+\end{proof}
+
+\subsection{Prescribing the lifetime}
+
+\begin{corollary}[Prescribing time at zero background]\label{pl:time}
+When $f=0$, in Theorems~\ref{pl:B}--\ref{pl:D} and
+Corollary~\ref{pl:torus} one may replace the upper bound on the lifetime
+by any prescribed value $P>0$, retaining \eqref{pl:place}.
+In Theorem~\ref{pl:A} one may additionally require that the support lie
+in any neighborhood of zero and $\|g\|_{H^s}+\|g\|_{C^\beta}<\epsilon$
+for $s<1+\alpha$ and $0<\beta<\alpha$. In all these planar assertions
+the closed disk containing the singular set may be taken inside any
+prescribed open neighborhood of the insertion point, with
+\eqref{pl:point} at some point of that disk and \eqref{pl:trace}
+outside it.
+\end{corollary}
+
+\begin{proof}
+For the insertion results first choose a datum of lifetime $P_0<P$ and set
+$a=P_0/P$. The new scalar and velocity are $a\theta(at,\cdot)$ and
+$au(at,\cdot)$, so the lifetime is exactly $P$ by the inverse time
+change. The homogeneous constraints and the strict size bounds persist
+since $0<a<1$. Particle paths undergo the same change of time, and
+the spatial singular set is unchanged. The integral on $U$ with exponent
+$q$ is multiplied by $a^{q-1}$. For the plane, the new limiting fields
+are $a\theta_*,au_*$, with constants in \eqref{pl:trace} multiplied
+by $a^2$.
+
+For Theorem~\ref{pl:A} take the datum $g$ of lifetime $P$ and replace
+it by $\lambda^\alpha g(\cdot/\lambda)$. Homogeneity of $k$ gives
+velocity $\lambda u(t,\cdot/\lambda)$, hence the same lifetime by
+inverse rescaling. The strict flat maximum, sign and symmetry persist.
+The preceding norm estimates with $N=1$ and compact support give the
+size and support requirements as $\lambda\downarrow0$.
+
+The original transported support stays in a fixed disk about zero for
+$0\le t<P$ by \eqref{pl:vel} and preservation of the $L^1$ and
+$L^\infty$ norms. Rescaling contracts that disk into the prescribed
+neighborhood. The point at zero is fixed by symmetry. The rescaled
+scalar vanishes outside the contracted disk, and the velocity satisfies
+\eqref{pl:trace} there by the integral over initial positions in the proof of
+Corollary~\ref{pl:terminal}, with the entire scalar as core and $X_*=0$.
+Proposition~\ref{pl:singular} gives the point in \eqref{pl:point}.
+\end{proof}
+
+If the symmetry center is free and the constraints are translation
+invariant, one may also require unbounded gradients to accumulate at
+a given point $p$ in these zero-background assertions. On the plane
+one can make \eqref{pl:point} hold with $z=p$. First carry out the
+construction in a disk about $p$ whose doubled radius still fits in the
+desired neighborhood. In the compact cases require the initial support
+to lie in this smaller disk too. On the plane take the point $z$ from
+\eqref{pl:point}. On the torus, \eqref{pl:place} gives $t_j\uparrow P$
+and points $z_j$ in the smaller disk with
+$|\nabla\theta(t_j,z_j)|\to\infty$. Take a subsequential limit $z$ in
+the closed disk. Translate the datum by $p-z$, moving the symmetry
+center along with it. The equation and norms are translation invariant.
+Vanishing moments through order $m$ are preserved by the binomial
+formula, and frequency zeros by multiplication by a phase. This
+argument gives neither uniqueness of the singular point nor equality
+with the point of maximum.
+
+\subsection{A periodic consequence of the first construction}
+
+A direct covering argument uses only the result on the original torus.
+It gives the following conclusion in the smaller range $s<\alpha$.
+
+\begin{proposition}\label{pl:replica}
+For $0<\alpha<1$, $s<\alpha$ and any $P,\epsilon,K_0>0$, there is a
+smooth real even mean-zero function $g$ on $\mathbb T^2$ with
+\[
+ T_*(g)=P,\qquad \|g\|_\infty<\epsilon,\qquad
+ \|g\|_{H^s}<\epsilon,\qquad \widehat g(k)=0\quad (|k|\le K_0).
+\]
+The maximizers are exactly the grid $2\pi n^{-1}\mathbb Z^2$ modulo the
+periods for some integer $n>K_0$, and all derivatives of positive order
+there vanish. The maximal solution has divergent time integral of the
+gradient supremum.
+\end{proposition}
+
+\begin{proof}
+Use the datum $f$ of Theorem~\ref{in:main} scaled by \eqref{co:scaling}
+to lifetime $P$. For a positive integer $n$ set
+\[
+ g(x)=n^{-\alpha}f(nx),\qquad
+ \theta_n(t,x)=n^{-\alpha}\theta(t,nx),\qquad
+ u_n(t,x)=n^{-1}u(t,nx).
+\]
+The Fourier coefficients of $g$ are $n^{-\alpha}\widehat f(k)$ at
+$nk$ and zero off $n\mathbb Z^2$. The multiplier is homogeneous of
+degree $\alpha-1$ off zero and kills the mean. Thus
+$u_n=\mathcal U\theta_n$ and the chain rule gives \eqref{in:eq}.
+This gives existence up to $P$. The gradient supremum is multiplied
+by $n^{1-\alpha}$, so its divergent integral and uniqueness rule out
+a closed smooth solution through $P$. The maximum and flatness statements
+follow by composition with the covering. The supremum norm tends to zero
+and the coefficient at zero vanishes. Finally
+\[
+ \|g\|_{H^s}^2=(2\pi)^2 n^{-2\alpha}
+   \sum_{k\in\mathbb Z^2}(1+n^2|k|^2)^s|\widehat f(k)|^2
+ \le n^{-2(\alpha-s_+)}\|f\|_{H^{s_+}}^2 .
+\]
+Take one $n>K_0$ sufficiently large for both tolerances.
+\end{proof}
+
+For any fixed $0<\beta<\alpha$ one can also arrange
+$\|g\|_{H^s}+\|g\|_{C^\beta}<\epsilon$ in this construction.
+Indeed $x\mapsto nx$ is $n$-Lipschitz on the torus, so
+$[g]_{C^\beta}\le n^{\beta-\alpha}[f]_{C^\beta}\to0$.

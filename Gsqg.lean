@@ -784,3 +784,4 @@ public import Gsqg.Wiener
 public import Gsqg.WienerConvergence
 public import Gsqg.WienerReal
 public import Gsqg.Witness
+public import Gsqg.Plane

@@ -170,12 +170,3 @@ The fixed point in Section \ref{ou:s:fix} was obtained under the contrary assump
 Negating that assumption gives the existence of a witness $x\in\mathcal X$.
 (iii) The proof uses $\alpha>0$ in \eqref{in:scales} and the local integrability of the velocity kernel for $\alpha<1$ in Sections \ref{sec:nl}--\ref{ou:sec}.
 \end{remark}
-
-\section*{Formalization}
-The accompanying Lean~4 development \cite{Lean4} proves Theorem~\ref{in:main} as
-\texttt{Gsqg.main} and the prescribed lifetime statement as \texttt{Gsqg.prescribed}.
-It represents torus functions by periodic lifts, so the strict maximum condition
-excludes precisely the lattice $(2\pi\mathbb Z)^2$.
-The development uses Mathlib \cite{Mathlib} and the Schauder fixed point
-theorem from Tau Ceti \cite{TauCeti}. Silvestre's formalization of the SQG
-endpoint \cite{SqgLean} served as a reference.

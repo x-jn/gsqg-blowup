@@ -5,10 +5,15 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
+\usepackage{array}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}
+\makeatother
 \hypersetup{
   pdftitle={Finite time singularities for the generalized surface quasi-geostrophic equations between Euler and SQG},
   pdfauthor={Jianuo Xu},
-  pdfsubject={Finite time singularities for inviscid active scalar equations on the two-dimensional torus},
+  pdfsubject={Finite time singularities for inviscid active scalar equations on the torus and on the plane},
   pdfkeywords={generalized surface quasi-geostrophic equation, singularity formation, hydrodynamic instability}
 }
 \pagestyle{fancy}
@@ -31,8 +36,8 @@
 \title{Finite time singularities for the generalized\\
   surface quasi-geostrophic equations\\
   between Euler and SQG}
-\author{Jianuo Xu\thanks{Jianuo Xu directed the research. AI systems wrote the manuscript and helped develop and check the proofs.}}
-\date{25 December 2026}
+\author{Jianuo Xu\thanks{Jianuo Xu directed the research. AI systems wrote the manuscript and developed and checked the proofs. See the contribution statement at the end of the paper.}}
+\date{26 December 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -46,5 +51,14 @@
 \input{05-strip}
 \input{06-outer}
 \input{07-conclusion}
+\input{08-plane}
+\input{09-real-strip}
+\input{10-seed}
+\input{11-core}
+\input{12-recovery}
+\input{13-exterior}
+\input{14-periodic}
+\input{15-consequences}
+\input{16-formalization}
 \input{references}
 \end{document}

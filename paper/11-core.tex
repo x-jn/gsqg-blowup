@@ -1,0 +1,323 @@
+\section{A family of compactly supported initial data}\label{pl:cores}
+
+We isolate the contradiction that will be used for all insertions. The
+external field below may depend on the entire trial. In applications it
+contains the velocity of the background and every correction made to the
+datum.
+We use an analytic bound on a disk and a growth bound on the full plane.
+
+\begin{theorem}\label{pl:core}
+Fix $0<\alpha<1$ and a constant $C_\alpha\ge1$. There are $T>0$, $R_0>2$,
+$0<\eta\le1$, a nonempty compact convex metrizable subset $\mathcal X$
+of a locally convex space and a continuous map
+$x\mapsto F^0_x\in\mathcal S(\mathbb R^2)$, with
+\[
+ \operatorname{supp}F^0_x\subset B_{3R_0},\quad
+ 0\le F^0_x\le2,\quad F^0_x(0)\ge1,\quad
+ F^0_x(z)<F^0_x(0)\ (z\ne0),\quad D^m F^0_x(0)=0\ (m\ge1),
+\]
+having the following property. There cannot exist, for all $x\in\mathcal X$,
+smooth divergence free fields $v,V$ on $[0,T]\times\mathbb R^2$ such that
+$v$ has a complete flow $\Phi_t$ from time zero,
+\begin{equation}\label{pl:flow}
+ F(t)=F^0_x\circ\Phi_t^{-1},\qquad v=\mathcal C F+V ,
+\end{equation}
+and
+\begin{equation}\label{pl:bounds}
+ \begin{gathered}
+ |V(t,z)|\le\eta |z|\quad(z\in\mathbb R^2),\qquad
+ \operatorname{Lip}_t DV(\cdot,0)\le\eta ,\\
+ |D^n V(t,z)|\le C_\alpha^{n+1}n!\,\eta
+                   \qquad (|z|\le2,\ n\ge1),
+ \end{gathered}
+\end{equation}
+with $v,V,\Phi_t,\Phi_t^{-1}$ depending continuously on $x$, uniformly on
+compact sets in time and space together with all spatial derivatives.
+There is also a choice of the family with all $F^0_x$ even for which the
+same impossibility holds for odd $v,V$.
+\end{theorem}
+
+\begin{proof}
+\emph{Scales.}
+Use the definitions \eqref{ou:seq}--\eqref{ou:par2}, the classes
+$\mathfrak M_j$ of Definition~\ref{ou:class}, and the order of choices
+from Section~\ref{ou:sec}, with the following specifications. Use the
+common $\beta_0,c_A,C_A,c_\lambda,C_\lambda$ of
+Propositions~\ref{rs:strip} and~\ref{se:seed} and take $\gamma,\tau$ as
+in Section~\ref{se:sec}. Fix $c_H,C_H$ by Lemma~\ref{ou:stretch} and put
+\[
+ c_a=\tfrac12\alpha c_H,\quad C_a=2\alpha C_H,\quad
+ c_1=c_a/2,\quad c_0=c_1/16,\quad C_W=2,\quad C_M=8 .
+\]
+Take $C_V$ sufficiently large for Proposition~\ref{rc:step}, depending
+only on the kernel, $\gamma$ and the given $C_\alpha$. The choices
+of $c_0,C_W$ work for every such $C_V$ by Proposition~\ref{rs:strip}
+and Remark~\ref{ou:quant}. We take $L_1$ large enough for the preceding
+results, the fixed comparisons in \eqref{ou:scales} and
+Proposition~\ref{rc:step}. Set $T=L_1^{40}$ and use $q_1^0,A_1$ from
+Proposition~\ref{se:seed}, with $R_0$ fixed sufficiently large for this
+$L_1$. Recall $a_1=\delta_1=1$, $r_1=\gamma$.
+
+For $j\ge2$ write $l=L_{j-1}$, $L=L_j$, $H=H_j$, $H_p=H_{j-1}$,
+$w_j=e^{-\sqrt l}$. Use a common $0<\sigma\le1$, fixed below. All
+applications of the ordinary strip theorem have width $\sigma w_j$.
+Indeed Proposition~\ref{st:S} allows an arbitrary positive width, which
+only enters the rescaling of the output at time zero. The frame bounds
+and the clock in \eqref{ou:strip} are independent of this parameter.
+
+\emph{The compact set.}
+Let $\mathcal Q_j^\sigma$ consist of real smooth functions $q$ on the plane
+with $0\le q\le1$, supported in
+$\{|z_1|\le R_b\sigma w_j,\ |z_2|\le5\sigma w_j/4\}$, equal to one on
+$\{|z_1|\le R_b\sigma w_j/2,\ |z_2|\le3\sigma w_j/4\}$, and satisfying
+\eqref{ou:Cbounds} with $w_j$ there replaced by $\sigma w_j$.
+Use the same definition of $m_j\to\infty$ as in that formula,
+first increasing the order-dependent bounds and thresholds to cover
+the real, possibly nonsymmetric, outputs of Proposition~\ref{rs:strip}. Enlarge the bounds
+to include products of two fixed smooth cutoffs on these rectangles.
+For the offsets put
+\[
+ \mathcal D_j=\{\mathbf a\in C([0,T];\mathbb R^2):
+      \|\mathbf a\|_\infty\le\varepsilon_*,\
+      \operatorname{Lip}\mathbf a\le\sqrt{\varepsilon_*}\},\qquad
+ \varepsilon_*=\exp(-L^{1/15}).
+\]
+In the symmetric construction take just the even profiles and
+$\mathcal D_j=\{0\}$. Use
+\begin{equation}\label{pl:class}
+ \begin{aligned}
+ \mathcal X&=\prod_{j\ge2}
+ \bigl([\sigma^\alpha e^{-C_a l},\sigma^\alpha e^{-c_a l}]
+          \times\mathcal Q_j^\sigma\times\mathcal D_j\bigr),\\
+ x&=(a_j,q_j^0,\mathbf a_j)_{j\ge2},\qquad
+ F^0_x=\sum_{i\ge1}a_iq_i^0 .
+ \end{aligned}
+\end{equation}
+Each factor is nonempty, convex and compact, using Arzel\`a--Ascoli
+at every order for the profiles on their fixed supports. We take the
+product topology, with the uniform norm for each offset and the
+smooth topology for each profile.
+For every fixed order $i$, all but finitely many summands have
+$i$th derivative bounded by
+$\mathsf C_i\sigma^{\alpha-i}\exp(-c_a l+i\sqrt l)$.
+These bounds are summable at fixed $\sigma$. The exceptional terms have
+uniform bounds by the second part of \eqref{ou:Cbounds}. Thus the
+initial series is continuous in $\mathcal S$ with the stated fixed
+support bound, since $R_bw_j\to0$. Each term is constant near zero,
+so all positive order derivatives vanish there. Every nonzero point
+lies outside all sufficiently late supports, and all amplitudes are
+positive. This proves strictness. The sum of the amplitudes after the
+first is at most $2\sigma^\alpha e^{-c_a L_1}$, giving the range bound.
+
+\emph{Starting the induction.}
+Suppose the forbidden family exists. Drop the parameter $x$ and put
+\[
+ q_i=q_i^0\circ\Phi_t^{-1},\quad
+ P_j=\sum_{i\le j}a_i(q_i-1),\quad
+ \theta_{>j}=\sum_{i>j}a_iq_i,\quad
+ \bar a_j=\sum_{i>j}a_i .
+\]
+All profiles use the same flow. It fixes zero by \eqref{pl:flow}
+and~\eqref{pl:bounds}. Its image of the common initial support stays
+in a compact set by continuity and compactness of $\mathcal X\times[0,T]$.
+The series for each transported tail converges with all spatial derivatives
+and depends continuously on $x$. The first tail has supremum at most
+$C\sigma^\alpha$ and $L^1$ norm at most $C\sigma^{2+\alpha}$ by area
+preservation and the initial support bound $C\sigma$. Integrating $k$
+on a disk of radius $\sigma$ and bounding it by $C\sigma^{-1-\alpha}$
+off the disk give $\|\mathcal C\theta_{>1}\|_\infty\le C\sigma$.
+Fix $\sigma$ and $\eta$ small enough that Proposition~\ref{se:seed}
+applies with $w=\mathcal C\theta_{>1}$. This choice uses no information
+about the postulated family.
+
+For a radius $r_j(t)>0$ defined recursively below, take the observation
+\begin{equation}\label{pl:obs}
+ M_j^o(t)=DV(t,0)+\int_{\mathbb R^2}Dk(-y)\psi(y/r_j(t))P_j(t,y)\,dy .
+\end{equation}
+Here $\psi$ is as in \eqref{ou:Mo}. This is a continuous trace free
+matrix. At each fixed scale the radius has a positive lower bound and
+$Dk$ is integrable outside any disk about zero. In particular the
+observation varies continuously when the radius and data do. The
+first observation agrees with \eqref{se:obs}. Set
+$\widehat M_1=A_1$, $M_1=M_1^o$. By \eqref{se:rec} and
+Lemma~\ref{ou:stretch}(b), $(M_1,b_{0,1})\in\mathfrak M_1$, taking the
+shear from \eqref{ou:Mj}. Here the only input from (iii) of Hypothesis
+S$_1$ is the matrix bound, provided by Proposition~\ref{se:seed}.
+In particular no periodic initial coordinate has to be selected.
+
+\emph{One step of the map.}
+Given $(M,b_0)=(M_{j-1},b_{0,j-1})\in\mathfrak M_{j-1}$, $j\ge2$,
+use \eqref{ou:fr}, \eqref{ou:strip} with
+\[
+ \delta=\delta_j=\sigma w_j/g,\qquad r_j=\gamma\delta,\qquad
+ \tilde a_j=H(\sigma w_j/R)^\alpha,\qquad
+ \nu=\tilde a_j\delta^{-\alpha}=H(g/R)^\alpha .
+\]
+By (M1) and \eqref{ou:H} the displayed amplitude belongs to its interval
+in \eqref{pl:class}, since the term $-\alpha\log R$ dominates
+$\log H-\alpha\sqrt l$. Use $B_*,\Omega_\xi$ of \eqref{ou:Bstar}, with
+$1\le B_*\le Q^4$ by Lemma~\ref{ou:Blem}.
+The point $\zeta=0$ represents the material center. The wave uses the
+translated variable $Z$. Write
+\[
+ \begin{gathered}
+ \zeta=(X,Y)=(\delta O)^{-1}z,\quad Z=\zeta+\mathbf a(t),\quad
+ \mathbf a=\mathbf a_j,\quad A_0=\begin{pmatrix}2\chi&b_*\\0&0\end{pmatrix},
+ \qquad N_{\mathbf a}=N-\mathbf a,\\
+ \hat q(t,\zeta)=q_j(t,\delta O\zeta),\qquad
+ \hat p(t,\zeta)=\bar a_j^{-1}\theta_{>j}(t,\delta O\zeta).
+ \end{gathered}
+\]
+Both scalar functions are between zero and one. With the rectangle
+$N$ from (H4) let
+\[
+ \vartheta(t,Z)=\bar a_j\delta^{-\alpha}\hat p(t,Z-\mathbf a)1_N(Z),
+ \qquad V_1=K\vartheta .
+\]
+Since $\bar a_j\le2\sigma^\alpha e^{-c_a L}$ and
+$\delta/\sigma\ge e^{-2C_Hl}$ by (M1), we have
+$|\vartheta|\le e^{-c_1L}$. Its continuity in time and in the trial
+in $L^1$ follows on the fixed rectangle. Thus (H4) applies with the
+chosen parity convention. In particular, $V_1$ depends continuously
+in the uniform norm by Lemma~\ref{ou:ker}(c).
+
+For $Z\in\mathsf B=[-2R_b,2R_b]^2$ put, with $z=\delta O\zeta$,
+\begin{equation}\label{pl:ext}
+ \begin{aligned}
+ V_0^o(Z)&=V_{\rm old}(\zeta)+V_{\rm self}(\zeta)+V_{\rm late}(\zeta),\\
+ V_{\rm old}(\zeta)&=\delta^{-1}O^t\bigl(
+ \mathcal C(P_{j-1}1_{(\delta O\Omega_{D_*})^c})(z)+V(t,z)-Mz\bigr),
+ \\
+ V_{\rm self}(\zeta)&=a_j\delta^{-\alpha}[k-k_d]\hat q(\zeta),\\
+ V_{\rm late}(\zeta)&=\bar a_j\delta^{-\alpha}[k-k_d]
+                      (\hat p1_{N_{\mathbf a}^c})(\zeta).
+ \end{aligned}
+\end{equation}
+Both $a_j$ and the tail in this field are the trial values, regardless
+of $\tilde a_j$. The two centered far fields have smooth kernels near
+both poles. The old cutoff excludes the poles since $3R_b<D_*$.
+The field $V$ is always included in full. On each fixed scale all three
+expressions are continuous in time and the trial in $C^\infty(\mathsf B)$.
+Indeed, the cutoffs converge almost everywhere under convergent changes of
+the parameters. At infinity the centered kernel differences and their
+positive derivatives have integrable majorants $C_j|y|^{-2-\alpha}$
+with constants allowed to depend on the scale. The same domination works
+along converging sequences of evaluation points. Near the poles there is
+a common positive separation for the old term or a smooth kernel for the
+other two. This proves the claim by dominated convergence.
+
+As in \eqref{ou:proj}, let $V_0(t)$ be the nearest point to $V_0^o(t)$
+in $L^2(\mathsf B)$ in the class of divergence free fields with the bounds
+of (H3). Require oddness only for the even construction. The class is
+convex, contains zero and is compact in $C^\infty(\mathsf B)$ by its
+derivative bounds, so the projection is single valued and continuous even
+into that topology. In the even construction all input parities follow
+from the oddness of the flow, the evenness of the scalar components and
+$\mathbf a=0$. Thus we can apply Proposition~\ref{rs:strip} to
+$(M,b_0,V_0,\vartheta)$.
+
+Use the outputs $W,q^0$ and set
+\begin{equation}\label{pl:shiftinit}
+ \tilde q_j^0(z)=q^0(z+\sigma w_j\mathbf a(0)),\qquad
+ A^\sharp(t)=D(K_dW)(t,\mathbf a(t)).
+\end{equation}
+By the proposition $\tilde q_j^0\in\mathcal Q_j^\sigma$ and it differs
+from $W(0,\zeta+\mathbf a(0))$ at $z=\sigma w_j\zeta$ by at most
+$e^{-2M_a}$ for $|X|\le R_b/2$. With $\Pi_j$ as in \eqref{ou:Pi} set
+\[
+ \widehat M_j=M+\nu O A^\sharp O^t,\qquad
+ M_j=\widehat M_j+\Pi_j(M_j^o-\widehat M_j)
+\]
+and use $b_{0,j}$ as in \eqref{ou:Mj}. By (M1),(M2) the previous
+matrix satisfies (H1),(H2). By the bounds for $A^\sharp$ and
+Lemma~\ref{ou:stretch}(a) we have $(M_j,b_{0,j})\in\mathfrak M_j$.
+Only the numerical and regularity bounds of (S4) enter that lemma.
+The sampling in \eqref{pl:shiftinit} matters. An error of order
+$\varepsilon_*$ from sampling at zero need not be smaller than
+$\rho_j=\frac12\exp(-L^{1/10})$.
+
+\emph{Selecting the relative position of the wave.}
+There remains one output at this scale. The long interval and large
+velocity gradient preclude a useful direct Gronwall bound for a
+trajectory with an arbitrarily prescribed initial position. Use
+the frame $\widehat O,\widehat g,\widehat\chi,\widehat b_*$ belonging
+to $\widehat M_j$. Lemma~\ref{ou:stretch}(a) with zero error applies
+to this matrix as well. Set
+\[
+ f_j=V_0(t,\mathbf a)+V_1(t,\mathbf a)
+             +\nu\big(K_dW(t,\mathbf a)-A^\sharp\mathbf a\big).
+\]
+The continuity of $V_1$ at the sampled point suffices, including when
+that point is in $N$. By (H3),(H4), \eqref{se:slab}, and
+\eqref{rs:remainder},
+\begin{equation}\label{pl:force}
+ \|f_j\|_\infty\le C\big(D^{-\alpha/2}+e^{-c_1L}
+                 +H(\varepsilon_*^{5/4}+\varepsilon_*^2)\big)
+      =o(Q^{-m}\varepsilon_*)\qquad\text{for each fixed }m.
+\end{equation}
+Here $\sqrt l=L^{2/5}$ and $H\le Q^{25/9}$. We solve
+\[
+ \dot{\tilde{\mathbf a}}=(A_0+\nu A^\sharp)\tilde{\mathbf a}+f_j,
+ \qquad \tilde{\mathbf a}=O^t\widehat O(\xi_1,\xi_2)^t ,
+ \qquad \xi_2(0)=0,\quad \xi_1(T)=0.
+\]
+Indeed $y=\delta O\tilde{\mathbf a}$ satisfies
+$\dot y=\widehat M_j y+\delta O f_j$ by \eqref{ou:fr2}. Thus for
+$\tilde f=\widehat O^t O f_j$ the system is triangular,
+\[
+ \dot\xi_2=(\chi-\widehat\chi)\xi_2+\tilde f_2,\qquad
+ \dot\xi_1=(\chi+\widehat\chi)\xi_1+\widehat b_*\xi_2+\tilde f_1 .
+\]
+The forward propagator of the first displayed equation is
+$(\widehat g(u)/g(u))/(\widehat g(t)/g(t))\le2$ for $u\le t$ by
+\eqref{ou:vT} applied to the zero-error step. The backward propagator
+of the second is $g(t)\widehat g(t)/(g(u)\widehat g(u))\le4$ for
+$u\ge t$ by (M1) at the two levels. Integrating in this order gives a
+unique solution and
+\[
+ \|\tilde{\mathbf a}\|_\infty\le CT(1+HT)\|f_j\|_\infty,\qquad
+ \operatorname{Lip}\tilde{\mathbf a}\le
+ C H\|\tilde{\mathbf a}\|_\infty+\|f_j\|_\infty .
+\]
+By \eqref{pl:force} the output is in $\mathcal D_j$, uniformly in
+$j$. In the symmetric case $f_j=0$ by oddness, so the output vanishes.
+
+\emph{The fixed point and the contradiction.}
+The map with coordinates $(\tilde a_j,\tilde q_j^0,\tilde{\mathbf a}_j)$
+is a self-map of $\mathcal X$. It is continuous in every coordinate.
+In fact in the preceding construction the frames, clock and moving
+rectangles vary continuously by the linear differential equations.
+Observations and projections are continuous by the arguments above.
+Proposition~\ref{rs:strip} supplies continuity for the initial profile,
+sampled matrix and sampled velocity, and the two scalar integrations
+preserve continuity. Each output at a fixed level needs only finitely
+many recursive steps, though its input includes the entire tail.
+The Schauder--Tychonoff theorem as used in Proposition~\ref{ou:map}
+gives a fixed point. At that point $\tilde a_j=a_j$ and
+\begin{equation}\label{pl:ode}
+ \dot{\mathbf a}=A_0\mathbf a+\nu K_d W(t,\mathbf a)
+                          +V_0(t,\mathbf a)+V_1(t,\mathbf a).
+\end{equation}
+
+We claim at this fixed point that, for every $j\ge1$,
+\begin{equation}\label{pl:claim}
+ \text{for all }i\le j,\quad
+ q_i(t,z)=1\quad(|z|\le2r_i(t)),\qquad M_i(t)=M_i^o(t)
+                     \qquad(0\le t\le T).
+\end{equation}
+Proposition~\ref{se:seed} and the definition of $M_1$ give the base.
+Proposition~\ref{rc:step} below proves the implication from $j-1$ to
+$j$. In particular, by (M3) we have $|M_j^o(T)|\ge c_HH_j\to\infty$.
+
+However the partial sums of the initial series in \eqref{pl:class}
+are bounded in $C^1$. At the single fixed point they have been transported
+by the same smooth flow. Its inverse at $T$ has bounded derivative on the
+closed unit disk, and $q_i(T,0)=1$. Thus $|P_j(T,z)|\le C\min(|z|,1)$
+with one constant for all $j$, using the amplitude sum off the disk.
+The observation \eqref{pl:obs} is bounded uniformly in $j$ by
+\[
+ \eta+C\left(\int_0^1 r^{-\alpha}\,dr+
+              \int_1^\infty r^{-1-\alpha}\,dr\right)<\infty .
+\]
+This contradiction proves the theorem once the induction step is proved.
+\end{proof}

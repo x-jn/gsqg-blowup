@@ -2,21 +2,30 @@
 version: "v0.4"
 
 project:
-  name: "Finite-time singularities for generalized SQG between Euler and SQG"
+  name: "Finite time singularities for the generalized surface quasi-geostrophic equations between Euler and SQG"
   description: >-
-    For each real exponent strictly between zero and one, the inviscid,
-    unforced generalized surface quasi-geostrophic equation on the
-    two-dimensional torus admits smooth real initial data of mean zero
-    with a positive finite maximal smooth lifespan. The smooth solution is
-    unique, and the time integral of the spatial supremum of its gradient
-    magnitude diverges at that lifespan. The same initial datum is centrally
-    even and has its unique strict global maximum at the origin, where every
-    positive-order derivative vanishes. A second theorem prescribes any
-    positive lifespan while retaining all these properties.
-  authors:
-    - "Jianuo Xu"
-  responsible_maintainers:
-    - "Jianuo Xu"
+    For every real exponent 0 < α < 1 we study smooth real solutions of
+    the unforced inviscid transport equation with velocity J∇Λ^(α−2)θ
+    on the plane and the square torus of period 2π. On each domain,
+    for every s < 1 + α and every τ > 0, smooth data with positive
+    maximal smooth lifetime less than τ are dense in real H^s, including
+    the centrally even subspace. On the plane an arbitrary real Schwartz
+    background admits a nonzero perturbation that strictly shortens its
+    lifetime to less than τ and is simultaneously small in H^s and in
+    C^β for any fixed 0 < β < α. A compact perturbation in a prescribed
+    disk can annihilate finitely many moments and either finitely many
+    analytic tests or entire Fourier lines in finitely many directions.
+    Alternatively a Schwartz perturbation can preserve a prescribed
+    closed frequency ball. On the torus a local perturbation can preserve
+    all lattice modes on finitely many lines through zero. The insertion
+    can confine all singular points to a chosen neighborhood. At every
+    finite planar lifespan there is a point at which all neighborhood
+    gradient supremum integrals diverge for every power q ≥ α.
+    At zero background we obtain any prescribed positive lifespan,
+    including examples with a unique strict flat maximum, nonnegative
+    and compactly supported on the plane or mean zero on the torus.
+  authors: ["Jianuo Xu"]
+  responsible_maintainers: ["Jianuo Xu"]
   license: "CC-BY-4.0"
 
 classification:
@@ -28,13 +37,23 @@ sources:
       Finite time singularities for the generalized surface quasi-geostrophic
       equations between Euler and SQG
     type: paper
-    id: "Jianuo Xu, 25 December 2026, paper/gsqg.pdf"
-    location: "Theorem 1.1 and the scaling observation immediately following it"
+    authors: ["Jianuo Xu"]
+    id: "paper/gsqg.pdf"
+    location: "Theorem 1.1 and scaling, Theorems 8.1–8.4, Corollaries 8.5–8.6, Lemma 8.8 and Section 15"
     relationship: formalizes
     note: >-
-      The paper and proof were developed together from a text written by
-      Claude under human research direction. The accompanying paper
-      includes the mathematical changes made during formalization.
+      The accompanying revision and Lean proofs were developed together.
+      The statement table at the end of the paper and the README distinguish
+      the comparison targets from further estimates in the text.
+  - title: >-
+      Finite time singularities for the generalized surface quasi-geostrophic
+      equations between Euler and SQG, first version
+    type: paper
+    authors: ["Jianuo Xu"]
+    id: "https://hexagonmath.org/2612.07945v1"
+    location: "Theorem 1.1 and the scaling consequence"
+    relationship: formalizes
+    note: "The original two periodic targets and their proofs are retained."
   - title: "Formation of singularities for the surface quasi-geostrophic equation"
     type: paper
     id: "https://hexagonmath.org/2612.02082v1"
@@ -43,24 +62,47 @@ sources:
         role: "Contributor of the Hexagon submission"
     relationship: background
     note: >-
-      The strip construction for the SQG endpoint inspired the approach.
-      The equation and the strip estimates depend on the exponent here.
+      The SQG strip construction motivated the iteration. We develop
+      the estimates for the different multiplier with 0 < α < 1.
+  - title: "Local insertion of finite-time singularities for inviscid surface quasi-geostrophic flow"
+    type: paper
+    authors: ["Ziming Wang"]
+    id: "https://doi.org/10.5281/zenodo.25514305"
+    location: "Second version, Theorems 1.1 and 1.2 and the strip hypotheses"
+    relationship: background
+    note: >-
+      We adapt ideas of exterior correction and projected selection for
+      SQG. None of the endpoint strip results is an assumption here.
+  - title: "Finite-time loss of regularity for the inviscid surface quasi-geostrophic equation on the plane"
+    type: paper
+    authors: ["Xinyao Xu"]
+    id: "https://doi.org/10.5281/zenodo.25499189"
+    location: "Version 1.1, Theorem 1"
+    relationship: background
+    note: "The planar first-strip construction for SQG provided a point of comparison."
 
 related_formalizations:
+  - id: "https://github.com/x-jn/gsqg-blowup/tree/5315524442723829cee65b04dccfa85617ac1f0a"
+    relationship: builds-on
+    note: "Earlier periodic part of this same development."
   - id: "https://github.com/luissilvestre/sqg-lean/tree/755e0e178984c1e3c1dbb6cde032683c4e329c8e"
     relationship: other
     note: >-
       Luis Silvestre's Lean development for the SQG endpoint served as a
-      reference for mathematical ideas and proof organization. This project
-      independently implements the generalized equation and its proof.
+      reference for the strategy and proof organization. This project has
+      its own implementation of the generalized equation and estimates.
 
 status:
   scope: >-
-    The compared statements concern smooth solutions of the unforced,
-    nondissipative equation on the torus of period 2π in both variables
-    for 0 < α < 1. The assertions are existential. They specify neither
-    a particular initial datum nor a singularity location or profile.
-    The endpoints are outside the scope of both statements.
+    Positive maximal smooth lifespan, prescribed times, constrained
+    insertion and density on both domains, with and without enforced
+    central symmetry. Plane scalars are real Schwartz functions.
+    The singular set describes accumulation of unbounded gradients.
+    Neither uniqueness of the singular point nor a profile is claimed.
+    The endpoints α = 0, 1 and the critical density thresholds are excluded.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
     - declaration: "Gsqg.main"
       file: "Gsqg/Main.lean"
@@ -68,37 +110,134 @@ status:
     - declaration: "Gsqg.prescribed"
       file: "Gsqg/Main.lean"
       comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.compact_peak"
+      file: "Gsqg/Plane/Main.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.local_moments"
+      file: "Gsqg/Plane/Main.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.joint_gap"
+      file: "Gsqg/Plane/Main.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.moments"
+      file: "Gsqg/Plane/Main.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.frequency_gap"
+      file: "Gsqg/Plane/Main.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.dense"
+      file: "Gsqg/Plane/Main.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.regularity"
+      file: "Gsqg/Plane/Strong.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.theoremA"
+      file: "Gsqg/Plane/Strong.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.theoremB"
+      file: "Gsqg/Plane/Strong.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.theoremC"
+      file: "Gsqg/Plane/Strong.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.prescribed_even"
+      file: "Gsqg/Plane/Strong.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.density_even"
+      file: "Gsqg/Plane/Strong.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Replica.small"
+      file: "Gsqg/Plane/PeriodicReplicaMain.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.theoremD"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.unrestricted_moments"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.unrestricted_gap"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.prescribed_all"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.density_all"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.law_iff_fourierLaw"
+      file: "Gsqg/Plane/Multiplier.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.Frequency.compact_gap_zero"
+      file: "Gsqg/Plane/GapMoments.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.placed_peak"
+      file: "Gsqg/Plane/Insertion/Options.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.placed_even"
+      file: "Gsqg/Plane/Insertion/Options.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.placed"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.singular_point"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.Torus.even_placed"
+      file: "Gsqg/Plane/Torus/Placement.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.Torus.placed"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.Torus.even_placed_density"
+      file: "Gsqg/Plane/Torus/PlacedDensity.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.Torus.density_all"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.prescribed_placed_even"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.prescribed_placed"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.Torus.prescribed_placed_even"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Gsqg.Plane.Torus.prescribed_placed"
+      file: "Gsqg/Plane/General.lean"
+      comparator_config: "comparator.json"
 
 automation:
   methods:
     - method: other
-      models: ["Claude"]
-      tool_setup: "Mathematical arguments and preparation of the initial text."
+      models: ["Claude Opus 5.6"]
+      tool_setup: "Initial arguments and initial manuscript for the first version."
     - method: agent
-      models: ["GPT-6"]
+      models: ["GPT-6.3 Astra"]
       framework: "OpenAI Codex"
       tool_setup: >-
-        Codex coordinated parallel agents for proof analysis, corrections
-        to the mathematical arguments, Lean 4 implementation and checking.
+        Codex coordinated parallel work on the mathematics, implementation,
+        Lean checking, literature comparisons and revision of the manuscript.
   notes: >-
-    Jianuo Xu provided research guidance and other contributions.
-    AI systems wrote the text. At submission, no human has checked and
-    understood any part of the proof.
+    Jianuo Xu set the questions and directed the research. AI systems
+    developed the proofs and produced the text. At submission no part
+    of the contribution has been checked and understood by a human.
 
 fidelity:
   divergences: >-
-    The torus is represented by periodic lifts. The maximal time is the
-    supremum of closed smooth solution intervals and divergence uses a
-    nonnegative extended integral on the half-open lifespan. The prescribed
-    time statement retains the additional initial data properties.
-    Intermediate arguments include a local restriction to the central
-    periodic cell and explicit absolute convergence conditions for
-    multilinear integrals. The two selected conclusions exclude the
-    exploratory numerical observations about wave coefficients.
+    Periodic functions are lifts. The planar Sobolev space is the completion
+    of real Schwartz functions realized by weighted spectra in complex L².
+    Plane localization uses an open neighborhood and the periodic formulation
+    uses disks in the quotient. For interpolation on a subset of lattice
+    lines the Lean equivalence uses a sign-symmetric set, which suffices by
+    conjugate symmetry. The moving strip argument compares with the zero
+    exterior solution and uses nested rectangles. Further sign observations,
+    the final translation to a given singular point, bounds above the strict
+    thresholds and the additional periodic estimates at the end of Section 14
+    are in the paper and are outside the comparison targets.
 
 review:
   status: "unchecked"
   notes: >-
-    AI agents examined parts of the development during its production.
-    No completed review of this submission, human peer review or registry
-    acceptance is claimed.
+    Development included AI checks of the mathematics and statements.
+    No human peer review or registry acceptance is claimed.

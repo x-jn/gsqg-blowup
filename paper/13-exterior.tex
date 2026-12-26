@@ -1,0 +1,502 @@
+\section{Exterior transport and insertion on the plane}\label{ex:sec}
+
+We adapt the background truncation, moment correction and low-frequency
+inverse of Wang~\cite{Wang}. Here the exterior velocity is estimated along a
+material trajectory. We use $0<\alpha<1$ to control its gradient by the
+amplitude and the Lipschitz constant of each transported scalar separately.
+In particular, the estimate allows a nonzero background gradient at the
+insertion point.
+
+\subsection{Separation of the transported scalars}
+
+Consider a closed solution of \eqref{pl:eq} on $[0,S]$, $0<S\le T$, with
+datum $F^0+\sum_{i=1}^p G_i^0$. All these functions are Schwartz. Suppose
+\[
+ R\ge1,\qquad \operatorname{supp} F^0\subset B_{R/8},\qquad
+ \|F^0\|_\infty\le 2,\qquad G_i^0=\gamma_i\ \text{on }B_{5R}.
+\]
+Use $c'=u(t,c)$, $c(0)=0$, and let $F,G_i$ denote the transported
+components in coordinates $z=x-c(t)$. Thus they solve transport by
+$v(t,z)=u(t,c(t)+z)-u(t,c(t))$. Put
+\begin{equation}\label{ex:split}
+ g_i=G_i-\gamma_i,\qquad V=\sum_i\mathcal C g_i,\qquad v=\mathcal C F+V.
+\end{equation}
+This identity uses $\mathcal C1=0$ from Lemma~\ref{pl:kernel}.
+The absolute velocity is always evaluated on the original Schwartz
+components. In particular, we need no absolute convolution of $k$ with
+a function tending to a nonzero constant at infinity. Write
+\[
+ m_i=\|g_i(0)\|_\infty=\|g_i(t)\|_\infty,\qquad
+ \ell_i(t)=\|\nabla g_i(t)\|_\infty,\qquad
+ B(t)=\sum_i m_i^{1-\alpha}\ell_i(t)^\alpha .
+\]
+
+\begin{lemma}\label{ex:separation}
+There are constants $b_\alpha>0$ and $C_\alpha\ge1$ depending only on
+$\alpha$ such that
+\begin{equation}\label{ex:small}
+ (1+T)(R^{-\alpha}+B(0))\le b_\alpha
+\end{equation}
+implies, on $[0,S]$,
+\begin{equation}\label{ex:sep}
+ \operatorname{supp} F(t)\subset B_{R/2},\qquad
+ g_i(t)=0\ \text{on }B_{4R},\qquad
+ \ell_i(t)\le 2\ell_i(0),\qquad B(t)\le 2B(0).
+\end{equation}
+The divergence-free field $V$ vanishes at zero and satisfies
+$\|DV(t)\|_\infty\le C_\alpha B(t)$. For $n\ge1$ and $|z|\le 2R$,
+\begin{equation}\label{ex:velocity}
+ \begin{aligned}
+ |D^n V(t,z)|&\le C_\alpha^{n+1}n!\,R^{1-n}B(t),\\
+ |\partial_t D^n V(t,z)|&\le C_\alpha^{n+1}n!\,R^{1-n}B(t)
+                                    (R^{-\alpha}+B(t)).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{pl:kernel} applied separately to each $g_i$ gives the global
+gradient estimate for $V$. Applying the increment bound to $F$ gives
+\begin{equation}\label{ex:relative}
+ |v(t,z)|\le C_\alpha\big(|z|^{1-\alpha}+B(t)|z|\big).
+\end{equation}
+The functions $\ell_i$ are continuous by Lemma~\ref{pl:local}. On an
+interval starting at zero where $B(t)\le 2B(0)$, \eqref{ex:relative}
+is at most $R/(16(1+T))$ on $B_{5R}$ for $b_\alpha$ small. Thus particles
+from $B_{R/8}$ stay in $B_{R/4}$. A particle starting outside $B_{5R}$
+cannot reach $B_{9R/2}$, as is seen by integrating from its last passage
+at radius $5R$. This proves the two spatial assertions. On $|z|\ge4R$,
+\[
+ |D\mathcal C F(t,z)|\le C_\alpha\int_{|y|\ge3R}|y|^{-2-\alpha}\,dy
+                      \le C_\alpha R^{-\alpha}.
+\]
+Along a trajectory the gradient of $g_i$ solves
+$\frac d{dt}\nabla g_i=-(Dv)^t\nabla g_i$. Only trajectories starting
+outside $B_{5R}$ can have nonzero gradient. Hence
+\[
+ \ell_i(t)\le \ell_i(0)\exp\big(C_\alpha T(R^{-\alpha}+2B(0))\big)
+             \le \tfrac32\ell_i(0)
+\]
+after decreasing $b_\alpha$. This improves the assumed bound to
+$B(t)\le\tfrac32 B(0)$ and gives \eqref{ex:sep} by continuity.
+If $B(0)=0$ all $g_i$ vanish throughout and the spatial argument applies
+directly.
+
+For $|z|\le 2R$, the derivative of order $n\ge1$ of $\mathcal C g_i$
+is the integral of $D^n k(z-y)g_i(t,y)$ over $|y|\ge4R$.
+Use $|z-y|\ge |y|/2$, the kernel bounds of Lemma~\ref{pl:kernel} and
+$|g_i(t,y)|\le\min(m_i,\ell_i(t)|y|)$. The radial integral is bounded by
+\[
+ \int_{4R}^\infty r^{1-n}r^{-1-\alpha}\min(m_i,\ell_i(t)r)\,dr
+ \le C_\alpha R^{1-n}m_i^{1-\alpha}\ell_i(t)^\alpha
+\]
+by splitting at $m_i/\ell_i(t)$ in the nonzero case. For the time
+derivative, transport and integration by parts give
+\[
+ \partial_tD^n\mathcal C g_i(t,z)=
+ -\int D^{n+1}k(z-y)[v(t,y)]\,g_i(t,y)\,dy .
+\]
+Indeed one can first integrate in time on a fixed spatial truncation.
+The boundary term at radius $L$ is $O_{n,i}(L^{1-\alpha-n})$ by
+\eqref{ex:relative} and tends to zero. On the support of $g_i$,
+$|v(t,y)|/|y|\le C_\alpha(R^{-\alpha}+B(t))$, giving the same integrable
+majorant with this extra factor. Absorb $n+1$ from the kernel bound
+into the exponential constant. This proves \eqref{ex:velocity}.
+In particular the estimate for $\partial_t DV(t,0)$ accounts for the
+motion of the observation point.
+\end{proof}
+
+\subsection{Corrections supported away from the core}
+
+In the next three lemmas $R\ge1$, $d^\circ\in C_c^\infty(B_{6R})$ is real
+and we seek $d=d^\circ+e$ with $e=0$ on $B_{5R}$. Fix a smooth radial
+$0\le\chi\le1$ supported in $B_6$ and equal to one on $B_5$, and put
+$\chi_R(z)=\chi(z/R)$. Integrals against locally defined tests are
+taken over the support of the function being tested.
+
+\begin{lemma}\label{ex:analytic}
+Let $\mathcal E$ be a finite-dimensional real space of analytic germs
+at zero. For $0<\lambda R\le t_{\mathcal E}$, with $t_{\mathcal E}>0$
+sufficiently small, there is a real-linear choice of $e$ such that
+\begin{equation}\label{ex:tests}
+ \int \varphi(\lambda z)d(z)\,dz=0\quad(\varphi\in\mathcal E),\qquad
+ \operatorname{supp}e\subset\{7R<|z|<8R\}.
+\end{equation}
+It preserves evenness and satisfies, for every $j\ge0$,
+\begin{equation}\label{ex:compact}
+ \|D^j e\|_\infty\le C_{\mathcal E,j} R^{-2-j}\|d^\circ\|_1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take representatives on a common ball, enlarging $\mathcal E$ to
+include their reflections. Filter $\mathcal E$ by the subspaces
+$\mathcal E_r$ of germs vanishing to order at least $r$.
+Their intersection is zero by analyticity, so in finite dimension
+$\mathcal E_r=0$ eventually. Lift bases of
+$\mathcal E_r/\mathcal E_{r+1}$ to obtain a basis $\varphi_a$ with orders
+$r_a$ and linearly independent leading homogeneous polynomials $P_a$.
+Indeed the degree $r$ Taylor term is injective on the indicated quotient.
+For $t=\lambda R$ the functions
+\[
+ \Psi_a^t(u)=t^{-r_a}\varphi_a(tu)
+\]
+converge to $P_a$ in $C^\infty(\overline B_8)$ as $t\downarrow0$,
+by the convergent power series on a smaller ball. Choose a smooth
+nonnegative radial $\phi$ supported in $7<|u|<8$, positive on an open set.
+Then $H_{ab}(t)=\int\phi\Psi_a^t\Psi_b^t$ tends to a positive definite
+matrix, since a polynomial vanishing on this open set vanishes identically.
+In particular the inverses are uniformly bounded for $0<t\le t_{\mathcal E}$.
+
+Solve for $c_b$ and set
+\[
+ \sum_b H_{ab}(t)c_b=-R^{-2}\int \Psi_a^t(z/R)d^\circ(z)\,dz,\qquad
+ e(z)=\phi(z/R)\sum_b c_b\Psi_b^t(z/R).
+\]
+Changing variables $z=Ru$ proves \eqref{ex:tests}, and
+$|c_b|\le C_{\mathcal E}R^{-2}\|d^\circ\|_1$ gives \eqref{ex:compact}.
+Reflection preserves the space of corrections and the system of
+constraints. Uniqueness in that space gives the parity assertion.
+\end{proof}
+
+For moments through degree $m$ take the monomials $u^\beta$,
+$|\beta|\le m$, for which $\Psi_\beta^t(u)=u^\beta$.
+The same matrix allows a prescribed change $\mu_\beta$ of these moments
+by a correction on a distant annulus. Use the right-hand side
+$R^{-2-|\beta|}\mu_\beta$ in the row indexed by $\beta$.
+The resulting function has $\int z^\beta e(z)\,dz=\mu_\beta$ and
+$\|D^j e\|_2\le C_{m,j}R^{-1-j}\max_\beta|\mu_\beta|$ by scaling.
+If the odd total degrees have zero right-hand side the correction is even.
+For finitely many prescribed Fourier values one can adjoin the real and
+imaginary parts of the corresponding characters in Lemma~\ref{ex:analytic}.
+
+\begin{lemma}[Fourier lines and moments]\label{ic:lines}
+Let $D$ be a finite list of directions in $\mathbb R^2$ and let $m\ge0$.
+For every $R\ge1$ and $\eta_1>0$ there are $S>8R$ and a continuous
+real linear map $d^\circ\mapsto d=d^\circ+e$ on test functions supported
+in $B_{6R}$, with values supported in $B_S$, such that
+\[
+ \widehat d(tv)=0\quad(v\in D,\ t\in\mathbb R),\qquad
+ \int z^\nu d(z)\,dz=0\quad(|\nu|\le m).
+\]
+It preserves evenness. The correction vanishes on $B_{6R}$ and satisfies
+$\|D^j e\|_\infty\le\eta_1\|D^j d^\circ\|_\infty$ for every $j\ge0$.
+\end{lemma}
+
+\begin{proof}
+Append copies of a fixed direction until the list has length at least
+$m+1$. For each entry $v$ choose a unit vector $w\perp v$, arbitrary
+if $v=0$. Take an integer $M$ with $(2M)^{-1}\le\min(1,\eta_1)$.
+Starting with $d^\circ$, apply successively, once for each entry, the map
+\[
+ h(z)\longmapsto h(z)-\frac1{2M}\sum_{l=1}^M
+      \big(h(z-lLw)+h(z+lLw)\big).
+\]
+If the input is supported in $B_a$, choose $L>3a$ and take
+$a+ML$ as the next support radius. All copies at this step are disjoint.
+Thus no derivative supremum increases. All new copies are disjoint
+from the entire previous support ball, and the coefficient of each is
+at most $\eta_1$ in absolute value. This proves the bound on the sum of
+the corrections, including those from earlier steps. The radii are fixed
+before the input is chosen, so this finite combination of translations
+is continuous in the Schwartz topology.
+
+The factor in Fourier variables is
+$1-M^{-1}\sum_{l=1}^M\cos(lLw\cdot\xi)$. It vanishes on the line
+$\mathbb Rv$ and at the origin it vanishes to order at least two.
+All derivatives of the product through order $m$ vanish at zero.
+Differentiating the Fourier transform there proves the moment assertion.
+\end{proof}
+
+To impose a whole ball of frequencies we change the correction.
+It will have rapid decay at infinity.
+
+\begin{lemma}\label{ex:gap}
+There is a constant $c_*>0$ and a real-linear choice of $e\in\mathcal S$
+preserving evenness such that $e=0$ on $B_{5R}$,
+$\widehat d(\xi)=0$ for $|\xi|\le c_*/R$, and
+\begin{equation}\label{ex:decay}
+ |D^j e(z)|\le C_{j,q}R^{-2-j}(1+|z|/R)^{-q}\|d^\circ\|_1
+ \qquad(j,q\ge0\text{ integers}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $m$ be smooth, real, radial, supported in $B_2$ and equal to one on
+$\overline B_1$. For $\rho=c_*/R$ use the multiplier $P$ with symbol
+$m(\xi/\rho)$ and kernel $p_\rho(z)=\rho^2p(\rho z)$, where $\widehat p=m$.
+Choose $c_*>0$ sufficiently small that
+\[
+ \|\chi_R P\|_{L^1\to L^1}
+ \le \|\chi_R\|_1\|p_\rho\|_\infty
+ =c_*^2\|\chi\|_1\|p\|_\infty\le \tfrac12.
+\]
+The Neumann series on $L^1$ gives
+\[
+ d_*=(I-\chi_R P)^{-1}d^\circ,\qquad
+ \|d_*\|_1\le2\|d^\circ\|_1,\qquad e=-(1-\chi_R)P d_* .
+\]
+As $d_*=d^\circ+\chi_R P d_*$ it has a smooth representative supported
+in $B_{6R}$. Now $d=(I-P)d_*$, giving the required vanishing.
+For $|y|\le6R$ one has
+$1+|z|/R\le C_{c_*}(1+\rho|z-y|)$.
+Use this in the convolution with $D^j p_\rho$ and apply the product
+rule to $e$ to get \eqref{ex:decay}. Reality and the parity assertion
+follow from the real radial kernels and cutoffs.
+\end{proof}
+
+The corrections in Lemmas~\ref{ex:analytic} and~\ref{ex:gap} are continuous from $L^1(B_{6R})$ to the Schwartz
+space at fixed parameters, by the estimates applied to differences.
+A nonzero compactly supported smooth $d$ cannot satisfy the conclusion
+of Lemma~\ref{ex:gap}, since its Fourier transform is real analytic.
+
+\subsection{The scaled data}
+
+\begin{lemma}\label{ex:insert}
+Fix a real Schwartz function $f$, a point $x_0$ and $0<\alpha<1$.
+Choose one of the following prescriptions.
+\begin{itemize}
+\item[(i)] Fix a finite list of real analytic functions near $x_0$,
+possibly empty. Require $\operatorname{supp}d\subset B_{8R}$ and
+$\int b\varphi=0$ for all functions in the list.
+\item[(ii)] Require $\widehat d(\xi)=0$ on $|\xi|\le\kappa$, hence
+$\widehat b(\xi)=0$ on $|\xi|\le\kappa/\lambda$.
+\item[(iii)] Fix finitely many lines through zero and $m\ge0$.
+Require $\widehat b=0$ on the lines, all moments of $b$ through order $m$
+zero and $\operatorname{supp}d\subset B_S$ for a fixed $S$.
+\end{itemize}
+There are $T,R,S,\kappa>0$, $N_0\ge1$ and $0<\lambda_0\le1$ such that for
+every $N\ge N_0$ and $0<\lambda\le\lambda_0$ there exists a real
+$d=d_{N,\lambda}\in\mathcal S$, satisfying the prescription, with
+\begin{equation}\label{ex:short}
+ b(y)=N\lambda^\alpha d((y-x_0)/\lambda),\qquad
+ 0<T_*(f+b)\le T/N,\qquad d(0)>0 .
+\end{equation}
+All $d_{N,\lambda}$ lie in a bounded subset of $\mathcal S$.
+In (i) the support of $b$ lies in the common domain of the tests.
+For $f$ even about $x_0$ one can require $d$ even. For $f\ge0$ and the
+empty list in (i) one can require $f+b\ge0$.
+\end{lemma}
+
+\begin{proof}
+By translation take $x_0=0$, translating the tests as well.
+The translation back multiplies Fourier transforms by a phase.
+Use the entire family of cores $F^0$ of Theorem~\ref{pl:core},
+taking the even family when required. In particular $T,\eta,R_0$ are
+now fixed, $0\le F^0\le 2$, $F^0(0)>0$, and all cores are supported in
+$B_{3R_0}$. Their dependence on the trial parameter is continuous in
+$\mathcal S$ by the common support and continuity in every derivative.
+Put $M_0=1+\sup\|F^0\|_1$, finite by compactness.
+
+For $R>\max(1,24R_0)$, $N\ge1$ and $0<\lambda\le R^{-1}$ set
+\[
+ A=N\lambda^\alpha,\qquad w(z)=\frac{f(\lambda z)-f(0)}{A},
+ \qquad d^\circ=F^0-\chi_R w .
+\]
+Choose $e$ by Lemma~\ref{ex:analytic} for the span $\mathcal E$ of the tests,
+using $e=0$ for the empty list, or by Lemma~\ref{ex:gap} with
+$\kappa=c_*/R$. For (iii) use Lemma~\ref{ic:lines} with
+$\eta_1=R^{-3}$ and take its support radius $S$. In the other cases
+set $S=8R$. The normalized initial scalar is
+\begin{equation}\label{ex:datum}
+ \begin{aligned}
+ d&=d^\circ+e,\qquad
+ G_1^0=f(0)/A+(1-\chi_R)w,\qquad G_2^0=e,\\
+ \Theta_0&=F^0+G_1^0+G_2^0=A^{-1}f(\lambda\,\cdot)+d .
+ \end{aligned}
+\end{equation}
+Both $G_i^0$ are Schwartz and constant on $B_{5R}$.
+In particular $G_1^0=f(\lambda\,\cdot)/A$ outside $B_{6R}$.
+We have $d(0)=F^0(0)>0$. The identities
+\[
+ \int b(y)\varphi(y)\,dy=A\lambda^2\int d(z)\varphi(\lambda z)\,dz,
+ \qquad \widehat b(\xi)=A\lambda^2\widehat d(\lambda\xi)
+\]
+give the respective constraints. In (ii) differentiation at zero also
+gives vanishing of every polynomial moment. In (iii) the lines are
+invariant under dilation, and translation preserves the vanishing of
+all moments up to a given order by the binomial theorem.
+In (i) with the empty list,
+\[
+ (f+b)(\lambda z)=(1-\chi_R(z))f(\lambda z)+\chi_R(z)f(0)+A F^0(z)
+\]
+proves the sign assertion. Evenness is preserved in each construction
+when imposed.
+
+\emph{Uniform bounds and choices.}
+The mean value estimate $|w(z)|\le C_f\lambda^{1-\alpha}|z|/N$ and
+the product rule give
+\begin{equation}\label{ex:background}
+ \begin{aligned}
+ m_1&\le 2\|f\|_\infty/A,\qquad
+ \ell_1(0)\le C_f\lambda/A,\qquad
+ m_1^{1-\alpha}\ell_1(0)^\alpha\le C_f/N,\\
+ \|\chi_R w\|_1&\le C_fR^3\lambda^{1-\alpha}/N,\qquad
+ \|D^j(\chi_R w)\|_\infty
+       \le C_{f,j} R^{1-j}\lambda^{1-\alpha}/N\qquad(j\ge0).
+ \end{aligned}
+\end{equation}
+Indeed $\|D^k w\|_\infty\le C_{f,k}\lambda^{k-\alpha}/N$ for
+$k\ge1$ and $\lambda R\le1$. Provided $\|d^\circ\|_1\le M_0$,
+we may bound the two correction norms using \eqref{ex:compact}
+or \eqref{ex:decay}. In (iii), compactness of the core family and
+\eqref{ex:background} give $\|d^\circ\|_{C^1}\le C$ independently of
+$R,N,\lambda$, since $R\lambda^{1-\alpha}\le1$ under the final
+smallness choice $R^3\lambda^{1-\alpha}\le1$. Hence
+$\|e\|_{C^1}\le C R^{-3}$ by Lemma~\ref{ic:lines}. In all cases
+\[
+ m_2^{1-\alpha}\ell_2(0)^\alpha\le C M_0 R^{-2-\alpha},\qquad
+ B(0)\le C_f/N+C M_0R^{-2-\alpha} .
+\]
+The constants in the correction bound are independent of $R,N,\lambda$.
+It matters here that we take the products before summation. The bound
+for $m_1$ can grow like $\lambda^{-\alpha}$, whereas the bound for
+$\ell_2(0)$ need not vanish with $\lambda$.
+
+Choose $R$ large and then $N_0$ large so the last bounds imply
+\eqref{ex:small} and the requirements \eqref{pl:bounds} for $V$ by
+Lemma~\ref{ex:separation}. More explicitly, we may make
+$R^{-\alpha}+B(0)$ smaller than any fixed positive constant depending on
+$T,\eta,\alpha$. We have $|V(t,z)|\le 2 C_\alpha B(0)|z|$ on the
+whole plane. In \eqref{ex:velocity} the factors
+$C_\alpha^{n+1}R^{1-n}$ are at most $C_\alpha^2$ once
+$R\ge C_\alpha$, so the required derivative bounds hold simultaneously
+for all orders, with the constant of \eqref{pl:bounds} fixed in advance.
+The second line of \eqref{ex:velocity} with $n=1$ bounds the time
+Lipschitz constant of $DV(\cdot,0)$ by $\eta$.
+
+Finally choose $\lambda_0\le R^{-1}$ with
+$(1+C_f)R^3\lambda_0^{1-\alpha}\le1$. In (i) also take
+$\lambda_0R\le t_{\mathcal E}$ and keep $\overline B_{8R\lambda_0}$
+in the common domain. This verifies $\|d^\circ\|_1\le M_0$
+for the full range of parameters.
+By \eqref{ex:background}, the common compact support of $d^\circ$
+and the correction estimates we have, for every $j,q\ge0$,
+\[
+ \sup_{N\ge N_0,\ 0<\lambda\le\lambda_0}
+ \ \sup_{\text{trials}}\ \sup_z (1+|z|)^q|D^j d(z)|<\infty.
+\]
+The choices of $N_0,\lambda_0$ are independent of the derivative orders.
+
+\emph{Contradiction on a common interval.}
+Fix an allowed pair $N,\lambda$. Suppose every $\Theta_0$ in
+\eqref{ex:datum} admits a closed solution on $[0,T]$.
+The data and each initial component depend continuously on the trial
+in $\mathcal S$. By Lemma~\ref{pl:local} so do the solutions and their
+passively transported components, uniformly in time. The velocity
+and all its spatial derivatives depend continuously in the uniform norm,
+by putting derivatives on the scalar and using local integrability and
+boundedness of $k$ off the unit ball. Consequently the particle, the
+translated components, the forward and inverse flows on compact sets
+with their spatial derivatives, and the fields in \eqref{ex:split}
+have the required continuity. The flows preserve area and transport
+each core profile. In the even case the velocity is odd by uniqueness,
+$c=0$, and $v,V$ are odd. We have thus obtained the family excluded
+by Theorem~\ref{pl:core}.
+
+It follows that some $\Theta_0$ satisfies $0<T_*(\Theta_0)\le T$.
+For any closed solution $\Theta$ with this datum set
+\[
+ \theta(t,y)=A\Theta(Nt,y/\lambda),\qquad
+ K\theta(t,y)=N\lambda(K\Theta)(Nt,y/\lambda).
+\]
+The velocity formula follows by changing variables in the absolutely
+convergent convolution, since $A\lambda^{1-\alpha}=N\lambda$.
+Both terms of \eqref{pl:eq} gain the factor $AN$. This is a bijection
+of closed solutions, preserving the required regularity in both
+directions and dividing interval lengths by $N$. Hence
+$T_*(f+b)=T_*(\Theta_0)/N$. All the constraints were imposed before
+applying Theorem~\ref{pl:core}, so they hold for this same datum.
+\end{proof}
+
+If $f\ge0$ and $f(x_0)>0$, the data of Lemma~\ref{ex:insert}(i)
+with tests can also be kept nonnegative for each fixed $N$ and all
+sufficiently small $\lambda$. On the correction annulus require
+$f\ge f(x_0)/2$ and $A\|e\|_\infty\le f(x_0)/2$, possible by continuity
+and \eqref{ex:compact}. Elsewhere the formula for the empty list applies.
+
+\subsection{Confinement in physical coordinates}
+
+\begin{corollary}\label{ex:locality}
+In every prescription of Lemma~\ref{ex:insert}, given any open
+neighborhood $\mathcal O$ of $x_0$, one can increase $N_0$ and
+decrease $\lambda_0$ so that the selected solution satisfies, for
+$T_*=T_*(f+b)$,
+\[
+ \int_0^{T_*}\|\nabla\theta(t)\|_{L^\infty(\mathcal O)}\,dt=\infty,
+ \qquad
+ \sup_{t<T_*}\|\nabla\theta(t)\|_{L^\infty(\mathcal O^c)}<\infty .
+\]
+The scalar and the velocity, with every spatial derivative, have
+uniform limits on $\mathcal O^c$ as $t\uparrow T_*$.
+\end{corollary}
+
+\begin{proof}
+We use the trial selected by failure of existence through $T$,
+without any fixed point property. All estimates of
+Lemma~\ref{ex:separation} apply on every shorter closed interval
+in normalized time, with the same constants. Thus the transported
+physical core is supported in $B_{\lambda R/2}(X(t))$, where
+$X(t)=x_0+\lambda c(Nt)$ is the physical particle.
+
+To bound the absolute speed, transport $f$ and $b$ separately by
+the common physical flow. Each retains its $L^1$ and $L^\infty$
+norms, and $\|b\|_1\le C A\lambda^2$, $\|b\|_\infty\le C A$,
+where $A=N\lambda^\alpha$. By Lemma~\ref{ou:ker}(c) we have
+\begin{equation}\label{ex:drift}
+ \|u(t)\|_\infty\le C_f+C A\lambda^{1-\alpha}=C_f+C N\lambda,
+ \qquad
+ \sup_{t<T_*}|X(t)-x_0|\le C_f T/N+C T\lambda .
+\end{equation}
+These constants are independent of $N,\lambda$.
+In particular $X(t)$ has a limit $X_*$ as $t\uparrow T_*$.
+Choose $N_0$ large and then $\lambda_0$ small so the closed disk about
+$x_0$ of radius $C_fT/N_0+C T\lambda_0+\lambda_0 R/2$ lies in
+$\mathcal O$ with a positive margin. Returning to \eqref{ex:datum},
+the physical gradient off the core is bounded by
+$(A/\lambda)\sum_i\ell_i(Nt)$, uniformly for $t<T_*$ by \eqref{ex:sep}
+at fixed $N,\lambda$. The divergence now follows from
+Lemma~\ref{pl:local}. In fact every spatial limit point of unbounded
+gradients as $t\uparrow T_*$ lies in
+$\overline B_{\lambda R/2}(X_*)$. At least one such point exists
+by compactness. This does not determine whether $X_*$ is singular.
+
+We give the higher-order estimates at fixed parameters. In normalized
+coordinates, for $j\ge1$,
+\[
+ \|D^j K G_i\|_\infty
+ \le C_\alpha\|D^j G_i\|_\infty+C_{\alpha,j}\|G_i\|_\infty .
+\]
+Split $k$ by a fixed smooth cutoff near zero. In the near part put
+the derivatives on $G_i$, and in the far part use integrability of
+the positive-order derivatives of the cutoff kernel. On trajectories
+starting in $B_{5R}$ all spatial derivatives of $G_i$ of positive
+order vanish. The other trajectories stay in $|z|\ge4R$, where
+$KF$ has bounded derivatives of every order by separation and the
+conserved $L^1$ norm of $F$.
+
+Starting with \eqref{ex:sep}, assume the derivatives of $G_i$ through
+order $m-1$ are bounded, $m\ge2$. In the transport equation differentiated
+$m$ times the commutators contain products of the form
+$D^jv\,D^{m+1-j}G_i$, $1\le j\le m$. On the latter trajectories these
+are bounded by $C_m(1+\sum_i\|D^mG_i\|_\infty)$ by the preceding
+velocity estimates. Integrating on the trajectories, taking suprema
+and applying Gronwall gives the next order uniformly up to $NT_*$.
+
+In physical coordinates let $\widetilde G_i(t,y)=
+A G_i(Nt,(y-X(t))/\lambda)$. The transport equation, the estimates
+just proved and \eqref{ex:drift} bound $\partial_t D^m\widetilde G_i$
+for every $m\ge0$. Indeed all positive-order derivatives of the
+exterior scalars are supported away from the core, where derivatives
+of $u$ are bounded. For $\partial_t D^m K\widetilde G_i$ use the same
+kernel split. In the near part put the derivatives on $\widetilde G_i$.
+In the far part use
+$\partial_t\widetilde G_i=-\operatorname{div}(u\widetilde G_i)$
+and put $m+1$ derivatives on the cutoff kernel, integrable even
+when $m=0$. For the velocity of the transported core on $\mathcal O^c$
+put all derivatives on the kernel in this last manner. The positive
+distance to the core, its conserved $L^1$ norm and the speed bound
+suffice there. Thus every indicated spatial derivative of the scalar
+and velocity is uniformly Lipschitz in time on $\mathcal O^c$, proving
+the asserted convergence.
+\end{proof}

@@ -1,0 +1,101 @@
+\section*{Formalization and scope}
+\phantomsection
+\addcontentsline{toc}{section}{Formalization and scope}
+The Lean~4 development~\cite{Lean4} uses Mathlib~\cite{Mathlib} and
+the Schauder fixed point theorem from Tau Ceti~\cite{TauCeti}.
+Silvestre's formalization of the SQG endpoint~\cite{SqgLean} served
+as a reference. The source and the reproduction instructions are in
+\href{https://github.com/x-jn/gsqg-blowup}{the accompanying repository}.
+To read the statements independently of the proofs, start with
+\texttt{Challenge.lean}. The proofs are imported by \texttt{Solution.lean}.
+The two files are built separately. Only the independent statement file
+uses placeholders.
+
+\paragraph{Main declarations.}
+The original \texttt{Gsqg.main} and \texttt{Gsqg.prescribed} prove
+Theorem~\ref{in:main} and its prescribed-time consequence. The strict
+maximum condition on periodic lifts excludes precisely the lattice
+$(2\pi\mathbb Z)^2$. The covering example in Proposition~\ref{pl:replica}
+is \texttt{Gsqg.Replica.small}. The following names are relative to
+\texttt{Gsqg.Plane}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.44\linewidth}@{\hspace{.025\linewidth}}>{\raggedright\arraybackslash}p{.52\linewidth}@{}}
+\hline
+Result & Lean declaration\\
+\hline
+Kernel and local theory, Section~\ref{pl:sec}
+ & \texttt{law\_iff\_fourierLaw}, \texttt{regularity}\\
+Theorems~\ref{pl:A}, \ref{pl:B} and \ref{pl:C}
+ & \texttt{theoremA}, \texttt{theoremB}, \texttt{theoremC}\\
+Theorem~\ref{pl:D}, including unrestricted density
+ & \texttt{theoremD}, \texttt{unrestricted\_moments}, \texttt{unrestricted\_gap}\\
+Analytic tests, entire Fourier lines or a ball, with localization
+ & \texttt{placed\_peak}, \texttt{placed\_even}, \texttt{placed}\\
+Corollary~\ref{pl:density}, including the affine assertion
+ & \texttt{density\_even}, \texttt{density\_all}\\
+Proposition~\ref{pl:singular}
+ & \texttt{Local.gradient\_tail}, \texttt{singular\_point}\\
+Corollary~\ref{pl:torus}, insertion and density
+ & \texttt{Torus.even\_placed}, \texttt{Torus.placed}, \texttt{Torus.even\_placed\_density}, \texttt{Torus.density\_all}\\
+Corollary~\ref{pl:time}, localized prescribed time
+ & \texttt{prescribed\_placed\_even}, \texttt{prescribed\_placed} and their counterparts in \texttt{Torus}\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Conventions.}
+The Boolean parameter in the insertion statements requires central
+symmetry when true and imposes no symmetry condition when false.
+The three alternatives in \texttt{PlacementResult} have separate
+existential quantifiers. In each alternative all conclusions concern
+one perturbation. The positive slack $d$ in \texttt{JointSmall}
+bounds the Sobolev norm, uniform norm and H\"older seminorm, with
+$3d<\epsilon$. Maximality compares the solution with every smooth
+solution on a closed subinterval. All fields are used only on the
+specified time interval.
+
+The continuous Fourier transform in Mathlib uses cycles. We evaluate
+it at $\xi/(2\pi)$ for angular frequency $\xi$. For the Sobolev metric
+we instead keep the cycle variable $\zeta$ and use the weight
+$(1+|2\pi\zeta|^2)^{s/2}$, so the measure change accounts for the
+normalization in Section~\ref{pl:sec}. A general target is an element
+of the closure of the weighted spectra of real test functions.
+The low-frequency condition on it is almost everywhere. For the smooth
+approximant it is pointwise on the closed ball. The proof also verifies
+the distributional Fourier identity and the obstruction to a nonzero
+compactly supported perturbation with a frequency ball missing.
+
+\paragraph{Proof organization.}
+The proof on the plane uses a linear equivalence between product and
+Euclidean coordinates. Bounds on intermediate rectangles use the
+maximum norm. The support, Fourier ball and physical localization
+assertions on the plane use Euclidean distance. For the moving strip
+the formal argument compares with the symmetric solution at zero exterior
+field, obtaining the center estimate needed in Section~\ref{rs:sec}.
+It does not require equivariance for every pair of reflected exterior
+fields. In Section~\ref{rc:sec} a continuous spatial weight implements
+the comparison. Lean uses nested moving rectangles with a pointwise
+bound on each rectangle. Both estimates retain the vertical weight and
+track a single material point through all generations.
+The compact fixed point argument in Lean uses continuous extension and
+projection at successive finite stages. The obstruction to a common
+smooth flow is a theorem, \texttt{Core.General.statement}. Its strip
+input is proved in \texttt{RealStrip.GeneralStrip.proposition}.
+
+The comparison targets quantify over the tolerance, time, radius and
+finite choice of directions. The bounds in \eqref{pl:family} enter the
+construction. Remark~\ref{pl:upper}, the sign observations for nonzero
+backgrounds, the translation to a given singular point and the extra
+estimates listed at the end of Section~\ref{pt:sec} are arguments in the
+paper. Uniqueness of the singular point and the asymptotic profile
+remain open here.
+
+\paragraph{Contributions.}
+Jianuo Xu directed the research. Claude Opus 5.6 developed the initial
+arguments and text. OpenAI Codex revised the arguments and manuscript,
+developed the new results, wrote and checked the Lean proofs and checked
+references. The manuscript is primarily AI-generated. At submission no
+part of the work has been checked and understood by a human.

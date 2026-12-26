@@ -1,0 +1,357 @@
+\section{The equation on the plane and the insertion results}\label{pl:sec}
+
+The first part of the paper gives two conclusions on a fixed torus. We now work on
+$\mathbb R^2$ and return to the torus in Section~\ref{pt:sec}. We do not periodize a
+plane solution or cut off a torus solution. We use the infinite strip wave of
+Section~\ref{sec:nl} to start a new family of initial data.
+
+For $0<\alpha<1$ we use
+\begin{equation}\label{pl:eq}
+ \theta_t+u\cdot\nabla\theta=0,\qquad u=K\theta,\qquad
+ Kf=k*f,\qquad k(x)=-\alpha c_\alpha Jx\,|x|^{-2-\alpha},
+ \quad c_\alpha=\frac{2^{\alpha-2}\Gamma(\alpha/2)}
+                         {\pi\Gamma(1-\alpha/2)} .
+\end{equation}
+Here $J(x_1,x_2)=(-x_2,x_1)$, convolution uses Lebesgue measure and
+\[
+ \widehat f(\xi)=\int_{\mathbb R^2} e^{-ix\cdot\xi} f(x)\,dx,\quad
+ f(x)=(2\pi)^{-2}\int_{\mathbb R^2}e^{ix\cdot\xi}\widehat f(\xi)\,d\xi,\quad
+ \|f\|_{H^s}^2=(2\pi)^{-2}\int_{\mathbb R^2}(1+|\xi|^2)^s|\widehat f(\xi)|^2\,d\xi .
+\]
+The heat representation in Section~\ref{co:sec} gives $k=J\nabla(c_\alpha|x|^{-\alpha})$ and
+$\widehat{Kf}=iJ\xi\,|\xi|^{\alpha-2}\widehat f$ in tempered distributions for $f\in\mathcal S$.
+Indeed the integral of $t^{-\alpha/2}e^{-t|\xi|^2}/\Gamma(1-\alpha/2)$ is
+$|\xi|^{\alpha-2}$ for $\xi\ne0$. It is locally integrable in two dimensions,
+so integration against a Schwartz test function justifies the interchange.
+The boundary term in differentiating the potential on the complement of a disk of radius $r$
+is $O(r^{1-\alpha})$. The original velocity is fixed by the convolution, without
+a free constant vector or a condition on $\widehat f(0)$.
+
+All scalar data are real. A closed smooth solution on $[0,S]$, $S>0$, has
+jointly smooth scalar and velocity, including one-sided derivatives at the time faces,
+and $\theta\in C([0,S];\mathcal S(\mathbb R^2))$. The scalar solves \eqref{pl:eq}
+also at the time faces. We write $T_*(f)$ for the supremum of all such $S$ for
+initial datum $f$. Lemma~\ref{pl:local} justifies this convention.
+Evenness means $f(-x)=f(x)$. For a center $x_0$ it means $f(x_0-x)=f(x_0+x)$.
+The real space $H^s$ is the completion of the real Schwartz space in the displayed
+norm. The real even subspace is the completion of the even test functions, as follows
+also by averaging with the central reflection.
+
+\subsection{Statements}
+
+\begin{theorem}[A, compact data on the plane]\label{pl:A}
+For every $0<\alpha<1$ and every $P>0$ there is a nonzero, nonnegative, even
+$g\in C_c^\infty(\mathbb R^2)$ with $T_*(g)=P$. It satisfies
+\[
+ g(x)<g(0)\quad(x\ne0),\qquad D^j g(0)=0\quad(j\ge1).
+\]
+The unique maximal smooth solution has
+$\int_0^P\|\nabla\theta(t)\|_\infty^q\,dt=\infty$ for every real $q\ge\alpha$.
+For any $s<1+\alpha$, $0<\beta<\alpha$ and $\epsilon>0$ one can in addition
+require $\|g\|_{H^s}+\|g\|_{C^\beta}<\epsilon$ and support in a prescribed
+neighborhood of zero.
+\end{theorem}
+
+For the next three theorems fix $0<\alpha<1$, $s<1+\alpha$,
+$0<\beta<\alpha$ and $\epsilon,\tau_0>0$. We use the uniform norm plus
+the H\"older seminorm for the $C^\beta$ norm. All perturbations are
+nonzero and satisfy
+\begin{equation}\label{pl:short}
+ \|b\|_{H^s}+\|b\|_{C^\beta}<\epsilon,\qquad
+ 0<T_*(f+b)<\min\{\tau_0,T_*(f)\}.
+\end{equation}
+
+\begin{theorem}[B, local moment constraints]\label{pl:B}
+For every even Schwartz function $f$ on $\mathbb R^2$, every integer $m\ge0$
+and every neighborhood of zero, there is an even $b\in C_c^\infty$ supported
+in that neighborhood satisfying \eqref{pl:short} and
+$\int x^\nu b(x)\,dx=0$ for all multi-indices $|\nu|\le m$.
+\end{theorem}
+
+\begin{theorem}[C, low frequencies]\label{pl:C}
+For every even Schwartz function $f$ on $\mathbb R^2$ and every $K_0>0$ there
+is an even Schwartz function $b$ satisfying \eqref{pl:short} and
+$\widehat b(\xi)=0$ for every $|\xi|\le K_0$. In particular all moments
+of $b$ vanish.
+\end{theorem}
+
+\begin{theorem}[D, arbitrary backgrounds]\label{pl:D}
+Theorems~\ref{pl:B} and~\ref{pl:C} hold without the evenness requirements on $f$ and $b$.
+In Theorem~\ref{pl:B} one may prescribe a neighborhood of any point $x_0\in\mathbb R^2$
+and impose, in addition, $\int b\varphi=0$ for any given finite list of functions
+real analytic near $x_0$, with the support of $b$ inside their common domain.
+Alternatively one may keep the moment conditions and impose
+$\widehat b=0$ on any finite union of complete lines through the frequency
+origin, still with compact support in the prescribed neighborhood.
+Each assertion holds also with evenness about $x_0$ when $f$ has that symmetry.
+\end{theorem}
+
+\begin{corollary}[Density]\label{pl:density}
+For every $\tau_0>0$ and $s<1+\alpha$, Schwartz data of lifetime
+less than $\tau_0$ are dense in real $H^s(\mathbb R^2)$, also in the even
+subspace with even approximants. One can take compactly supported approximants.
+Alternatively, fix $K_0>0$ and a real Schwartz function $f_0$, even in the
+even case. In the affine subspace given by
+$\widehat F=\widehat f_0$ almost everywhere on $|\xi|\le K_0$ the same
+density holds with Schwartz approximants agreeing there pointwise.
+\end{corollary}
+
+\begin{corollary}[Local insertion on the torus]\label{pl:torus}
+Let $0<\alpha<1$, $s<1+\alpha$, $0<\beta<\alpha$, $\epsilon,\tau_0>0$,
+$f\in C^\infty(\mathbb T^2;\mathbb R)$, $x_0\in\mathbb T^2$ and
+$U$ an open neighborhood of $x_0$. For any finite
+$\mathcal E\subset\mathbb Z^2$ put
+$\Gamma(\mathcal E)=\mathbb Z^2\cap\bigcup_{k\in\mathcal E}\mathbb R k$.
+There is a real smooth $b$ supported in $U$ satisfying \eqref{pl:short}
+for the periodic equation and $\widehat b(n)=0$ for $n\in\Gamma(\mathcal E)$.
+If $f$ is even about $x_0$, $b$ can be taken even about $x_0$.
+
+Every real periodic $H^s$ target can be approximated by smooth data
+of lifetime less than $\tau_0$ with its coefficients on $\mathcal E$
+kept fixed. For $\Lambda\subseteq\Gamma(\mathcal E)$ the same assertion
+with all coefficients on $\Lambda$ fixed holds precisely when they satisfy
+the rapid decay condition \eqref{pt:rapid}. These approximants can be
+chosen even about $x_0$ for targets with this symmetry. In each case
+one can confine the singular set to $U$.
+\end{corollary}
+
+Here and below the tolerance for the size and the upper bound on the lifetime
+are independent. More precisely, in Theorems~\ref{pl:B}--\ref{pl:D}, for fixed
+background, center, and finite constraints in the compact case, there are
+$T,N_0,\lambda_0>0$ such that for every $N\ge N_0$, $0<\lambda\le\lambda_0$ one
+can achieve
+\begin{equation}\label{pl:family}
+ b(x)=N\lambda^\alpha d_{N,\lambda}((x-x_0)/\lambda),\qquad
+ 0<T_*(f+b)\le T/N .
+\end{equation}
+The $d_{N,\lambda}$ are bounded in the Schwartz space. In the compact case
+they have a common support bound and satisfy the rescaled constraints.
+In the other case the closed frequency ball for $b$ can have radius
+$\kappa/\lambda$ for some fixed $\kappa>0$. On the torus there is a
+corresponding choice between local support with prescribed lattice
+lines and a growing ball of preserved modes. The latter assertion carries
+no support restriction. These estimates permit us to choose $N$ first
+and then $\lambda$. No openness assertion in a stronger topology follows.
+
+\paragraph{Where regularity fails.}
+Call $x$ a singular point if $t_j\uparrow T_*$ and $x_j\to x$ for some
+sequence with $|\nabla\theta(t_j,x_j)|\to\infty$.
+For \emph{every} planar Schwartz datum with $T_*<\infty$ these points
+form a nonempty compact set. At one such point, every open neighborhood
+has infinite local gradient integral for all powers $q\ge\alpha$
+simultaneously (Proposition~\ref{pl:singular}).
+
+For any open neighborhood $U$ of the insertion point in
+Theorems~\ref{pl:A}--\ref{pl:D} or Corollary~\ref{pl:torus}, the same
+datum can be chosen with its entire singular set in $U$ and
+\begin{equation}\label{pl:place}
+ \sup_{0\le t<T_*}\ \sup_{x\notin U}|\nabla\theta(t,x)|<\infty,\qquad
+ \lim_{t\uparrow T_*}\|\nabla\theta(t)\|_{L^\infty(U)}=\infty,\qquad
+ \int_0^{T_*}\|\nabla\theta(t)\|_{L^\infty(U)}\,dt=\infty .
+\end{equation}
+Here $T_*$ is the lifetime of the constructed datum, and the exterior
+bound is vacuous for an empty complement. In the plane one can take a
+closed disk inside $U$ containing the singular set, centered at the
+limiting position of the material point starting at $x_0$. On an open
+neighborhood of $U^c$ the scalar and velocity and all their spatial
+derivatives converge uniformly to smooth limits with error $O(T_*-t)$
+at each order (Corollary~\ref{pl:terminal}). We do not claim that the
+center of the disk is singular. The argument does not identify the
+datum that breaks down with an auxiliary fixed point.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}llll@{}}
+\hline
+Result & Background and symmetry & Constraint on added data & Lifetime\\
+\hline
+Theorem~\ref{in:main}, \eqref{co:scaling} & zero, even on $\mathbb T^2$
+ & mean zero, strict flat peak & finite, any $P$\\
+A & zero, even on $\mathbb R^2$ & compact, nonnegative, strict flat peak & any $P$\\
+B & every even $f\in\mathcal S$ & local, moments through $m$ & $<\tau_0$\\
+C & every even $f\in\mathcal S$ & gap on $|\xi|\le K_0$ & $<\tau_0$\\
+D & every real $f\in\mathcal S$ & B or C, any center & $<\tau_0$\\
+Corollary~\ref{pl:torus} & every smooth periodic $f$ & local, prescribed lattice lines & $<\tau_0$\\
+\hline
+\end{tabular}
+\end{center}
+In the last four rows \eqref{pl:short} holds for all $s<1+\alpha$
+and $0<\beta<\alpha$ fixed in advance. In B and its unrestricted
+version one may add either finite analytic tests or finitely many
+whole Fourier lines to the moment conditions. All even assertions concern the same center for the
+background and the addition. A nonzero compactly supported smooth function
+cannot satisfy the gap in C. Its Fourier transform extends to an entire
+function, so vanishing on a real open ball implies vanishing everywhere by
+restriction to complex lines. A gap, on the other hand, gives vanishing
+of all moments by differentiation at zero.
+
+\subsection{The centered kernel and local theory}
+
+For a vector kernel $G$ write
+\[
+ [G]h(z)=\int_{\mathbb R^2}\big(G(z-y)-G(-y)\big)h(y)\,dy,\qquad
+ \mathcal C h=[k]h .
+\]
+The subtraction is made inside the integral. We always evaluate the
+original velocity $Kh$ in \eqref{pl:eq} before moving to relative coordinates.
+
+\begin{lemma}\label{pl:kernel}
+For $0<\alpha<1$ the field $\mathcal C h$ is defined by an absolutely
+convergent integral for bounded measurable $h$, is divergence free, annihilates constants,
+and satisfies
+\begin{align}
+ |D^n k(z)|&\le C^{n+1} n! |z|^{-1-\alpha-n}\quad(z\ne0),\label{pl:kder}\\
+ |\mathcal C h(z)|&\le C\|h\|_\infty |z|^{1-\alpha},\qquad
+ \|D\mathcal C h\|_\infty
+ \le C\|h\|_\infty^{1-\alpha}\operatorname{Lip}(h)^\alpha
+                 \quad\text{for Lipschitz } h .\label{pl:inc}
+\end{align}
+For a Schwartz function plus a constant,
+\[
+ D\mathcal C h(z)=\int Dk(y)(h(z-y)-h(z))\,dy .
+\]
+For $h\in\mathcal S$ we have $\mathcal C h=Kh-Kh(0)$ and
+\begin{equation}\label{pl:vel}
+ \|Kh\|_\infty\le C(\|h\|_\infty+\|h\|_1),\qquad
+ \|D^n Kh\|_\infty\le C_n(\|D^n h\|_\infty+\|h\|_\infty)\quad(n\ge1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The homogeneous kernel is analytic away from zero. The complex extension
+used in Lemma~\ref{ou:ker} on balls of radius comparable to $|z|$ gives
+\eqref{pl:kder}. In the increment integral the part $|y|\le2|z|$ costs
+$C\|h\|_\infty |z|^{1-\alpha}$ by local integrability. On the complement
+use $C|z||y|^{-2-\alpha}$. For a constant one can integrate first on
+$B_R$ and translate one of the two disks. The difference on the boundary
+layer is $O(|z| R^{-\alpha})$. Divergence vanishes in distributions by
+the rotated gradient formula, first for a bounded truncation of $h$ and
+then by local uniform convergence of the increments.
+For the derivative
+subtract $h(z)$ and integrate by parts away from the origin. The inner
+and outer boundary terms are $O(r^{1-\alpha}\operatorname{Lip}(h))$
+and $O(R^{-\alpha}\|h\|_\infty)$ respectively. The derivative integral
+is bounded by
+\[
+ C\int_0^\infty r^{-1-\alpha}\min(2\|h\|_\infty,r\operatorname{Lip}(h))\,dr .
+\]
+Splitting where the two arguments agree proves \eqref{pl:inc}, including
+the trivial constant case by separate inspection. The argument applies
+to bounded Lipschitz functions by mollification and dominated convergence.
+For \eqref{pl:vel}, cut $k$ smoothly at distance one. The inner part is in
+$L^1$ and the outer part is bounded with every derivative of positive
+order in $L^1$. This also proves smoothness and continuity of $K$ from
+$\mathcal S$ to the space of smooth fields with all derivatives bounded.
+\end{proof}
+
+\begin{lemma}[Local theory on the plane]\label{pl:local}
+Each Schwartz datum $g$ has a unique maximal smooth solution on
+$[0,T_*(g))$ with $T_*(g)>0$. A closed solution exists on $[0,S]$ exactly
+when $0<S<T_*(g)$. On such intervals, nearby Schwartz data give solutions
+converging in $C([0,S];\mathcal S)$ as the data converge to $g$.
+Velocities and their space derivatives converge uniformly. The flows
+and their inverses converge with all spatial derivatives on compact sets,
+and passive Schwartz scalars depend continuously on both data in
+$C([0,S];\mathcal S)$. Write $G(t)=\|\nabla\theta(t)\|_\infty$ and
+$M=\|g\|_\infty$. If $T_*=T_*(g)<\infty$ then
+\begin{equation}\label{pl:rate}
+ 1\le C_\alpha M^{1-\alpha} G(t)^\alpha (T_*-t)\quad(0\le t<T_*),
+ \qquad
+ \int_0^{T_*}G(t)^q\,dt=\infty\quad(q\ge\alpha).
+\end{equation}
+In particular $G(t)\to\infty$ as $t\uparrow T_*$.
+\end{lemma}
+
+\begin{proof}
+Start with $\theta^0=g$ and transport $g$ by $u^j=K\theta^j$ to obtain
+$\theta^{j+1}$. These flows are complete on each finite interval of the
+iteration by \eqref{pl:vel}. They preserve area, so $M=\|g\|_\infty$ and
+$\|g\|_1$ are conserved and displacement is uniformly bounded on bounded
+intervals. The first derivative estimate along the flow gives
+\[
+ \|\nabla\theta^{j+1}(t)\|_\infty
+ \le\|\nabla g\|_\infty
+ \exp\left(C\int_0^t (M+\|\nabla\theta^j\|_\infty)\,dr\right).
+\]
+Consequently on $[0,c/(1+M+\|\nabla g\|_\infty)]$ all first derivative
+norms are bounded by $2\|\nabla g\|_\infty$ for a sufficiently small
+absolute $c$ depending on $\alpha$. For $n\ge2$ commute $D^n$ with
+transport. The terms of highest order are bounded by
+$C_n(\|Du^j\|_\infty\|D^n\theta^{j+1}\|_\infty+
+\|D^n u^j\|_\infty\|D\theta^{j+1}\|_\infty)$.
+By induction and \eqref{pl:vel}, the quantity $B_J(t)=\max_{0\le j\le J}\|D^n\theta^j(t)\|_\infty$ satisfies
+$B_J(t)\le C_n(1+\int_0^t B_J(r)\,dr)$ with constants independent of $J$. Thus all derivatives are bounded on the
+same interval. The equations of the flows, in both time directions,
+give uniform bounds for their positive order spatial derivatives.
+Composition of $g$ with the inverse flows now bounds every Schwartz
+seminorm of the iterates. In particular the gradients are bounded in $L^1$.
+
+For $Z=L^1\cap L^\infty$ with the sum norm, the difference equation has
+right side $-(u^j-u^{j-1})\cdot\nabla\theta^j$. This gives
+\[
+ \|\theta^{j+1}(t)-\theta^j(t)\|_Z
+ \le C\int_0^t\|\theta^j(r)-\theta^{j-1}(r)\|_Z\,dr .
+\]
+Its iteration gives a summable factorial bound. The equation bounds
+the first time derivative in every Schwartz seminorm. Arzel\`a--Ascoli
+on compact cylinders and one additional power of decay for the tails
+give convergence in $C_t\mathcal S$ to the same limit. Passing to the
+integrated equation shows that the limit is $C^1_t\mathcal S$. Successive
+time differentiation gives $C^\infty_t\mathcal S$ up to the faces.
+The same difference argument gives uniqueness, including in the stated
+closed class because the transport equation gives a continuous
+$\mathcal S$-valued time derivative by integration. It also gives convergence
+for converging data on the common short interval, first in $Z$ and then
+by the same compactness argument in $C_t\mathcal S$. The velocity and
+passive transport claims follow from \eqref{pl:vel} and the flow equations.
+Finitely many such intervals suffice along each fixed closed solution,
+using a common bound larger than its $C^1$ bound and convergence at the
+subdivision times.
+
+Uniqueness permits gluing and restarting, including at every closed right
+endpoint. If the gradient integral were finite at a finite maximal time,
+\eqref{pl:vel} would give integrability of $\|Du\|_\infty$. The transported
+gradient would stay bounded. Restarting near that time with the same positive
+lower bound for the local interval gives a contradiction.
+
+For the sharper assertion, \eqref{pl:inc} gives
+$\|Du(t)\|_\infty\le H G(t)^\alpha$ with $H=C M^{1-\alpha}$.
+For each $0\le s<t<T_*$ the gradient equation gives
+\[
+ G(t)\le G(s)\exp\left(H\int_s^t G(r)^\alpha\,dr\right).
+\]
+Consequently the integral in the exponent diverges at $T_*$, since
+otherwise the gradient would stay bounded. Here $M>0$, as the zero
+solution is global. The derivative with respect to $t$ of
+$\exp(-\alpha H\int_s^t G(r)^\alpha\,dr)$ is bounded below by
+$-\alpha H G(s)^\alpha$. Integrate from $s$ to $t$ and let $t\uparrow T_*$.
+The exponential tends to zero, which proves the first bound in
+\eqref{pl:rate}. Raising this bound to the power $q/\alpha$ gives the
+integral assertion, including $q=1$.
+\end{proof}
+
+\begin{remark}[The strict upper range]\label{pl:upper}
+For comparison with the local theory of \cite{YZ}, the lifetime of
+smooth planar data is bounded away from zero on every bounded subset of
+$H^s$ with $s>1+\alpha$. In fact, fix $\alpha<\gamma<1$ and write
+$X(t)=\|\theta(t)\|_\infty+[\theta(t)]_{C^\gamma}$. The derivative formula
+of Lemma~\ref{pl:kernel}, split at radius one, bounds $\|Du(t)\|_\infty$
+by $C_{\alpha,\gamma}X(t)$. The inner radial integral is
+$\int_0^1 r^{\gamma-\alpha-1}\,dr$. The inverse flow then gives
+\[
+ X(t)\le X(0)\exp\left(C_{\alpha,\gamma}\int_0^t X(r)\,dr\right)
+ \quad\Longrightarrow\quad
+ X(t)\le\frac{X(0)}{1-C_{\alpha,\gamma}tX(0)}
+\]
+while the denominator is positive. For the implication differentiate
+the reciprocal exponential. The same flow bound controls the gradient
+in terms of its finite initial supremum. Lemma~\ref{pl:local} therefore
+gives $T_*(g)\ge 1/(C_{\alpha,\gamma}X(0))$ for $g\ne0$.
+If $\gamma<s-1$, Fourier inversion, the inequality
+$|e^{ih\cdot\xi}-1|\le 2|h|^\gamma|\xi|^\gamma$ and Cauchy--Schwarz
+give $X(0)\le C_{s,\gamma}\|g\|_{H^s}$, since
+$(1+|\xi|^\gamma)(1+|\xi|^2)^{-s/2}\in L^2(\mathbb R^2)$.
+This argument gives no conclusion at either equality.
+\end{remark}

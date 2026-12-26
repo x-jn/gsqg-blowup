@@ -1,6 +1,6 @@
 name = "gsqg"
 version = "0.1.0"
-defaultTargets = ["Gsqg", "Challenge", "Solution"]
+defaultTargets = ["Gsqg", "Solution"]
 
 [[require]]
 name = "mathlib"

@@ -1,16 +1,60 @@
 \begin{abstract}
-For every $0<\alpha<1$, we prove the existence of smooth, real-valued initial data of mean zero on the two-dimensional torus for which the inviscid generalized surface quasi-geostrophic equation
+For each $0<\alpha<1$ we study the inviscid transport equation
 \[
-\partial_t\theta+u\cdot\nabla\theta=0,\qquad
-u=J\nabla(-\Delta)^{-1+\alpha/2}\theta,\qquad J(a,b)=(-b,a)
+ \partial_t\theta+u\cdot\nabla\theta=0,\qquad
+ u=J\nabla(-\Delta)^{-1+\alpha/2}\theta,\qquad J(a,b)=(-b,a).
 \]
-has a unique smooth solution with finite maximal lifetime $T_*$. The time integral of $\|\nabla\theta(t)\|_{L^\infty}$ diverges as $t$ approaches $T_*$. The initial datum can be chosen even, with a unique global maximum at the origin and all positive-order derivatives vanishing there.
-Following Silvestre's construction for the surface quasi-geostrophic equation, we use a sequence of progressively thinner strips. A slowly growing wave on each strip stretches the next one. For $0<\alpha<1$, strict monotonicity of an indefinite quadratic form controls the passage of horizontal frequencies through the instability threshold. We solve the nonlinear equation for the level sets on the whole line in Wiener norms with a decreasing radius of horizontal analyticity.
+On the plane and on the square torus, smooth real data whose maximal
+smooth lifetime is less than $\tau$ are dense in real $H^s$ for every
+$\tau>0$ and every $s<1+\alpha$. Near any real Schwartz function on the
+plane the perturbation can be supported in an arbitrarily small disk and
+have vanishing moments through any given order. Alternatively, it can
+preserve the Fourier transform on a prescribed ball. In both cases all singular
+points lie in a prescribed neighborhood. For every finite planar lifespan,
+one point has divergent local gradient integral at all powers $q\ge\alpha$. On the
+torus one can preserve all Fourier coefficients on finitely many lines
+through zero while keeping the perturbation local. These constructions
+also work within the centrally even class.
+
+At zero background we obtain centrally even data with any prescribed
+positive lifespan and a unique strict maximum flat to all orders.
+The planar datum is nonnegative and compactly supported. The periodic
+datum has mean zero. We follow Silvestre's strategy of successive
+unstable strips for SQG. A decreasing indefinite quadratic form controls
+the linear evolution through the instability threshold. To dispense with
+symmetry we follow one material point and solve for its displacement
+relative to each wave, with one component prescribed at each time face.
 \end{abstract}
+
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\clearpage
 
 \section{Introduction}\label{in:sec}
 
-\subsection{The result}
+We ask how short a smooth solution of an unforced active scalar equation
+can be if much of its initial datum has already been specified. One can
+always speed up a finite-time singularity by multiplying the initial
+scalar by a large constant. This also changes the low frequencies and
+the size of the datum. Our aim is to make the lifetime arbitrarily short
+by changing a given smooth function by an arbitrarily small amount, with
+control of what is changed and where the solution loses regularity.
+
+The relevant scale is easy to see on the plane. Write
+$\Lambda=(-\Delta)^{1/2}$. For the velocity $J\nabla\Lambda^{\alpha-2}$
+a scalar of amplitude $A$ varying on a length $\lambda$ produces strain
+of order $A\lambda^{-\alpha}$. For a fixed smooth compact profile the
+homogeneous Sobolev norm of order $s\ge0$ is proportional to
+$A\lambda^{1-s}$. With $A=N\lambda^\alpha$ the strain scale is $N$,
+whereas the norm tends to zero for fixed $N$ if $s<1+\alpha$.
+The inhomogeneous estimate for negative $s$ follows from the $L^2$
+bound. The difficulty is to construct a whole family of profiles for
+which the background, the exterior corrections and the evolution at
+every smaller length are compatible with this order of choices.
+
+\subsection{The periodic starting point}
 Let $\mathbb T^2=(\mathbb R/2\pi\mathbb Z)^2$ and $J(a,b)=(-b,a)$. For $0<\alpha<1$ we consider the initial value problem
 \begin{equation}\label{in:eq}
 \theta_t+u\cdot\nabla\theta=0,\qquad u=\mathcal U\theta:=J\nabla(-\Delta)^{-1+\alpha/2}\theta,\qquad\theta(0,\cdot)=\theta_0\qquad\text{on }\mathbb T^2,
@@ -26,16 +70,186 @@ Let $0<\alpha<1$. There is a function $\theta_0\in C^\infty(\mathbb T^2)$ with z
 
 If $\theta$ is a solution, then so is $A\theta(At,z)$ for every $A>0$. So every number in $(0,\infty)$ is the maximal time of existence for some smooth initial datum with the same additional properties. See \eqref{co:scaling} and its proof.
 
-\subsection{Related results}
-Equation \eqref{in:eq} interpolates between the two-dimensional Euler equation in vorticity form at $\alpha=0$ and the surface quasi-geostrophic equation (SQG) at $\alpha=1$. Constantin, Majda and Tabak \cite{CMT} studied front formation for SQG and gave a continuation criterion in terms of the time integral of the gradient supremum. Chae, Constantin and Wu \cite{CCW} treated a broader class of active scalar equations. We use the exponent in \eqref{in:eq} throughout this comparison. The parameter in \cite{HK,HQSW,JZ,KRYZ,Zlatos} equals $\alpha/2$.
+Theorem~\ref{in:main} and its prescribed-time consequence appeared
+in the first version of this paper~\cite{JXuV1}. Sections~\ref{fr:sec}--\ref{co:sec}
+retain that proof. Its first strip winds around the torus. Its use of
+central symmetry pins the origin throughout the construction. Neither
+property is available for insertion near an arbitrary function on the plane.
 
-Large gradients can occur even for solutions that remain smooth for all time. For the Euler equation, Kiselev and \v{S}ver\'ak \cite{KS} obtained double exponential growth of the vorticity gradient in a disk. On the torus, Zlato\v{s} \cite{ZE} obtained exponential growth of the vorticity Hessian for smooth data. For SQG, Kiselev and Nazarov \cite{KN} showed that an initially small Sobolev norm of sufficiently high order can exceed any prescribed bound. For each $0<\alpha<2$, He and Kiselev \cite{HK} constructed smooth periodic data for which
+\subsection{The new results}
+The precise statements and the table of simultaneous conditions are in
+Section~\ref{pl:sec}. On $\mathbb R^2$, Theorem~\ref{pl:A} gives a
+nonnegative compactly supported analogue of the prescribed-time example.
+For this datum positivity and a nonzero integral are compatible with the
+velocity law. The zero-mode convention in \eqref{in:eq} belongs to the torus.
+
+Fix a Schwartz function $f$, a point $x_0$, an open neighborhood $U$ of
+$x_0$ and two positive numbers $\epsilon,\tau$. Theorems~\ref{pl:B}--\ref{pl:D}
+give a perturbation $b$ such that
+\[
+ \|b\|_{H^s}+\|b\|_{C^\beta}<\epsilon,\qquad
+ 0<T_*(f+b)<\min\{\tau,T_*(f)\},\qquad s<1+\alpha,\quad 0<\beta<\alpha .
+\]
+The orders $s,\beta$ are fixed before choosing $b$. In the compact case we
+may require support in $U$ and vanishing moments through a prescribed
+order. At the same time we may either annihilate finitely many analytic
+tests or preserve all Fourier values on finitely many lines through zero.
+In the spectral case the initial Fourier transform agrees with that of $f$
+on any prescribed ball. The same $U$ can confine all points approached by
+unbounded gradients at the first singular time. The perturbation in the
+spectral case necessarily has unbounded support. Central symmetry about
+$x_0$ can be preserved whenever it is present.
+
+Corollary~\ref{pl:density} treats both the whole real Sobolev space and
+the affine subspace with a fixed low-frequency part. In the latter problem
+the prescribed part must have a Schwartz representative on the ball.
+The target of approximation need only belong to $H^s$. On the torus,
+Corollary~\ref{pl:torus} gives local perturbations preserving any finite
+set of modes and, in fact, every lattice point on the lines through
+these modes and zero. For a rough target, rapid decay on the retained
+set is necessary and sufficient for this last approximation. The spatial and spectral
+constraints all concern the initial data. The equation can transfer energy
+between modes immediately. We prove no stability under unrestricted
+perturbations in a stronger topology and make no assertion at $s=1+\alpha$.
+
+\subsection{Related results}
+Equation~\eqref{in:eq} interpolates between the vorticity equation for
+two-dimensional Euler at $\alpha=0$ and surface quasi-geostrophic flow
+(SQG) at $\alpha=1$. We use the exponent in \eqref{in:eq} throughout.
+The parameter in \cite{HK,HQSW,JZ,KRYZ,YZ,Zlatos} equals $\alpha/2$.
+A change in the sign convention for the rotated gradient can be absorbed
+by reflecting one spatial coordinate, since $R^TJR=-J$ for a reflection $R$.
+A constant positive factor in the multiplier amounts to a change of time.
+
+\paragraph{Continuation and the regularity scale.}
+For SQG, Constantin, Majda and Tabak~\cite[Theorem~2.1]{CMT} related
+smooth continuation to the time integral of the gradient supremum.
+For the planar family in this paper, Chae, Constantin and
+Wu~\cite[Theorem~1.5]{CCW} gave a criterion involving
+$\int_0^T\|\theta(t)\|_{C^\alpha}\,dt$ for data in $C^\sigma\cap L^q$,
+$\sigma>1$, $q>1$. With $M=\|\theta_0\|_\infty$, transport gives
+\[
+ [\theta(t)]_{C^\alpha}\le
+ (2M)^{1-\alpha}\|\nabla\theta(t)\|_\infty^\alpha .
+\]
+Our direct argument in Lemma~\ref{pl:local} treats the maximal
+Schwartz solution and gives the quantitative lower bound
+\eqref{pl:rate} at every time before a finite endpoint.
+
+Yu and Zhang~\cite[Theorem~1.1]{YZ} prove local existence and uniqueness
+in $H^s(\mathbb R^2)$ for $s>1+\alpha$. At the critical H\"older exponent,
+Choi, Jung and Kim~\cite[Theorem~1.2]{CJK} construct smooth compactly
+supported functions with arbitrarily small $C^\alpha$ norm for which
+either the solution breaks down in a prescribed short interval or its
+$C^\alpha$ norm exceeds a prescribed bound during that interval.
+Here the lifetime itself is short and we obtain simultaneous smallness
+in $H^s$ and $C^\beta$ in the strict ranges $s<1+\alpha$, $\beta<\alpha$,
+with $\beta>0$. In the opposite strict ranges a uniform norm bound
+gives a positive lower bound on the lifespan of smooth planar data,
+as we recall in Remark~\ref{pl:upper}. Our argument leaves both
+critical exponents open.
+
+\paragraph{Growth of derivatives.}
+Large gradients can occur in solutions that remain smooth for all time.
+For Euler flow in a disk, Kiselev and \v{S}ver\'ak~\cite{KS} obtained
+double exponential growth of the vorticity gradient. For smooth periodic
+Euler data, Zlato\v{s}~\cite[Theorem~1.1(ii)]{ZE} obtained an exponential
+lower bound on the running supremum of the vorticity Hessian.
+For periodic SQG, Kiselev and Nazarov~\cite{KN} obtained arbitrarily
+large amplification in high Sobolev norms, with the datum chosen
+according to the desired amplification. For $0<\alpha<2$, He and
+Kiselev~\cite{HK} constructed smooth periodic data for which
 $\sup_{0\le t\le T}\|\nabla^2\theta(t)\|_{L^\infty}\ge e^{\gamma T}$
 for some $\gamma>0$ whenever the solution remains smooth through $T$.
 
-The starting point for the present work is Silvestre's construction of a finite-time singularity for smooth periodic SQG data \cite{Silvestre}. We follow his strategy of successively thinner strips. The spectral and nonlinear estimates needed for $0<\alpha<1$ are proved here. At the SQG endpoint, Wang \cite{Wang} and Xu \cite{Xu} also treat smooth, compactly supported data on the plane.
+\paragraph{Successive strips and insertion.}
+Silvestre~\cite[Theorem 1.1]{Silvestre} obtained a finite maximal
+smooth lifetime for periodic SQG data with a unique flat maximum. The
+construction uses a sequence of thinner and thinner unstable strips.
+We use this idea for the multiplier $iJ\xi|\xi|^{\alpha-2}$.
+Sections~\ref{fr:sec}--\ref{st:sec} establish the spectral estimates,
+the nonautonomous selection and the nonlinear estimates for this range
+of exponents. The parameter controlling the growth of a long wave and
+the time spent near the instability threshold both depend on the
+order of the operator.
 
-The geometry and regularity of the data play a different role in the patch problem, where the scalar jumps across a moving curve. On the half-plane, Kiselev, Ryzhik, Yao and Zlato\v{s} \cite{KRYZ} proved finite-time singularity formation for patches with $H^3$ boundaries when $0<\alpha<1/12$. Gancedo and Patel \cite{GP} extended the range to $0<\alpha<1/3$ for $H^2$ boundaries. On the plane, Jeon and Zlato\v{s} \cite{JZ} proved blow-up of the $L^2$ norm of curvature for initially touching patches when $0<\alpha\le1/3$. Chen and Sun \cite{ChenSun} proved uniqueness for $H^2$ patches when $0<\alpha<1$ and local well-posedness for a bounded simply connected $H^2$ patch at $\alpha=1$. For $7/4<\alpha<2$, G\'omez-Serrano and Pasquariello \cite{GSP} constructed self-similar fronts whose unbounded graphs develop a corner.
+For SQG on the plane, Xinyao Xu~\cite[Theorem 1]{Xu} and Ziming
+Wang~\cite[Theorem 1.1]{Wang} obtain finite-time breakdown for compact,
+nonnegative, centrally even data using strip constructions from
+\cite{Silvestre}. Wang's Theorem~1.2 also gives rapid insertion into an
+even Schwartz background, with separate alternatives for compact support
+with vanishing moments and for a spectral gap. The perturbation there has
+the form $N\lambda d_{N,\lambda}(\cdot/\lambda)$, with uniform Sobolev
+bounds on the profiles at each integer order. In this normalization
+a fixed gap for the profile gives a physical frequency ball of radius
+proportional to $1/\lambda$. A further compact alternative retains the
+sign of the total datum on a nonnegative background.
+
+The distinction between the strip input and its use in a global flow is
+important here. The SQG arguments of \cite{Xu,Wang} start from strip
+estimates at $\alpha=1$. Wang records the strip hypotheses and their
+correspondence with Silvestre's Lean development~\cite{SqgLean} in the
+appendix of \cite{Wang}. From these planar arguments we take the ideas
+of localizing the first wave and contracting the remaining strips.
+We also follow Wang in using a projected fixed point and in correcting
+every candidate before selection, in particular by an exterior inverse
+for the low frequencies~\cite{Wang,WangSource}. No SQG strip theorem or
+insertion result is assumed for the exponent considered here.
+
+For $0<\alpha<1$ the multiplier is unbounded at zero. In particular
+there is no uniform $L^2$ velocity estimate of the kind furnished by
+the Riesz transforms at $\alpha=1$. Our planar estimates use absolute
+integrability on a horizontal strip, cancellation in the difference of
+two translates of the kernel, and dynamical separation of the transported
+exterior data from the core. The contraction of the later widths by $\sigma$ now requires the
+amplitude factor $\sigma^\alpha$ to preserve the strain. The selective
+linear evolution in Section~\ref{ev:sec} requires a strictly decreasing
+quadratic form along the prescribed frequency and shear history. We
+use it only on the intervals on which this is verified. The first wave
+with zero exterior shear instead comes from the fixed-coefficient
+construction in Section~\ref{sec:nl}.
+
+There is a related question about growth or loss of a Sobolev norm.
+In the notation of C\'ordoba, Lucas-Manch\'on and
+Mart\'inez-Zoroa~\cite[Theorems 1 and 2]{CLM}, $\gamma=\alpha-1$.
+Their choice of perpendicular gradient has the opposite orientation and
+their stream function includes a minus sign, so the velocity agrees
+with ours. In the range
+\[
+ s\in[1,1+\alpha)\cap(1/2+\alpha,1+\alpha)
+\]
+they prove norm inflation along smooth solutions and construct rough
+initial data for which the solution leaves $H^s$ instantaneously.
+A large norm at a regular time is consistent with continued smooth
+evolution. Our bound on $T_*$ concerns the end of the interval of
+smooth existence of each individual approximant.
+
+\paragraph{A moving particle in another equation.}
+For the three-dimensional Euler equations on the torus, Jaswal's
+preprint~\cite[Definition~1.2 and Theorem~1.3]{Jaswal} gives
+approximation of smooth divergence-free velocities in $L^\infty$,
+$H^1$ and $C^\gamma$, $0<\gamma<5/6$, by data of arbitrarily short
+lifespan. There the vorticity diverges along the trajectory starting at
+a prescribed point. For the active scalar here the moving particle has
+a different role. Its limit is the center of a disk containing the
+singular set. We obtain local divergence at some point of this disk
+and leave open whether the center itself is singular.
+
+\paragraph{Patches, boundaries and forcing.}
+For patches the scalar jumps across a moving curve. In the half-plane,
+Kiselev, Ryzhik, Yao and Zlato\v{s}~\cite{KRYZ} proved finite-time
+singularity formation for patches with $H^3$ boundaries when
+$0<\alpha<1/12$. Gancedo and Patel~\cite{GP} extended the range
+to $0<\alpha<1/3$ with $H^2$ boundaries. On the plane,
+Jeon and Zlato\v{s}~\cite[Theorems~1.6--1.7]{JZ} proved that the
+$L^2$ norm of curvature becomes unbounded for examples with initially
+touching pairs of opposite signs when $0<\alpha\le1/3$.
+For a single bounded simply connected patch with uniform $H^2$ and
+arc--chord bounds, Chen and Sun~\cite[Definition~1.1 and
+Theorems~1.1--1.2]{ChenSun} proved uniqueness for $0<\alpha<1$
+and local well-posedness for $\alpha=1$. For $7/4<\alpha<2$,
+G\'omez-Serrano and Pasquariello~\cite{GSP} constructed self-similar
+fronts whose unbounded graphs develop a corner.
 
 For the half-plane equation with smooth initial data, Zlato\v{s} \cite{Zlatos} obtained finite-time breakdown for $0<\alpha\le1/2$ in spaces allowing growth of the normal derivative near the boundary. On the plane, one-dimensional reductions yield infinite-energy solutions for SQG \cite{CastroCordoba} and self-similar blow-up for $0<\alpha<2$ \cite{HQSW}. In the latter construction the scalar is linear in the transverse variable and hence unbounded. For $1<\alpha<2$, C\'ordoba, Dom\'inguez, Lucas-Manch\'on and Mart\'inez-Zoroa \cite{CDLM} proved loss of Sobolev regularity with time-dependent forcing.
 
@@ -45,7 +259,7 @@ of small amplitude $r$, whose horizontal frequency is slightly below the end poi
 \begin{equation}\label{in:matrix}
 \begin{pmatrix}0&\beta_0\\c\,r&0\end{pmatrix},\qquad c>0 .
 \end{equation}
-So the origin is a hyperbolic stagnation point. A horizontal line element turns into the expanding direction of this matrix, whose slope $\sqrt{cr/\beta_0}$ is small, and from then on it is stretched at the rate $\sqrt{c\beta_0r}$; this is made precise in Lemma \ref{ou:stretch}, see \eqref{ou:z} and \eqref{ou:zz}. The amplitude $r$ is proportional to $e^{hs}$, where $s\leq 0$ is the time, and thus the logarithm of the total stretching up to the time $0$ is comparable to $\sqrt{r_0}/h$, where $r_0$ is the final
+So the origin is a hyperbolic stagnation point. A horizontal line element turns into the expanding direction of this matrix, whose slope $\sqrt{cr/\beta_0}$ is small, and from then on it is stretched at the rate $\sqrt{c\beta_0r}$. This is made precise in Lemma \ref{ou:stretch}, see \eqref{ou:z} and \eqref{ou:zz}. The amplitude $r$ is proportional to $e^{hs}$, where $s\leq 0$ is the time, and thus the logarithm of the total stretching up to the time $0$ is comparable to $\sqrt{r_0}/h$, where $r_0$ is the final
 amplitude. It is large if $h\ll\sqrt{r_0}\ll1$. At the time $-S$ the wave has the amplitude $r_0e^{-hS}$, and we take $hS=c_0L$ with a large number $L$. This small factor compensates the large derivatives which the wave has at the initial time, before it is deformed by the preceding strips.
 
 Now a second, much thinner strip of width $w$ and amplitude $a$ is placed in the region where the first function is constant. If line elements at the origin are stretched by the factor $R$, then the width of the second strip near the origin becomes $w/R$, because the flow is incompressible, and the velocity gradient
@@ -58,7 +272,7 @@ is used is of the order $L_j^{41}/H_j$, where $L_j=L_{j-1}^{5/4}$ and $H_j$ grow
 
 A strip is also unstable for perturbations which grow much faster than the wave that we want, and the time during which it is used is long compared with the inverse of the fastest growth rate. Therefore certain components of the solution have to be prescribed at the final time, and the initial values of all strips are found
 simultaneously by a fixed point theorem on a compact convex set $\mathcal X$ of initial data. This is done under the assumption that all these data have smooth solutions on $[0,T]$. At the fixed point the first $j$ strips together have a velocity gradient of size $H_j$ at the origin at the time $T$. But all the partial sums $\sum_{i\le j}a_iq_i$
-are transported by the same flow, they are even, and their initial values are bounded in $C^2$; if the flow is smooth, their velocity gradients at the origin are bounded. This contradiction shows that at least one element of $\mathcal X$ has a solution which is not smooth on $[0,T]$. All this is as in \cite{Silvestre}.
+are transported by the same flow, they are even, and their initial values are bounded in $C^2$. A smooth flow would bound their velocity gradients at the origin. This contradiction shows that at least one element of $\mathcal X$ has a solution which is not smooth on $[0,T]$. All this is as in \cite{Silvestre}.
 
 \subsection{What is different for \texorpdfstring{$\alpha<1$}{alpha<1}}\label{in:diff}
 The kernel of $\mathcal U$ is of size $|z|^{-1-\alpha}$, which is locally integrable. This simplifies some parts, but the arguments of \cite{Silvestre} for one strip cannot be repeated with other exponents. The main points are the following.
@@ -77,11 +291,64 @@ horizontal derivative is compensated by a radius of analyticity in the horizonta
 
 (5) \emph{The first strip.} The first strip closes up around the torus. We admit all frequencies $n/N$, where $N$ is the number of the wavelengths, and treat the first strip in the same way as the others. Its initial value is one of the unknowns of the fixed point argument.
 
+\subsection{How to insert a singularity}\label{in:insert}
+The planar argument needs three further changes. The first concerns
+the starting wave. We use the solution of Proposition~\ref{nl:N6} on
+an infinite horizontal strip. Its horizontal periodicity is useful for
+computing the wave, but the planar initial datum vanishes outside a
+long finite interval. We estimate the evolution from these initial data
+against the infinite wave in Section~\ref{se:sec}. The estimate is
+possible because $|z|^{-1-\alpha}$ is integrable both near zero in
+two dimensions and at infinity on a strip of bounded width. These two
+integrals use opposite ends of the range $0<\alpha<1$.
+
+Second, the perturbation must evolve with the background. After passing
+to coordinates of length $\lambda$ and time $1/N$, the local variation
+of the background on a fixed disk is $O_f(\lambda^{1-\alpha}/N)$.
+We subtract that variation on a smaller disk. The remaining background
+is constant there but can be very large elsewhere in the new units.
+The size of the exterior velocity gradient is controlled by
+$\|G\|_\infty^{1-\alpha}\|\nabla G\|_\infty^\alpha$ for the exterior
+scalar $G$, after subtraction of a constant. For the rescaled background
+this product is $O_f(1/N)$. Section~\ref{ex:sec} propagates this bound
+along the common flow. We impose the integral or spectral constraints
+by a continuous correction supported away from the core. In particular
+the constraints hold even for the unknown candidate that fails to
+survive the comparison interval.
+
+Third, a single translation removes the constant velocity at a material
+point. It does not keep the narrower parts of successive waves centered
+on that point. The natural unit for this error at generation $j$ is the
+current width of strip $j$. A displacement small at a preceding scale
+can be large in these units. We therefore include one relative position
+in the unknowns at each scale. Section~\ref{rs:sec} compares two graph
+solutions selected with the same linear evolution and obtains the small
+velocity at the center in \eqref{rs:center}. In
+Section~\ref{pl:cores} the prescribed transverse position at the initial
+time and longitudinal position at the terminal time yield a bounded
+solution of a triangular system. The new strain is evaluated at the
+moving point. Section~\ref{rc:sec} justifies that evaluation and recovers
+the plateau on which the next, thinner strip can be placed.
+
+The contradiction now has a precise quantifier. If all admissible data
+survived a common time, the resulting family of flows would produce a
+fixed point with unbounded strain in its transported partial sums.
+Thus at least one candidate fails to survive. The estimates locating
+gradient growth in Section~\ref{ex:sec} hold on every shorter smooth
+interval for the candidate that fails. They use no information about
+which candidate the fixed point construction would select.
+
 \subsection{Organization and notation}\label{in:org}
 Section \ref{fr:sec} contains the spectral theory of the linearised operator with frozen coefficients. Section \ref{sec:nl} contains the estimates for the nonlinear terms of the equation for the level sets, and the construction of an exact nonlinear wave which grows at the rate $h$. Section \ref{ev:sec} treats the linear equation with
 time dependent coefficients. In Section \ref{st:sec} we solve the nonlinear equation for one strip in the exterior field of the other ones. The results are Proposition \ref{st:S} for the strips $j\ge2$ and Proposition \ref{st:S1} for the first strip. Section \ref{ou:sec} contains the outer argument. It is written
 as a conditional theorem, with the statements of Propositions \ref{st:S} and \ref{st:S1} as hypotheses, and it can be read independently of Sections \ref{fr:sec}--\ref{st:sec}, from which only the bounds $c_\lambda\le\lambda_f\le C_\lambda$ of Lemma \ref{fr:lambda} are used. In Section \ref{co:sec} we check that the hypotheses are what
-has been proved, and conclude.
+has been proved, and conclude the first argument.
+Sections~\ref{pl:sec}--\ref{se:sec} give the planar local theory,
+the ordinary strip without imposed parity and a new first strip.
+Sections~\ref{pl:cores} and~\ref{rc:sec} prove an obstruction to a
+common interval of smooth transport for a family of compactly supported
+profiles. Sections~\ref{ex:sec}--\ref{pl:finish} apply it to prescribed
+backgrounds and prove the approximation assertions.
 
 The following parameters are used throughout. For the strip $j\ge2$ we write $l=L_{j-1}$, $L=L_j$, $Q=Q_j$, $H=H_j$, $H_p=H_{j-1}$ and $w=w_j$.
 \begin{center}

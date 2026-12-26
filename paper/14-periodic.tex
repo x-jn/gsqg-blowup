@@ -1,0 +1,628 @@
+\section{Local insertion on the torus}\label{pt:sec}
+
+We prove Corollary~\ref{pl:torus} using the angular Fourier coefficients
+of Section~\ref{ou:s:res}. For a finite set $\mathcal E\subset\mathbb Z^2$
+write
+\[
+ \Gamma(\mathcal E)=\mathbb Z^2\cap\bigcup_{k\in\mathcal E}\mathbb R k .
+\]
+In the localized construction we preserve every coefficient on
+$\Gamma(\mathcal E)$. For example, the direction $(2,-4)$ preserves
+all $(n,-2n)$, $n\in\mathbb Z$. The direction zero alone prescribes
+just the mean. Allowing finitely many real directions gives the same
+class of sets, since a line through zero either contains a nonzero
+lattice vector or meets the lattice only at zero.
+
+Fix $0<\alpha<1$, $s<1+\alpha$, $0<\beta<\alpha$, $\epsilon,\tau_0>0$,
+a point $x_0$ and an open neighborhood $U$ of $x_0$ in $\mathbb T^2$.
+For every real smooth background $f$ there exists a smooth real
+perturbation $b\ne0$ satisfying
+\[
+ \begin{gathered}
+ \operatorname{supp} b\subset U,\qquad
+ \widehat{f+b}(n)=\widehat f(n)\quad(n\in\Gamma(\mathcal E)),\\
+ \|b\|_{H^s}+\|b\|_{C^\beta}<\epsilon,\qquad
+ 0<T_*(f+b)<\min\{\tau_0,T_*(f)\}.
+ \end{gathered}
+\]
+If $f$ is even about $x_0$, then $b$ can be chosen even about $x_0$.
+The solution satisfies \eqref{pl:place} and its gradient norm in
+$L^\infty(U)$ tends to infinity at the maximal time. All spatial
+limits of diverging gradients as this time is approached form a
+nonempty compact subset of $U$.
+
+There is a corresponding density criterion. For
+$H\in H^s(\mathbb T^2;\mathbb R)$ and $\Lambda\subseteq\Gamma(\mathcal E)$
+there is a smooth real $g$ with the same spatial conclusions in $U$ and
+\[
+ \|g-H\|_{H^s}<\epsilon,\qquad 0<T_*(g)<\tau_0,\qquad
+ \widehat g(n)=\widehat H(n)\quad(n\in\Lambda)
+\]
+if and only if
+\begin{equation}\label{pt:rapid}
+ \sum_{n\in\Lambda}(1+|n|)^q |\widehat H(n)|<\infty
+ \qquad(q=0,1,2,\ldots).
+\end{equation}
+This condition is automatic for finite $\Lambda$. If $H$ is even about
+$x_0$, the same criterion holds with $g$ required to be even about $x_0$.
+
+\begin{proof}[Proof of Corollary~\ref{pl:torus} and the stronger assertions]
+Replace $f$ by $f(x_0+\cdot)$ and translate the neighborhoods accordingly.
+We use the full family of initial cores $F^0$ in Theorem~\ref{pl:core}
+for a fixed $C_\alpha\ge1$, choosing the even family when symmetry
+is requested. Thus $0\le F^0\le2$, $F^0(0)\ge1$, the supports lie
+in a fixed disk, and the $C^j$ bounds are uniform for each $j$.
+Fix the time $T$ and exterior tolerance $\eta$ of that theorem.
+We give two constructions for all $N\ge N_0$ and $0<\lambda\le\lambda_0$.
+The first uses the fixed directions $\mathcal E$ and has local support.
+The second preserves a growing ball of modes and allows a correction
+on the entire torus. The thresholds may depend on $f$ and, in the
+first construction, on $\mathcal E$.
+
+\emph{Change of period.}
+Put $P=1/\lambda$ and let $\mathbb T_P^2=\mathbb R^2/(2\pi P\mathbb Z)^2$.
+For $a$ on this torus use the Euclidean quotient distance $d_P$ and
+the coefficients
+\[
+ a_n=(2\pi P)^{-2}\int_{[-\pi P,\pi P]^2}a(z)e^{-in\cdot z/P}\,dz
+ \qquad(n\in\mathbb Z^2).
+\]
+Convolution and spatial $L^p$ norms use ordinary area. The velocity
+$\mathcal U_P$ has symbol $iJ\xi\,|\xi|^{\alpha-2}$ at $\xi=n/P\ne0$
+and zero at $n=0$. Its convolution kernel is
+$\mathcal K_P(z)=P^{-1-\alpha}k_{\mathbb T}(z/P)$, since dilating the
+integration cell multiplies the original symbol at $n$ by $P^{1-\alpha}$.
+Lemma~\ref{ou:ker} gives
+\begin{equation}\label{pt:kernel}
+ \begin{aligned}
+ |D^j\mathcal K_P(z)|&\le C^{j+1}j!\,d_P(z,0)^{-1-\alpha-j},\\
+ \mathcal K_P&=k+\mathcal R_P,\qquad
+ |D^j\mathcal R_P(z)|\le C^{j+1}j!\,P^{-1-\alpha-j}
+       \quad (|z|_\infty\le3\pi P/2).
+ \end{aligned}
+\end{equation}
+The first estimate excludes the lattice. The remainder in the second
+extends smoothly across zero. All constants here are independent of
+$P\ge1$. With $A=N\lambda^\alpha$, a solution $\Theta$ on the large torus
+gives the solution
+\[
+ \theta(t,x)=A\Theta(Nt,x/\lambda),\qquad
+ u(t,x)=N\lambda(\mathcal U_P\Theta)(Nt,x/\lambda)
+\]
+on the original torus. Indeed the velocity multiplier has degree
+$\alpha-1$ away from zero, and both terms of the equation gain $AN$.
+This is a bijection on closed solution intervals with their lengths
+divided by $N$. No integrality condition on $P$ is needed.
+Lemma~\ref{ou:local} applies on each fixed large torus by rescaling.
+
+An equivalent formula explains how the periodic images enter the
+relative velocity. For the periodic lift of any smooth $a$,
+\begin{equation}\label{pt:increment}
+ (\mathcal U_P a)(z)-(\mathcal U_P a)(0)
+ =\int_{\mathbb R^2}\big(k(z-y)-k(-y)\big)a(y)\,dy .
+\end{equation}
+Indeed, let $H_t$ be the planar heat kernel. The $L^1(dy)$ norm of
+$J\nabla H_t(z-y)-J\nabla H_t(-y)$ is at most
+$C\min(t^{-1/2},|z|t^{-1})$, by scaling and the fundamental theorem
+of calculus. This bound is integrable against
+$t^{-\alpha/2}\,dt/\Gamma(1-\alpha/2)$ on $(0,\infty)$.
+Integration first in $t$ gives the right side of \eqref{pt:increment}
+by the heat representation of $k$ in Section~\ref{pl:sec}.
+Integration first in $y$ gives the difference of periodic heat
+derivatives. Each nonzero mode then acquires the multiplier
+$iJ\xi\,|\xi|^{\alpha-2}$, and the constant mode contributes zero.
+Termwise integration follows from
+$\sum_{n\ne0}|a_n|\,|n/P|^{\alpha-1}<\infty$ for fixed $P$.
+This proves the identity with absolute convergence after taking
+the kernel difference.
+
+\emph{Preparing the inner profile.}
+Take $N_0\ge1$, $0<\lambda_0\le1$ and $R\ge2$ with $R$ large enough
+that all initial cores and their individual profiles are supported in
+$B_{R/8}$. Require $P\ge100R$.
+Use the radial cutoff $\chi_R$ of
+Section~\ref{ex:sec}, equal to one on $B_{5R}$ and supported in $B_{6R}$.
+Writing compact profiles once in the central chart, set
+\[
+ w(z)=\frac{f(\lambda z)-f(0)}{A},\qquad
+ d^\circ=F^0-\chi_R w,\qquad G_1^0=(1-\chi_R)w .
+\]
+For a correction $G_2^0$ vanishing on $B_{5R}$ put $d=d^\circ+G_2^0$.
+For every trial, the perturbation $b(x)=A d(x/\lambda)$ then satisfies
+\begin{equation}\label{pt:datum}
+ A^{-1}(f+b)(\lambda z)=f(0)/A+F^0(z)+G_1^0(z)+G_2^0(z).
+\end{equation}
+Thus $b(0)=A F^0(0)>0$. The spatial constant in \eqref{pt:datum}
+has zero velocity.
+By the mean value theorem,
+\[
+ \|G_1^0\|_\infty\le C_f/A,\qquad
+ \|\nabla G_1^0\|_\infty\le C_f\lambda/A,\qquad
+ \|\chi_R w\|_1\le C_f R^3\lambda^{1-\alpha}/N.
+\]
+For fixed $R$, shrinking $\lambda_0$ bounds $\|d^\circ\|_1$ by
+$M_0=1+\sup\|F^0\|_1$, independent of $R$.
+Since $\|D^j w\|_\infty\le C_{f,j}\lambda^{j-\alpha}/N$ for $j\ge1$,
+the product rule and $\lambda R\le1$ give
+$\|D^j(\chi_R w)\|_\infty\le C_{f,j}R^{1-j}\lambda^{1-\alpha}/N$
+for $j\ge0$, as in \eqref{ex:background}.
+In particular $d^\circ$ and all its derivatives are bounded uniformly
+in $N,\lambda$ and the trial for this fixed $R$.
+
+\emph{Fixed lines and local support.}
+We use a variant of Lemma~\ref{ic:lines} that averages complete
+products of differences. Extend $d^\circ$ by zero from the central
+chart to $\mathbb R^2$. Enumerate
+$\mathcal E=\{k_1,\dots,k_m\}$. Write $\tau_a h(z)=h(z-a)$ and set
+\[
+ \mathsf D_a=I-\tfrac12(\tau_a+\tau_{-a}),\qquad
+ Q_\nu=\mathsf D_{a_{\nu,m}}\cdots\mathsf D_{a_{\nu,1}},
+ \qquad a_{\nu,j}\cdot k_j=0 .
+\]
+The multiplier of $\mathsf D_a$ is $1-\cos(a\cdot\xi)$, so the
+plane Fourier transform of $Q_\nu d^\circ$ vanishes on every
+$\mathbb R k_j$. Each factor preserves reality and evenness and has
+operator norm at most two on both $L^1$ and $L^\infty$.
+
+For each positive integer $M$ choose $M$ products so that the corrections
+$(Q_\nu-I)d^\circ$, $1\le\nu\le M$, have disjoint supports outside
+$B_{7R}$ for every trial. More precisely, start with $S_0=7R$.
+For product $\nu$ start with the support bound $B_L$, $L=6R$.
+At step $j$ choose $|a_{\nu,j}|>L+S_{\nu-1}$ in the indicated
+perpendicular direction, using any direction for $k_j=0$.
+Both translates of the current function are supported at distance at
+least $|a_{\nu,j}|-L>S_{\nu-1}$ from zero. The new factor therefore
+leaves the current function unchanged on a neighborhood of
+$\overline B_{S_{\nu-1}}$. It still equals $d^\circ$ there after each
+step. Increase $L$ to $L+|a_{\nu,j}|$ for the next step.
+Take $S_\nu>\max(L,S_{\nu-1})$ at the end of the product.
+The correction is supported in $S_{\nu-1}<|z|<S_\nu$.
+This also works for $m=0$ with empty products equal to the identity.
+
+Set
+\[
+ d=\frac1M\sum_{\nu=1}^M Q_\nu d^\circ,\qquad
+ G_2^0=d-d^\circ .
+\]
+The $M$ copies of the central input in the sum have total coefficient
+one. The $L^1$ operator bound gives $\|d\|_1\le 2^m M_0$.
+The derivatives of the corrections have the same disjoint support
+bounds, so at most one contributes at each point. Consequently
+\[
+ \|D^jG_2^0\|_\infty
+ \le M^{-1}(2^m+1)\|D^jd^\circ\|_\infty \qquad(j\ge0).
+\]
+Choose $M$, for instance a power of two, large enough to give
+$\|G_2^0\|_\infty\le R^{-2}$ and $\|\nabla G_2^0\|_\infty\le R^{-3}$.
+The uniform bounds on $d^\circ$ allow us to fix this number of products
+and all the displacements independently of the trial, $N$ and $\lambda$
+for each $R,\mathcal E$. Decrease $\lambda_0$ so that $P\ge100 S_M$.
+Periodization now puts the entire construction inside one chart
+without overlaps between cells. The perturbation is supported in
+$B_{\lambda S_M}$. In the centered coordinates its coefficients are
+\[
+ \widehat b(n)=\frac{A\lambda^2}{(2\pi)^2}
+      \int_{\mathbb R^2}d(z)e^{-i\lambda n\cdot z}\,dz .
+\]
+They vanish on $\Gamma(\mathcal E)$, since $\lambda n$ lies on the same
+real line as $n$ for $n\ne0$, and the mean vanishes if $m\ge1$.
+
+If only the finite set $\mathcal E\subset\mathbb Z^2$ is prescribed,
+one can alternatively apply Lemma~\ref{ex:analytic} to the real and
+imaginary parts of its characters, taking $\lambda_0 R$ small.
+This gives $G_2^0$ supported in $7R<|z|<8R$ with
+$\|D^jG_2^0\|_\infty\le C_{j,\mathcal E}M_0R^{-2-j}$, and the same
+coefficient formula gives the desired zeros on $\mathcal E$.
+In this variant the support radius $S_M$ below may be replaced by $8R$.
+
+\emph{Growing ball of modes.}
+For the separate quantitative frequency bound we use a correction
+on the whole torus. We adapt the inverse in Lemma~\ref{ex:gap},
+following the cutoff method of Wang~\cite{Wang}.
+Let $\mu$ be a real even smooth function of compact support, equal to
+one on the closed unit ball, and let $\widehat p=\mu$ on the plane.
+For $\kappa=c_*/R$ with $c_*>0$ small and $\kappa P\ge1$, let
+$\mathcal P$ denote convolution on $\mathbb T_P^2$ with
+\[
+ p_{\kappa,P}(z)=\sum_{\ell\in\mathbb Z^2}
+       \kappa^2 p\big(\kappa(z+2\pi P\ell)\big).
+\]
+The translates tile the plane under integration, and their phases
+agree since $n\in\mathbb Z^2$. Thus
+$(2\pi P)^2(p_{\kappa,P})_n=\mu(n/(P\kappa))$, the multiplier of
+$\mathcal P$ for ordinary area.
+For integers $j,q\ge0$,
+\[
+ |D^j p_{\kappa,P}(z)|\le C_{j,q}\kappa^{2+j}
+                   (1+\kappa d_P(z,0))^{-q}.
+\]
+In the centered cell the finitely many neighboring translates have
+distance at least $|z|$ from zero. For the rest,
+$|z+2\pi P\ell|\ge c(|z|+P|\ell|)$, so the estimate follows by
+summing the decay bound of order $q+3$. In particular
+$\|\chi_R\mathcal P\|_{L^1\to L^1}\le C R^2\kappa^2\le1/2$.
+Define
+\[
+ h=(I-\chi_R\mathcal P)^{-1}d^\circ,\qquad
+ G_2^0=-(1-\chi_R)\mathcal P h,\qquad d=(I-\mathcal P)h .
+\]
+The Neumann series gives $\|h\|_1\le2M_0$, and
+$h=d^\circ+\chi_R\mathcal P h$ is smooth and supported in $B_{6R}$.
+Substituting this identity shows $d=d^\circ+G_2^0$.
+For $|y|\le6R$, the triangle inequality gives
+$1+d_P(z,0)/R\le C_{c_*}(1+\kappa d_P(z,y))$.
+The kernel bounds and the product rule then imply
+\[
+ |D^jG_2^0(z)|\le C_{j,q,c_*} M_0 R^{-2-j}(1+d_P(z,0)/R)^{-q}.
+\]
+Since $d_n=(1-\mu(n/(P\kappa)))h_n$ and $\widehat b(n)=A d_n$,
+we have $\widehat b(n)=0$ for all $|n|\le\kappa/\lambda$.
+Here $\kappa>0$ is fixed before $\lambda$. This construction makes
+no support assertion for $b$.
+
+In each construction the correction depends continuously and linearly
+on $d^\circ$ in $C^\infty$ at fixed parameters. In the growing-ball
+case apply the same estimates to differences. All operations preserve
+reality and commute with central reflection. For fixed $R$ we have
+\[
+ \sup_{z\in\mathbb T_P^2}(1+d_P(z,0))^q |D^j d(z)|\le C_{j,q,R}
+ \qquad(j,q\ge0\text{ integers})
+\]
+uniformly in the trial, $N$ and $P$. In the first construction the
+constants can also depend on $\mathcal E$ through $S_M$. Taking $q>2$
+and integrating on the centered cell bounds the norms of $d$ in $L^1$, $L^\infty$ and
+each integer $H^j(\mathbb T_P^2)$, using Lebesgue measure.
+
+\emph{Uniform Sobolev bounds.}
+In either case $\widehat b(n)=A d_n$ by the change $x=\lambda z$.
+For $s_+=\max(s,0)$ and any integer $j\ge s_+$ we have
+$(1+|n|^2)^s\le\lambda^{-2s_+}(1+|n/P|^2)^j$.
+Parseval with the normalized coefficients and ordinary area gives
+\[
+ \begin{aligned}
+ \|b\|_{H^s}^2
+ &=(2\pi)^2 A^2\sum_n(1+|n|^2)^s|d_n|^2\\
+ &\le A^2\lambda^{2-2s_+}(2\pi P)^2
+        \sum_n(1+|n/P|^2)^j|d_n|^2
+ \le C_j N^2\lambda^{2+2\alpha-2s_+}.
+ \end{aligned}
+\]
+This estimate holds for every trial. For $s<0$ take $j=0$,
+using only the $L^2$ bound. In the growing-ball construction the
+negative-order bound improves to $\|b\|_{H^s}\le C_s N\lambda^{1+\alpha-s}$ since
+$|n|>\kappa/\lambda$ whenever $d_n\ne0$. In both constructions,
+for fixed $N$ the perturbations converge weakly to zero in $H^{1+\alpha}$
+as $\lambda\downarrow0$, by boundedness in that space and convergence
+to zero in $L^2$. For each $0<\beta<\alpha$ we also have
+\[
+ |b(x)-b(y)|\le C N\lambda^\alpha\min(1,d_1(x,y)/\lambda),\qquad
+ \|b\|_{C^\beta}\le C N\lambda^{\alpha-\beta}
+\]
+by the uniform bounds on $d$ and its first derivatives and the
+inequality $\min(1,a)\le a^\beta$ for $a\ge0$.
+The norm includes both the supremum and the H\"older seminorm.
+
+\emph{Uniform separation.}
+Suppose a trial has a smooth solution $\Theta$ on $[0,S]$, $0<S\le T$,
+in the large torus variables. Let $c'=(\mathcal U_P\Theta)(t,c)$,
+$c(0)=0$. Transport the components in \eqref{pt:datum} by the common
+flow and evaluate them at $c(t)+z$, obtaining $F,G_i$.
+Set $G=G_1+G_2$ and $\Delta_0 a(z)=a(z)-a(0)$. Translation invariance
+and \eqref{pt:datum} give
+\[
+ \Theta(t,c(t)+z)=f(0)/A+F(t,z)+G(t,z),\qquad
+ v=\Delta_0\mathcal U_P(F+G).
+\]
+Each component $a=F,G_1,G_2$ solves
+$\partial_t a+\operatorname{div}(va)=0$ in these coordinates with
+the same divergence free field $v$. Put
+\[
+ m_i=\|G_i^0\|_\infty,\quad \ell_i(t)=\|\nabla G_i(t)\|_\infty,\quad
+ B(t)=\sum_{i=1}^2 m_i^{1-\alpha}\ell_i(t)^\alpha .
+\]
+In particular $m_1^{1-\alpha}\ell_1(0)^\alpha\le C_f\lambda^\alpha/A$
+even when $m_1$ is large. Keeping the terms separate gives
+$B(0)\le C_f/N+C' M_0R^{-2-\alpha}$ with $C'$ independent of $R$.
+Fix a small $\delta>0$ and take $R,N_0$
+large enough that $B(0)\le\delta$ and
+$(T+1)(R^{-\alpha}+2\delta)$ is sufficiently small.
+
+The proof of Lemma~\ref{ex:separation} applies uniformly in $P$.
+For smooth $a$ on the quotient and $r=d_P(z,0)$, \eqref{pt:kernel} gives
+\[
+ |\Delta_0\mathcal U_P a(z)|\le C\|a\|_\infty r^{1-\alpha},\qquad
+ \|D\mathcal U_P a\|_\infty
+ \le C\|a\|_\infty^{1-\alpha}\|\nabla a\|_\infty^\alpha .
+\]
+For the first inequality the integral over $d_P(y,0)\le 2r$ is
+bounded by integrating each kernel separately up to distance $3r$
+from its pole. On the complement the difference is bounded by
+$Cr\,d_P(y,0)^{-2-\alpha}$ along a shortest segment from zero to $z$.
+Both estimates give the asserted bound by radial integration in a
+centered cell. For the second, integration by parts off a disk
+of radius $h$ followed by $h\downarrow0$ gives
+\[
+ D\mathcal U_P a(x)=\int_{\mathbb T_P^2} D\mathcal K_P(y)
+                    \big(a(x-y)-a(x)\big)\,dy .
+\]
+The period faces cancel, the inner boundary term is
+$O(\|\nabla a\|_\infty h^{1-\alpha})$, and the integral is bounded by
+$C\int_0^\infty r^{-1-\alpha}\min(2\|a\|_\infty,r\|\nabla a\|_\infty)\,dr$.
+Splitting at $2\|a\|_\infty/\|\nabla a\|_\infty$ gives the claim,
+and a constant scalar has zero velocity.
+
+Use the first estimate on $F$ and the second separately on each
+$G_i$. Thus $|v|\le C(r^{1-\alpha}+B(t)r)$. While $B(t)\le2\delta$,
+a trajectory in $R/8\le r\le5R$ has
+$|(\log r)'|\le C(R^{-\alpha}+2\delta)$.
+Taking the time integral less than $\log(5/4)$ precludes both an exit
+from $B_{R/2}$ by a particle starting in $B_{R/8}$ and an entrance
+into $\overline B_{4R}$ by one starting outside $B_{5R}$.
+On $r\ge4R$, $|D\mathcal U_P F|\le C R^{-\alpha}$ by separation and
+\eqref{pt:kernel}. Where a transported exterior gradient can be
+nonzero, this bound and the estimates for $\mathcal U_PG_i$ give
+$|Dv|\le C(R^{-\alpha}+2\delta)$. Along those trajectories
+$(\partial_t+v\cdot\nabla)\nabla G_i=-(Dv)^t\nabla G_i$.
+Consequently
+$\ell_i(t)\le \ell_i(0)\exp(CT(R^{-\alpha}+2\delta))\le(3/2)\ell_i(0)$.
+Thus $B(t)\le(3/2)\delta$, closing the bootstrap on $[0,S]$.
+
+\emph{The common exterior velocity.}
+Lift $v$ periodically and take the single copy of $F$ in the moving
+cell, extended by zero to the plane. This copy and all its profiles
+are transported by the lifted smooth incompressible flow, since they
+stay in $B_{R/2}$. On the whole plane write
+\begin{equation}\label{pt:split}
+ v=\mathcal C F+V,\qquad
+ V=\Delta_0\mathcal U_P G+E,\qquad
+ E=\Delta_0\mathcal U_P F-\mathcal C F .
+\end{equation}
+Here $\mathcal U_P$ uses the periodic extension of the single copy.
+Equivalently, if $F_{\mathrm{per}}$ denotes that extension,
+\eqref{pt:increment} gives
+\[
+ E(t,z)=\int_{\mathbb R^2}\big(k(z-y)-k(-y)\big)
+                       (F_{\mathrm{per}}-F)(t,y)\,dy .
+\]
+In every observation \eqref{pl:obs}, the term $DV(t,0)$ therefore
+includes the regular kernel contribution of \emph{all} strips. It
+cancels on taking the difference of successive observations.
+
+For $|z|\le P/2$ one has $E=\Delta_0(\mathcal R_P*F)$ with the
+integral over the single copy. Hence for $j\ge1$
+\[
+ |D^jE|\le C^{j+1}j! R^2 P^{-1-\alpha-j}
+          \le C^{j+1}j! R^{1-j}P^{-\alpha}.
+\]
+For $|z|\ge P/2$, the increment bounds on the plane and the torus give
+$|E|\le C|z|^{1-\alpha}\le C'P^{-\alpha}|z|$. Since $E(0)=0$,
+the same linear bound holds everywhere. For $|z|\le2R$, the source
+of $\mathcal U_PG$ has $r=d_P(y,0)\ge4R$ and $d_P(y,z)\ge r/2$.
+Both $G_i$ vanish near zero. Thus $|G_i(y)|\le\min(m_i,\ell_i(t)r)$,
+and for $j\ge1$,
+\[
+ \begin{aligned}
+ |D^j\mathcal U_PG(z)|
+ &\le C^{j+1}j!\sum_i\int_{4R}^{\infty}
+       r^{-\alpha-j}\min(m_i,\ell_i(t)r)\,dr\\
+ &\le C^{j+1}j!\, R^{1-j} B(t).
+ \end{aligned}
+\]
+The global first derivative bound also gives
+$|\Delta_0\mathcal U_P G(z)|\le C B(t)|z|$ on the entire lift.
+
+For the time derivative of $DV(t,0)$, integrate by parts using
+$\partial_t a=-\operatorname{div}(va)$ on each translated component.
+There is no boundary term for the compact copy, and opposite faces
+cancel on the torus. Thus
+\[
+ \begin{aligned}
+ |\partial_t D E(t,0)|&\le C P^{-3-\alpha}R^2
+                   (R^{1-\alpha}+B(t)R),\\
+ |\partial_t D\mathcal U_P G(t,0)|
+ &\le C\sum_i\int_{r\ge4R}r^{-3-\alpha}|v(y)|\,|G_i(y)|\,dy\\
+ &\le C(R^{-\alpha}+B(t))B(t).
+ \end{aligned}
+\]
+In the last inequality use $|v(y)|\le C(R^{-\alpha}+B(t))r$
+on the indicated region and the same radial integral with $j=1$.
+The first bound is at most
+$C(R/P)^3 P^{-\alpha}(R^{-\alpha}+B(t))$.
+The field $V$ is divergence free, vanishes at zero, and satisfies
+$|V(t,z)|\le C(2\delta+P^{-\alpha})|z|$ globally.
+On $|z|\le2$, the factors $C^{j+1}R^{1-j}$ in the derivative bounds
+are at most $C^2$ for $R\ge C$. We can therefore meet
+\eqref{pl:bounds} for the previously fixed $C_\alpha,\eta$.
+First choose $\delta$ small depending on $\alpha,T,\eta$, then take
+$R,N_0$ large. For the localized construction now fix $M$ and the
+translations. For the growing ball fix $\kappa=c_*/R$ with $c_*$
+small as above. Finally take $\lambda_0$ small to meet all the period
+and size requirements, including $P^{-\alpha}\le\delta$.
+These choices work simultaneously for all the trials.
+
+Fix any allowed pair $(N,\lambda)$. If every trial had a solution
+through $T$ in the rescaled variables, Lemma~\ref{ou:local} and
+continuous dependence of the particle would give a continuous family
+of the flows and fields in \eqref{pt:split} at this fixed period.
+The periodic lift of the relative velocity and all its spatial
+derivatives depend continuously on the trial, uniformly in time and
+space. Integrating the lifted equation forward and backward gives
+complete flows and inverses with the continuity required in
+Theorem~\ref{pl:core}, by differentiation of the flow equation and
+Gronwall at each order. The single copy depends continuously on the
+trial in every derivative norm by the common margin to the cell boundary.
+So does $\mathcal C F$ on compact sets, by putting the derivatives
+on $F$ in the convolution. In the even family uniqueness and reflection
+symmetry imply that the particle is fixed and $v,V$ are odd.
+Each family would contradict the corresponding assertion of
+Theorem~\ref{pl:core}.
+Consequently for each allowed $N,\lambda$ some trial satisfies
+$0<T_*(f+b)\le T/N$, giving the periodic form of \eqref{pl:family}.
+
+\emph{Confinement.}
+For the selected datum the separation estimates apply on every
+shorter closed interval of smoothness, independently of any fixed
+point property. In physical variables transport $f$ and $b$ separately
+by the common flow. Their sum is $\theta$, by the characteristic
+formula, and each retains its $L^\infty$ and $L^1$ norms.
+Since $\|b\|_\infty\le C A$ and $\|b\|_1\le C A\lambda^2$,
+linearity and Lemma~\ref{ou:ker}(c) give
+\[
+ \|u(t)\|_\infty\le C_f+
+    C A^{(1+\alpha)/2}(A\lambda^2)^{(1-\alpha)/2}
+   = C_f+C N\lambda .
+\]
+Thus the physical particle $X(t)=\lambda c(Nt)$ has a limit $X_*$
+at $T_*=T_*(f+b)$ and
+\[
+ \sup_{0\le t<T_*}d_1(X(t),0)\le C_f T/N+C T\lambda .
+\]
+The transported physical core lies in $B_{\lambda R/2}(X(t))$.
+Take an open ball $\mathcal O$ about zero whose closure is contained
+in $U$ and, in the localized case, in the prescribed support
+neighborhood. Choose $\rho>0$ with $\overline B_{2\rho}\subset\mathcal O$.
+By Lemma~\ref{ou:local}, we can first take $N$ large enough that
+\[
+ T/N<\min\{\tau_0,T_*(f)\},\qquad C_f T/N<\rho .
+\]
+Then take $\lambda$ small enough that
+$C T\lambda+\lambda R/2<\rho$ and
+$\|b\|_{H^s}+\|b\|_{C^\beta}<\epsilon$.
+This is possible since $s_+<1+\alpha$ and $\beta<\alpha$.
+In the localized case also require $B_{\lambda S_M}\subset\mathcal O$.
+In the growing-ball case one can require any given finite set to lie
+in $|n|\le\kappa/\lambda$. The bounds hold for the whole trial family
+before the selection at these parameters.
+
+At points outside $B_{\lambda R/2}(X(t))$ the scalar gradient is
+bounded by $(A/\lambda)\sum_i \ell_i(Nt)$, uniformly up to $T_*$
+for the fixed parameters. In particular this holds on $\mathcal O^c$.
+The global gradient norm tends to infinity as $t\uparrow T_*$.
+Indeed, by the proof of Lemma~\ref{ou:local}(i) a uniform gradient
+bound along any sequence approaching $T_*$ would give a common
+positive restart time and extend the solution past $T_*$.
+The global supremum therefore equals the supremum on $\mathcal O$
+for all sufficiently late times. For any open set on the torus the
+supremum of a continuous gradient magnitude there equals its essential
+supremum for cell area. In the closed cell $\square$, every point of
+the lifted open set, including one on a cell face, lies in the closure
+of its intersection with the cell interior. Every strict lower bound
+at that point thus persists on a set of positive area inside the cell.
+Consequently
+\[
+ \lim_{t\uparrow T_*}\|\nabla\theta(t)\|_{L^\infty(\mathcal O)}
+   =\infty,\qquad
+ \int_0^{T_*}\|\nabla\theta(t)\|_{L^\infty(\mathcal O)}\,dt=\infty .
+\]
+The integral assertion uses the global divergence in
+Lemma~\ref{ou:local}(i) and boundedness on each shorter interval.
+This proves \eqref{pl:place} and the local limit for $U$.
+
+For precision, define $\Sigma$ to be the set of limits of $x_j$
+on the torus with $t_j\to T_*$ from below and
+$|\nabla\theta(t_j,x_j)|\to\infty$. Equivalently,
+\[
+ \Sigma=\bigcap_{j\ge1}\overline{\{x\mid \exists t\in[0,T_*),\quad
+       T_*-1/j<t,\quad |\nabla\theta(t,x)|>j\}} .
+\]
+The equivalence follows by choosing points within $1/j$ of a proposed
+limit. The sets in the intersection are nested, nonempty and compact,
+so $\Sigma$ is compact and nonempty. The same holds for its full
+preimage in the closed cell.
+Points of a converging sequence on the torus can be lifted near any
+representative of the limit by period translations. The exterior bound
+forces every such sequence of diverging gradients eventually into the
+moving core ball, whence
+$\Sigma\subset\overline B_{\lambda R/2}(X_*)\subset\mathcal O$.
+This does not identify $X_*$ as singular.
+
+\emph{Further exterior regularity.}
+At fixed parameters all spatial derivatives of the scalar and velocity
+have uniform limits on $\mathcal O^c$. As in
+Corollary~\ref{ex:locality}, use the trajectories carrying the exterior
+profiles. Any trajectory from $B_{5R}$ carries zero exterior profiles
+in a neighborhood. On the others the core velocity has bounded spatial
+derivatives of every order by separation. Also
+$\|D^j\mathcal U_P G\|_\infty\le\|\mathcal K_P\|_1\|D^jG\|_\infty$.
+Inductively for $j\ge2$, the order-$j$ commutator in the differentiated
+transport equation contains the products
+$D^a v\,D^{j+1-a}G_i$, $1\le a\le j$.
+The two endpoint terms are bounded by
+$C_j(1+\sum_i\|D^jG_i\|_\infty)$ and the others by the lower-order
+bounds. Gronwall bounds every order.
+
+In the original frame put
+$\widetilde G_i(t,x)=A G_i(Nt,(x-X(t))/\lambda)$.
+The transport equation bounds $\partial_t D^j\widetilde G_i$ for
+all $j\ge0$, since all positive-order spatial derivatives are supported
+away from the core. Convolution bounds
+$\partial_t D^j\mathcal U\widetilde G_i$ as well.
+For the physical core velocity on $\mathcal O^c$ there is a fixed
+positive separation from the transported core support. Transfer
+spatial derivatives to the kernel and use the transport equation
+and integration by parts for the time derivative. Bounded speed and
+the conserved $L^1$ norm of the core give uniform bounds on these
+time derivatives, proving the convergence.
+
+Translating back to $x_0$ multiplies the coefficient at $n$ by
+$e^{-in\cdot x_0}$ and preserves the norms and lifetime, since translation
+commutes with the velocity multiplier and the equation. Thus if
+$f(x_0-z)=f(x_0+z)$, the even construction gives
+$b(x_0-z)=b(x_0+z)$ with the same support or frequency conclusions.
+
+\emph{Density with prescribed coefficients.}
+Condition \eqref{pt:rapid} is necessary even for a single smooth
+representative with those coefficients. Indeed integration by parts
+gives decay faster than any power, and
+$\sum_{n\in\mathbb Z^2}(1+|n|)^{-3}<\infty$. The same summability
+shows that \eqref{pt:rapid} is equivalent to rapid decay on $\Lambda$
+in the supremum norm with every polynomial weight.
+
+Conversely, assume \eqref{pt:rapid}. Replace $\Lambda$ by
+$\Lambda\cup(-\Lambda)$, which still satisfies \eqref{pt:rapid}
+by reality of $H$ and lies in $\Gamma(\mathcal E)$. Define $f_L$ by
+\[
+ \widehat f_L(n)=
+ \begin{cases}
+  \widehat H(n) & n\in\Lambda\ \text{or}\ |n|\le L,\\
+  0 & \text{otherwise}.
+ \end{cases}
+\]
+The Fourier series and all its derivatives converge absolutely and
+uniformly by \eqref{pt:rapid}. The symmetric cutoff preserves reality.
+It also preserves evenness about $x_0$, since this is equivalent to
+the sequence $e^{in\cdot x_0}\widehat H(n)$ being even in $n$.
+For every real $s$ the error satisfies
+\[
+ \|f_L-H\|_{H^s}^2\le(2\pi)^2\sum_{|n|>L}(1+|n|^2)^s|\widehat H(n)|^2 .
+\]
+Take $L$ large enough that $\|f_L-H\|_{H^s}<\epsilon/2$.
+Apply the localized construction to this smooth $f_L$ with tolerance
+$\epsilon/2$, lifetime bound $\tau_0$, center $x_0$, neighborhood $U$
+and directions $\mathcal E$. The resulting $g=f_L+b$ agrees with $H$
+on the prescribed modes, is within $\epsilon$ of $H$ in $H^s$ and has
+lifetime in $(0,\tau_0)$. Its solution has the asserted confinement
+in $U$. Thus in each nonempty real affine subspace with these rapidly
+decreasing prescribed coefficients, such data are dense, also within
+the even subspace about $x_0$ when imposed. For a finite set of modes
+take $\Lambda=\mathcal E$ before symmetrization. Only those modes and
+their negatives must be retained in the approximation of $H$ by $f_L$.
+No extra decay on the remaining points of the lines is required.
+\end{proof}
+
+\emph{Scope of the periodic formalization.}
+In the Lean namespace \texttt{Gsqg.Plane.Torus}, the propositions
+\texttt{PlacedStatement} and \texttt{PlacedDensityStatement} cover
+local support for the inserted perturbation, fixed lattice directions,
+the joint norm bounds, the lifespan and the spatial conclusions through
+confinement of the singular set, with or without the reflection condition.
+The density statement treats every finite set of modes and the criterion
+\eqref{pt:rapid} for sign-symmetric subsets of the selected lines.
+It uses the equivalent weight $1+|n_1|+|n_2|$.
+The formal proof uses \eqref{pt:increment} on the original torus
+for the entire periodic lift and chooses the speed before the length
+scale. In particular any fixed finite ball of modes is covered.
+The uniform two-parameter estimates, preservation of the growing
+ball $|n|\le\kappa/\lambda$ in the separate construction, and convergence
+of every spatial derivative away from the insertion region are proved
+analytically here and lie outside these formal statements.
