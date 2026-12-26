@@ -25,7 +25,7 @@ The equation has no forcing or dissipation.
 * On the torus one can perturb a smooth real background locally, preserving the Fourier coefficients at every lattice point on finitely many lines through zero. This includes nonprimitive directions. For rough targets, finitely many coefficients can always be retained. For an infinite subset of those lines, rapid decay on the retained set is necessary and sufficient. The Lean equivalence takes the set closed under negation, which suffices by conjugate symmetry.
 * At zero background the constrained examples can have a specified lifetime on either domain. The separate periodic covering example, with smallness for $s<\alpha$, has a grid of flat maxima and a spectral gap.
 
-Each option uses a single witness for all its requirements. Only the insertion conclusions localize the failure. The construction leaves open whether the limiting particle itself is singular, whether there is a unique singular point and what its profile might be. It gives no open-set stability in a high regularity topology, no critical density theorem and no endpoint result at $\alpha=0,1$.
+Each option uses a single witness for all its requirements. Only the insertion conclusions localize the failure. The construction leaves open whether the limiting particle itself is singular, whether there is a unique singular point and what its profile might be. It gives no open-set stability in a high regularity topology, no density theorem in the critical strong norm and no endpoint result at $\alpha=0,1$.
 
 ## From the paper to Lean
 
@@ -38,7 +38,7 @@ The [comparison configuration](comparator.json) selects 34 theorems. The [metada
 | Theorems 8.1–8.3, A–C | [`theoremA`, `theoremB`, `theoremC`](Gsqg/Plane/Strong.lean) |
 | Direct even specializations | [`compact_peak`, `moments`, `local_moments`, `frequency_gap`, `joint_gap`, `dense`](Gsqg/Plane/Main.lean) |
 | Theorem 8.4, D | [`theoremD`, `unrestricted_moments`, `unrestricted_gap`](Gsqg/Plane/General.lean) |
-| Localized and constrained forms, Corollary 15.2 | [`placed_peak`, `placed_even`](Gsqg/Plane/Insertion/Options.lean), [`placed`](Gsqg/Plane/General.lean) |
+| Localized forms, prescribed-neighborhood conclusion of Corollary 15.2 | [`placed_peak`, `placed_even`](Gsqg/Plane/Insertion/Options.lean), [`placed`](Gsqg/Plane/General.lean) |
 | Compact support and the closed gap | [`Frequency.compact_gap_zero`](Gsqg/Plane/GapMoments.lean) |
 | Corollary 8.5 | [`density_even`](Gsqg/Plane/Strong.lean), [`density_all`](Gsqg/Plane/General.lean) |
 | Corollary 8.6 | [`Torus.even_placed`](Gsqg/Plane/Torus/Placement.lean), [`Torus.even_placed_density`](Gsqg/Plane/Torus/PlacedDensity.lean), [`Torus.placed`, `Torus.density_all`](Gsqg/Plane/General.lean) |
@@ -48,7 +48,7 @@ The [comparison configuration](comparator.json) selects 34 theorems. The [metada
 
 Periodic lifts use normalized Fourier coefficients and the zero mode of the velocity is zero. On the plane the velocity is an absolutely convergent convolution. Its angular symbol is $iJ\xi|\xi|^{\alpha-2}$. Lean evaluates the transform in cycles at $\xi/(2\pi)$, using the weight $(1+|2\pi\zeta|^2)^{s/2}$ in cycle coordinates. The real Sobolev space is the closure of the resulting weighted real-data spectra in complex $L^2$. Smooth planar solutions are continuous in Schwartz space. On both domains the lifespan is the supremum of closed smooth solution durations. A maximal solution agrees with every such solution on its interval.
 
-In the contradiction argument a hypothetical common smooth interval for the whole admissible family yields a fixed point with incompatible bounds on transported partial sums. The failing datum need not be that fixed point. The moving construction uses the proved strip and core results `RealStrip.GeneralStrip.proposition` and `Core.General.statement`. The paper's final section records differences in intermediate estimates and the further analytic remarks outside the comparison targets.
+In the contradiction argument a hypothetical common smooth interval for the whole admissible family yields a fixed point with incompatible bounds on transported partial sums. The failing datum need not be that fixed point. The moving construction uses the proved strip and core results `RealStrip.GeneralStrip.proposition` and `Core.General.statement`. In Corollary 15.2 the paper also gives estimates off every enlargement of the terminal disk of a specified radius. The localization targets assert convergence on a neighborhood of the complement of the chosen open set. The paper's final section records differences in intermediate estimates and the further analytic remarks outside the comparison targets.
 
 ## Reproduction
 

@@ -611,6 +611,10 @@ def SmoothLimit {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico 0 T, ∀ x ∈ W,
         ‖iteratedFDeriv ℝ n (f t) x - iteratedFDeriv ℝ n g x‖ ≤ C * (T-t)
 
+-- Give the scalar action in the trajectory derivative the same stable
+-- name in the two independently elaborated statement environments.
+local instance trajectoryContinuousSMul : ContinuousSMul ℝ E := inferInstance
+
 /-- One disk about a limiting particle contains the nonempty compact singular set. -/
 def Confined (T : ℝ) (x₀ : E) (Ω : Set E) (θ : ScalarPath) (u : VectorPath) : Prop :=
   (singularSet T θ).Nonempty ∧ IsCompact (singularSet T θ) ∧
